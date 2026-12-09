@@ -2789,5 +2789,35 @@ window.openBadgePay = function(){
   window.render = function(){ var out = prev.apply(this, arguments); setTimeout(inject, 90); return out; };
 })();
 </script>
+<script>
+/* --- مسودة محفوظة: لو التطبيق قفل أو الصفحة عملت ريفريش، الكلام اللي كتبته مبيضيعش --- */
+(function(){
+  var FIELDS = ['n_teach', 'n_learn', 'n_desc', 'c_body'];
+  function key(id){ return 'sallef.draft.' + ((D && D.user && D.user.id) || 'guest') + '.' + id; }
+  function clear(ids){ ids.forEach(function(id){ try { localStorage.removeItem(key(id)); } catch (e) {} }); }
+  document.addEventListener('input', function(e){
+    var t = e.target; if (!t || !t.id || FIELDS.indexOf(t.id) < 0) return;
+    try { var v = t.value || ''; if (v) localStorage.setItem(key(t.id), v); else localStorage.removeItem(key(t.id)); } catch (err) {}
+  }, true);
+  function restore(){
+    FIELDS.forEach(function(id){
+      var el = document.getElementById(id); if (!el || el.value) return;
+      try { var v = localStorage.getItem(key(id)); if (v) el.value = v; } catch (e) {}
+    });
+  }
+  var prev = window.render;
+  window.render = function(){ var out = prev.apply(this, arguments); setTimeout(restore, 60); return out; };
+  function wrap(name, ids){
+    var fn = window[name]; if (typeof fn !== 'function') return;
+    window[name] = async function(){
+      var r = await fn.apply(this, arguments);
+      setTimeout(function(){ if (!document.getElementById(ids[0])) clear(ids); }, 400);
+      return r;
+    };
+  }
+  wrap('postOffer', ['n_teach', 'n_learn', 'n_desc']);
+  wrap('createPost', ['c_body']);
+})();
+</script>
 </body>
 </html>
