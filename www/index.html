@@ -2375,10 +2375,12 @@ viewProfile = function () {
   } else if (vs === 'pending') {
     verBox = `<div class="chip">⏳ ${t('ver_pending')}</div>`;
   } else {
-    verBox = `${vs === 'rejected' ? `<div class="muted" style="font-size:13px;color:var(--warn);margin-bottom:8px">${t('ver_rejected')}</div>` : ''}
+    verBox = `${vs === 'rejected' ? `<div class="muted" style="font-size:13px;color:var(--warn);margin-bottom:8px">${t('ver_rejected')}</div>
+      <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${D.lang === 'ar' ? 'لو دفعت خلاص، الاسترداد بيتم بإيد حد من الفريق، مش أوتوماتيك من بوابة الدفع. بنرد عليك وبنرجّع المبلغ بنفسنا.' : 'If you already paid, the refund is done by a person on the team, not automatically by the payment gateway. We reply and send the money back ourselves.'}</div>` : ''}
       <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${t('ver_hint')}</div>
       <input class="inp" id="ver_note" placeholder="${t('ver_ph')}" value="${esc(p.verify_note || '')}">
-      <button class="btn" onclick="requestVerify()">${t('ver_btn')}</button>`;
+      <button class="btn" onclick="openBadgePay()">${D.lang === 'ar' ? 'الشارة بـ ' + badgeTotal() + ' جنيه' : 'Get the badge for ' + badgeTotal() + ' EGP'}</button>
+      <div class="muted" style="font-size:11px;margin-top:6px">${D.lang === 'ar' ? 'بتشوف السعر كامل قبل ما تدفع، مفيش حاجة مخفية.' : 'You see the full price before paying. Nothing hidden.'}</div>`;
   }
   return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
     <div class="card" style="text-align:center">
@@ -2655,6 +2657,42 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
     return out;
   };
 })();
+</script>
+<script>
+/* --- الدفع: مكان واحد بس في الكود --- */
+function payCfg(){ return (window.CONFIG && window.CONFIG.PAYMENT) || { enabled:false, badgePrice:120, buyerFee:5, provider:'easykash' }; }
+function badgeTotal(){ const c = payCfg(); return Number(c.badgePrice || 0) + Number(c.buyerFee || 0); }
+window.openBadgePay = function(){
+  const c = payCfg(); const ar = !D || D.lang !== 'en';
+  const old = document.getElementById('badge_pay'); if (old) old.remove();
+  const total = badgeTotal();
+  const row = (a, b) => `<div class="between" style="padding:6px 0"><span>${a}</span><b>${b}</b></div>`;
+  const offNote = ar
+    ? 'الدفع مش مفتوح لسه. لو بعت طلبك دلوقتي، هيتسجل ويتراجع لما الدفع يفتح، ومش هيتخصم منك حاجة.'
+    : 'Payment is not open yet. If you send your request now it is recorded and reviewed when payment opens, and nothing is charged.';
+  const d = document.createElement('div');
+  d.id = 'badge_pay';
+  d.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(12,14,20,.92);display:flex;align-items:center;justify-content:center;padding:20px';
+  d.innerHTML = `<div style="width:100%;max-width:400px;background:#161a24;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <b style="font-size:17px">${ar ? 'شارة التوثيق' : 'Verification badge'}</b>
+      <button onclick="document.getElementById('badge_pay').remove()" style="background:none;border:0;color:#fff;opacity:.6;font-size:22px;cursor:pointer">&times;</button>
+    </div>
+    ${row(ar ? 'الشارة' : 'Badge', (c.badgePrice || 0) + ' ' + (ar ? 'جنيه' : 'EGP'))}
+    ${row(ar ? 'رسوم الدفع (عليك)' : 'Payment fee (paid by you)', (c.buyerFee || 0) + ' ' + (ar ? 'جنيه' : 'EGP'))}
+    <div style="height:1px;background:rgba(255,255,255,.1);margin:8px 0"></div>
+    ${row(ar ? 'الإجمالي' : 'Total', total + ' ' + (ar ? 'جنيه' : 'EGP'))}
+    <div class="muted" style="font-size:12px;line-height:1.8;margin:10px 0">${c.enabled ? (ar ? 'هتتحول لصفحة الدفع وترجع تاني.' : 'You will go to the payment page and come back.') : offNote}</div>
+    <button id="badge_pay_go" class="btn" style="width:100%">${c.enabled ? (ar ? 'ادفع ' + total + ' جنيه' : 'Pay ' + total + ' EGP') : (ar ? 'سجّل طلبي بدون دفع' : 'Send my request without paying')}</button>
+  </div>`;
+  document.body.appendChild(d);
+  document.getElementById('badge_pay_go').onclick = function(){
+    const cfg = payCfg();
+    if (cfg.enabled && cfg.checkoutUrl) { location.href = cfg.checkoutUrl + (cfg.checkoutUrl.indexOf('?') >= 0 ? '&' : '?') + 'amount=' + badgeTotal(); return; }
+    d.remove();
+    requestVerify();
+  };
+};
 </script>
 </body>
 </html>
