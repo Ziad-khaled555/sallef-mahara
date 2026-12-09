@@ -207,6 +207,8 @@ function skelCards(n) {
   return out;
 }
 function onboarding() {
+  /* retired: the per-user three-card welcome below replaces this, and its copy said sessions are live video, which they are not */
+  return;
   if (localStorage.getItem('sm_onboard')) return;
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:160;display:flex;align-items:center;justify-content:center;padding:18px';
@@ -2046,7 +2048,6 @@ async function boot() {
   await refreshAll();
   await loadInbox();
   render();
-  setTimeout(onboarding, 700);
   subscribe();
   pushState().then((st)=>{ D.push=st; if(st==='on'){ ensurePushSub(); } if(D.screen==='settings') render(); });
   const qp=new URLSearchParams(location.search);
