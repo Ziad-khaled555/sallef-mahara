@@ -8,8 +8,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;                       // supabase والملفات الخارجية: شبكة مباشرة
   if (e.request.mode === 'navigate' || e.request.destination === 'document') return; // الهيكل دايماً من الشبكة
-  if (/\.(png|jpg|jpeg|svg|ico|webp)$/.test(u.pathname)) {
-    e.respondWith(caches.open('sallef-assets-v1').then(async (c) => {
+  if (/\.(png|jpg|jpeg|svg|ico|webp)$/.test(u.pathname) && !/^\/avatars\//.test(u.pathname)) {
+    e.respondWith(caches.open('sallef-assets-v2').then(async (c) => {
       const hit = await c.match(e.request);
       const net = fetch(e.request).then((r) => { c.put(e.request, r.clone()); return r; }).catch(() => hit);
       return hit || net;
