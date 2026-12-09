@@ -2694,5 +2694,53 @@ window.openBadgePay = function(){
   };
 };
 </script>
+<script>
+/* --- سبب ترجع تاني: أقرب جلسة ليك، على الرئيسية --- */
+(function(){
+  function ar(){ return !D || D.lang !== 'en'; }
+  function upcoming(){
+    if (!D || !D.sessions) return null;
+    const now = Date.now();
+    return D.sessions
+      .filter(s => s.status === 'accepted' && s.scheduled_at && new Date(s.scheduled_at).getTime() > now)
+      .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at))[0] || null;
+  }
+  function inject(){
+    const old = document.getElementById('sallef_next'); if (old) old.remove();
+    if (!D || !D.user || D.screen !== 'home') return;
+    const s = upcoming(); if (!s) return;
+    const host = document.getElementById('app'); if (!host) return;
+    const other = (s.teacher_id === D.user.id ? s.learner : s.teacher) || {};
+    const when = new Date(s.scheduled_at);
+    const diff = when.getTime() - Date.now();
+    const soon = diff <= 36e5;
+    const label = when.toLocaleString(ar() ? 'ar-EG' : 'en-GB', { weekday: 'long', hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'numeric' });
+    const d = document.createElement('div');
+    d.id = 'sallef_next';
+    d.className = 'card';
+    d.style.cssText = 'border:1px solid rgba(91,140,255,.45);background:rgba(91,140,255,.08)';
+    d.innerHTML = `<div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="font-size:20px">${soon ? '⏰' : '📅'}</div>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:14px">${ar() ? 'جلستك الجاية مع ' + (other.name || '') : 'Your next session with ' + (other.name || '')}</div>
+        <div class="muted" style="font-size:12px;margin-top:2px">${s.skill ? esc(s.skill) + ' · ' : ''}${label}${soon ? (ar() ? ' · قربت' : ' · soon') : ''}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          ${s.room ? `<a class="btn sm" href="${esc(s.room)}" target="_blank" rel="noopener">${ar() ? 'افتح المكالمة' : 'Open the call'}</a>` : ''}
+          <button class="btn sm ghost" onclick="D.screen='sessions';render()">${ar() ? 'كل الجلسات' : 'All sessions'}</button>
+        </div>
+      </div>
+    </div>`;
+    const firstCard = host.querySelector('.card');
+    if (firstCard && firstCard.parentNode === host) host.insertBefore(d, firstCard);
+    else host.appendChild(d);
+  }
+  const prev = window.render;
+  window.render = function(){
+    const out = prev.apply(this, arguments);
+    setTimeout(inject, 80);
+    return out;
+  };
+})();
+</script>
 </body>
 </html>
