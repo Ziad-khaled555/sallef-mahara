@@ -520,14 +520,19 @@ async function googleBack(u) {
   function closeB(){ if (B) { try { window.Capacitor.Plugins.Browser.close(); } catch(_){} } }
   if (err) { closeB(); D.authMsg = ''; render(); return toast((D.lang === 'ar' ? 'جوجل رجّع خطأ: ' : 'Google returned an error: ') + err, true); }
   if (code) {
+    var isReset = u.indexOf('reset') >= 0 || p.get('type') === 'recovery';
     try {
       var r = await sb.auth.exchangeCodeForSession(code);
       if (r && r.error) throw r.error;
     } catch (e) {
       closeB(); D.authMsg = ''; render();
-      return toast((D.lang === 'ar' ? 'الدخول بجوجل مكمّلش. جرّب تاني أو ادخل بالإيميل.' : 'Google sign-in did not complete. Try again or use email.'), true);
+      return toast(isReset
+        ? (D.lang === 'ar' ? 'لينك استعادة كلمة السر مكمّلش. جرّب تطلب لينك جديد.' : 'The password reset link did not work. Request a new one.')
+        : (D.lang === 'ar' ? 'الدخول بجوجل مكمّلش. جرّب تاني أو ادخل بالإيميل.' : 'Google sign-in did not complete. Try again or use email.'), true);
     }
-    closeB(); await boot(); return;
+    closeB();
+    if (isReset) { D.recover = true; D.screen = 'reset'; render(); return; }
+    await boot(); return;
   }
   closeB(); D.authMsg = ''; render();
   toast((D.lang === 'ar' ? 'الرجوع من جوجل من غير رمز دخول. جرّب تاني.' : 'Came back from Google without a sign-in code. Try again.'), true);
@@ -1444,8 +1449,8 @@ const FAQ = [
     ar:'لو رسالة التأكيد مش واصلة: بص في Spam/Promotions، اتأكد إن الإيميل مكتوب صح، واستنى دقيقة وجرب تاني. الإيميلات المؤقتة مرفوضة. لو لسه، ابعت للدعم.',
     en:'If the verification email did not arrive: check Spam/Promotions, make sure the address is right, wait a minute and try again. Temporary emails are rejected. If it still does not arrive, message support.' },
   { id:'forgot', kw:['نسيت الباسورد','نسيت كلمة السر','نسيت','استعاده','forgot my password','forgot password','forgot','reset password'],
-    ar:'لو نسيت كلمة السر: مفيش استعادة تلقائية لسه. ابعت للدعم من هنا واكتب إيميل حسابك وهنساعدك ترجع لحسابك.',
-    en:'If you forgot your password: there is no automatic reset yet. Message support here with your account email and we will help you get back in.' },
+    ar:'لو نسيت كلمة السر: من شاشة الدخول دوس «نسيت كلمة السر؟»، اكتب إيميلك، وهيوصلك لينك تعمل بيه كلمة سر جديدة. لو الميل مجاش، بص في السبام واستنى شوية، أو ابعت للدعم من هنا.',
+    en:'If you forgot your password: on the sign-in screen tap “Forgot password?”, enter your email, and you will get a link to set a new password. If the email does not arrive, check spam and wait a bit, or message support here.' },
   { id:'password', kw:['باسورد','كلمه السر','كلمة السر','password','pass'],
     ar:'كلمة السر لازم 8 حروف على الأقل، وفيها حرف كبير وحرف صغير ورقم ورمز زي !@#$. أيقونة العين جنب الخانة توريك اللي كتبته.',
     en:'A password needs at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol like !@#$. The eye icon shows what you typed.' },
@@ -2832,7 +2837,7 @@ try {
     Cap.Plugins.App.addListener('appUrlOpen', async function(e){
       var u = (e && e.url) || '';
       if (!u) return;
-      if (u.indexOf('auth') >= 0 && (u.indexOf('code=') >= 0 || u.indexOf('error') >= 0)) {
+      if ((u.indexOf('code=') >= 0 || u.indexOf('error') >= 0) && (u.indexOf('auth') >= 0 || u.indexOf('reset') >= 0)) {
         try { await googleBack(u); } catch(_){}
         return;
       }
