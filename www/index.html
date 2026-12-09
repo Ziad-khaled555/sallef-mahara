@@ -258,6 +258,8 @@ function pickAvatar(ev) {
 }
 async function resizeAndUpload(file) {
   try {
+    if (!file.type || file.type.indexOf('image/') !== 0) return toast(D.lang === 'ar' ? 'اختار صورة بس (jpg أو png).' : 'Pick an image file only (jpg or png).', true);
+    if (file.size > 5 * 1024 * 1024) return toast(D.lang === 'ar' ? 'الصورة كبيرة — أقصى حجم ٥ ميجا.' : 'Image too large — 5 MB max.', true);
     const img = new Image(); const u = URL.createObjectURL(file);
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = u; });
     const S = 320; const c = document.createElement('canvas'); c.width = S; c.height = S;
@@ -692,12 +694,26 @@ async function rateSession(sessionId, rateeId, starsVal, comment) {
   toast(t('rate_ok'));
   render();
 }
+function nameLockText(p) {
+  if (!p || !p.name_changed_at) return D.lang === 'ar' ? 'تقدر تغيّر اسمك مرة كل ٣٠ يوم.' : 'You can change your name once every 30 days.';
+  var t0 = new Date(p.name_changed_at).getTime();
+  var days = Math.ceil((t0 + 30 * 86400000 - Date.now()) / 86400000);
+  if (days <= 0) return D.lang === 'ar' ? 'تقدر تغيّر اسمك دلوقتي.' : 'You can change your name now.';
+  var d = new Date(t0 + 30 * 86400000);
+  var ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return D.lang === 'ar' ? ('تقدر تغيّر اسمك بعد ' + days + ' يوم (من ' + ds + ').') : ('You can change your name in ' + days + ' days (from ' + ds + ').');
+}
 async function saveProfile() {
   const name = $('#p_name').value.trim(), bio = $('#p_bio').value.trim(), city = $('#p_city').value.trim();
   const teach = $('#p_teach').value.split(',').map(s => s.trim()).filter(Boolean);
   const learn = $('#p_learn').value.split(',').map(s => s.trim()).filter(Boolean);
   const { error } = await sb.from('profiles').update({ name, bio, city, teach, learn, lang: D.lang, theme: D.theme }).eq('id', D.user.id);
-  if (error) return toast(error.message, true);
+  if (error) {
+    if (String(error.message || '').indexOf('name_change_locked') > -1) {
+      return toast(D.lang === 'ar' ? 'الاسم بيتغير مرة كل ٣٠ يوم. ' + nameLockText(D.profile) : 'Name can change once every 30 days. ' + nameLockText(D.profile), true);
+    }
+    return toast(error.message, true);
+  }
   await loadProfile(); D.screen = 'profile'; render();
 }
 async function addCert() {
@@ -951,7 +967,7 @@ function viewEdit() {
       <label class="btn ghost sm" style="margin:0;cursor:pointer;color:var(--g);font-weight:700;font-size:13px">${t('av_gallery')}<input type="file" accept="image/*" onchange="pickAvatar(event)" style="display:none"></label>
       <label class="btn ghost sm" style="margin:0;cursor:pointer;color:var(--g);font-weight:700;font-size:13px">${t('av_camera')}<input type="file" accept="image/*" capture="user" onchange="pickAvatar(event)" style="display:none"></label>
     </div>
-    <div class="fld"><label>${t('name')}</label><input class="inp" id="p_name" value="${esc(p.name || '')}"></div>
+    <div class="fld"><label>${t('name')}</label><input class="inp" id="p_name" value="${esc(p.name || '')}"><div class="muted" id="name_lock" style="font-size:12px;margin-top:4px">${nameLockText(p)}</div></div>
     <div class="fld"><label>${t('city')}</label><input class="inp" id="p_city" value="${esc(p.city || '')}"></div>
     <div class="fld"><label>${t('teach')} (،)</label><input class="inp" id="p_teach" value="${esc((p.teach || []).join(', '))}"></div>
     <div class="fld"><label>${t('learn')} (،)</label><input class="inp" id="p_learn" value="${esc((p.learn || []).join(', '))}"></div>
@@ -1507,15 +1523,43 @@ async function supportEscalate(text) {
   const { error } = await sb.from('support_messages').insert({ user_id: D.user.id, body: text });
   if (error) return toast(error.message, true);
   D.support.push({ from: 'bot', text: t('sup_saved') });
+  await loadSupport();
   render();
 }
+async function loadSupport() {
+  D.supRows = [];
+  if (!D.user) return;
+  const { data } = await sb.from('support_messages').select('id,body,admin_reply,replied_at,status,created_at,read_by_user').eq('user_id', D.user.id).order('created_at', { ascending: false }).limit(50);
+  D.supRows = (data || []).slice().reverse();
+}
+async function supportThreadSend() {
+  const el = $('#sup_text'); const v = (el && el.value || '').trim();
+  if (!v || !D.user) return;
+  const { error } = await sb.from('support_messages').insert({ user_id: D.user.id, body: v });
+  if (error) return toast(error.message, true);
+  if (el) el.value = '';
+  await loadSupport(); render();
+  const box = document.querySelector('.supbox'); if (box) box.scrollIntoView({ block: 'end' });
+}
+function supThreadHTML() {
+  const rows = D.supRows || [];
+  const head = `<div class="muted" style="margin:18px 2px 8px;font-size:12px">${D.lang === 'ar' ? 'محادثتك مع الدعم' : 'Your conversation with support'}</div>`;
+  const list = rows.length ? rows.map(r => {
+    const mine = `<div class="msg me">${esc(r.body)}</div>`;
+    const reply = r.admin_reply ? `<div class="msg them">${esc(r.admin_reply)}<div class="muted" style="font-size:10px;margin-top:4px">${D.lang === 'ar' ? 'الدعم' : 'Support'}${r.replied_at ? ' · ' + fmt(r.replied_at) : ''}</div></div>` : `<div class="muted" style="font-size:11px;margin:2px 2px 10px">${D.lang === 'ar' ? 'وصلت للدعم — في انتظار الرد.' : 'Received by support — waiting for a reply.'}</div>`;
+    return mine + reply;
+  }).join('') : `<div class="empty" style="padding:10px 0">${D.lang === 'ar' ? 'لسه مفيش رسايل. اكتب رسالتك تحت وهتوصل لصاحب التطبيق.' : 'No messages yet. Write below and it reaches the app owner.'}</div>`;
+  const box = `<div class="supbox" style="display:flex;gap:8px;margin-top:10px"><input class="inp" id="sup_text" placeholder="${D.lang === 'ar' ? 'اكتب رسالتك للدعم…' : 'Write to support…'}" style="margin:0" onkeydown="if(event.key==='Enter')supportThreadSend()"><button class="btn sm" onclick="supportThreadSend()">${t('sup_send')}</button></div>`;
+  return head + list + box;
+}
 function viewSupport() {
+  if (D.user && !D.supLoaded) { D.supLoaded = true; loadSupport().then(function(){ try { render(); } catch(e){} }); }
   if (!D.support.length) supPush('bot', t('sup_intro'));
   const msgs = D.support.map(m => `<div class="msg ${m.from === 'me' ? 'me' : 'them'}">${esc(m.text)}${m.offer ? `<div style="margin-top:8px"><button class="btn sm" onclick='supportEscalate(${JSON.stringify(m.src)})'>${t('sup_escalate')}</button></div>` : ''}</div>`).join('');
   const chips = FAQ.filter(f => f.chip).map(f => { const L = SUP_LABEL[f.id] || { ar: f.id, en: f.id }; return `<button class="btn sm ghost" style="margin:0 4px 6px 0;font-size:12px" onclick="supportAsk('${f.id}')">${D.lang === 'ar' ? L.ar : L.en}</button>`; }).join('');
   return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='settings';render()">${t('back')}</button>
       <div style="text-align:center"><div style="font-weight:800">${t('bot_name')}</div><div class="muted">${t('support_chat')}</div></div><span style="width:60px"></span></div>
-    <div style="padding:0 16px 160px">${msgs}<div style="margin-top:10px">${chips}</div></div>
+    <div style="padding:0 16px 160px">${msgs}<div style="margin-top:10px">${chips}</div>${supThreadHTML()}</div>
     <div class="chatbox"><input class="inp" id="s_text" placeholder="${t('sup_ph')}" style="margin:0" onkeydown="if(event.key==='Enter')supportSend()"><button class="btn sm" onclick="supportSend()">${t('sup_send')}</button></div>`;
 }
 
@@ -1786,6 +1830,7 @@ async function createPost() {
   const { error } = await sb.from('posts').insert({ user_id: D.user.id, body: body, image_url: D.postImg || null });
   if (btn) btn.disabled = false;
   if (error) return toast(error.message, true);
+  if (el) el.value = '';
   D.postImg = null;
   D.feedLimit = 10;
   await loadPosts();
@@ -1987,7 +2032,11 @@ async function quickComment(pid) {
   el.value = '';
   render();
   const { error } = await sb.from('post_comments').insert({ post_id: pid, user_id: D.user.id, body: v });
-  if (error) { toast(errMsg(error), true); }
+  if (error) {
+    D.feedComments[pid] = (D.feedComments[pid] || []).filter(x => x.id !== tmp.id);
+    var back = document.getElementById('fc_' + pid); if (back && !back.value) back.value = v;
+    toast(errMsg(error), true);
+  }
   await loadFeedComments((D.posts || []).map(p => p.id));
   render();
 }
@@ -2382,7 +2431,7 @@ async function adminDeleteOffer(id) {
 
 function ownerTabBar() {
   const tab = (k, label) => `<button class="btn sm ${D.ownerTab === k ? '' : 'ghost'}" onclick="D.ownerTab='${k}';ownerEnter('${k}')">${label}</button>`;
-  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}</div>`;
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}${tab('support', (D.lang === 'ar' ? 'الدعم' : 'Support') + ((D.supOpen || 0) ? ' (' + D.supOpen + ')' : ''))}</div>`;
 }
 
 async function ownerEnter(k) {
@@ -2390,9 +2439,25 @@ async function ownerEnter(k) {
   if (k === 'stats') await loadStats();
   if (k === 'reports') await loadReports();
   if (k === 'accounts') await Promise.all([loadBanned(), loadReports()]);
+  if (k === 'support') await loadAdminSupport();
   render();
 }
 
+async function loadAdminSupport() {
+  const { data, error } = await sb.from('support_messages').select('id,user_id,body,admin_reply,replied_at,status,created_at,profiles(name)').order('created_at', { ascending: false }).limit(100);
+  if (error) { toast(error.message, true); D.adminSupport = []; D.supOpen = 0; return; }
+  D.adminSupport = data || [];
+  D.supOpen = D.adminSupport.filter(r => !r.admin_reply).length;
+}
+async function adminReply(id) {
+  const el = document.getElementById('rep_' + id);
+  const v = (el && el.value || '').trim();
+  if (!v) return toast(D.lang === 'ar' ? 'اكتب الرد الأول.' : 'Write the reply first.', true);
+  const { error } = await sb.from('support_messages').update({ admin_reply: v, replied_at: new Date().toISOString(), replied_by: D.user.id, status: 'answered', read_by_user: false }).eq('id', id);
+  if (error) return toast(error.message, true);
+  toast(D.lang === 'ar' ? 'الرد اتبعت.' : 'Reply sent.');
+  await loadAdminSupport(); render();
+}
 function ownerReportRow(r, isOpen) {
   const reason = (typeof REPORT_REASONS !== 'undefined' ? REPORT_REASONS.find(x => x.id === r.reason) : null);
   const label = (reason && (D.lang === 'ar' ? reason.ar : reason.en)) || r.reason;
@@ -2449,6 +2514,17 @@ function viewOwner() {
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">${box(s.active7, t('st_active'))}${box(s.returning, t('st_return'))}${box(s.signups7, t('st_signups'))}${box(s.logins, t('st_logins'))}</div>
         <div class="card"><h2>${t('st_14')}</h2><div class="row" style="gap:3px;align-items:flex-end;height:100px">${bars || `<div class="muted">${t('st_none')}</div>`}</div></div>`;
     }
+  } else if (tab === 'support') {
+    const rows = D.adminSupport || [];
+    body = rows.length ? rows.map(r => {
+      const nm = (r.profiles && r.profiles.name) || (D.lang === 'ar' ? 'مستخدم' : 'User');
+      return `<div class="card" style="padding:12px">
+        <div class="between"><div style="font-weight:800">${esc(nm)}</div><span class="chip">${r.admin_reply ? (D.lang === 'ar' ? 'اترد عليه' : 'answered') : (D.lang === 'ar' ? 'مستني رد' : 'waiting')}</span></div>
+        <div class="muted" style="font-size:11px;margin-bottom:6px">${r.created_at ? fmt(r.created_at) : ''}</div>
+        <div style="font-size:14px;line-height:1.8;background:var(--soft);border-radius:12px;padding:9px 12px">${esc(r.body)}</div>
+        ${r.admin_reply ? `<div class="muted" style="font-size:12px;margin-top:8px">${D.lang === 'ar' ? 'ردك:' : 'Your reply:'} ${esc(r.admin_reply)}</div>` : `<div style="margin-top:8px"><textarea class="inp" id="rep_${r.id}" rows="2" placeholder="${D.lang === 'ar' ? 'اكتب ردك…' : 'Write your reply…'}"></textarea><button class="btn sm" onclick="adminReply('${r.id}')">${D.lang === 'ar' ? 'ابعت الرد' : 'Send reply'}</button></div>`}
+      </div>`;
+    }).join('') : `<div class="empty">${D.lang === 'ar' ? 'مفيش رسايل دعم.' : 'No support messages.'}</div>`;
   } else {
     const list = D.adminUsers || [];
     body = `<div class="card"><input class="inp" id="u_q" placeholder="${t('o_search')}" onkeydown="if(event.key==='Enter')searchUsers(this.value)">
