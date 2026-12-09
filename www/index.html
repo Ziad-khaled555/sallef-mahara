@@ -2294,7 +2294,10 @@ async function requestVerify() {
     .update({ verify_status: 'pending', verify_note: note, verify_at: new Date().toISOString() })
     .eq('id', D.user.id);
   if (error) return toast(error.message, true);
-  await loadProfile(); render(); toast(t('ver_sent'));
+  await loadProfile(); render();
+  toast(D.lang === 'ar'
+    ? 'طلبك وصل للمالك. لو الدفع لسه مقفول مش هيتخصم منك حاجة، وهنبلغك أول ما يفتح.'
+    : 'Your request reached the owner. If payment is still closed nothing is charged, and you will hear from us when it opens.');
 }
 
 /* ---------- مكان الجلسة: لينك ميت/زوم ---------- */
@@ -2380,7 +2383,8 @@ viewProfile = function () {
       <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${t('ver_hint')}</div>
       <input class="inp" id="ver_note" placeholder="${t('ver_ph')}" value="${esc(p.verify_note || '')}">
       <button class="btn" onclick="openBadgePay()">${D.lang === 'ar' ? 'الشارة بـ ' + badgeTotal() + ' جنيه' : 'Get the badge for ' + badgeTotal() + ' EGP'}</button>
-      <div class="muted" style="font-size:11px;margin-top:6px">${D.lang === 'ar' ? 'بتشوف السعر كامل قبل ما تدفع، مفيش حاجة مخفية.' : 'You see the full price before paying. Nothing hidden.'}</div>`;
+      <div class="muted" style="font-size:11px;margin-top:6px">${D.lang === 'ar' ? 'بتشوف السعر كامل قبل ما تدفع، مفيش حاجة مخفية.' : 'You see the full price before paying. Nothing hidden.'}</div>
+      <div class="muted" style="font-size:12px;line-height:1.9;margin-top:10px">${D.lang === 'ar' ? 'الشارة بتظهر جنب اسمك في كل مكان في التطبيق، وبتقول للناس إن حد من الفريق راجع حسابك بنفسه. مفيش حد بياخدها أوتوماتيك.' : 'The badge shows next to your name everywhere in the app, and tells people a real person on the team checked your account. Nobody gets it automatically.'}</div>`;
   }
   return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
     <div class="card" style="text-align:center">
