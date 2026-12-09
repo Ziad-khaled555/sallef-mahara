@@ -2572,5 +2572,84 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',(e)=>{ const u=e.data&&e.data.go; if(!u) return; try{ const q=new URL(u).searchParams.get('chat'); if(q) openChat(q); }catch(_){} });
 </script>
+<script>
+/* --- first run: three honest cards for a brand new person --- */
+(function(){
+  var KEY = function(){ try { return 'sallef.welcome.' + (D.user && D.user.id ? D.user.id : 'guest'); } catch(e){ return 'sallef.welcome'; } };
+  var step = 0;
+  function ar(){ return (D && D.lang) ? D.lang === 'ar' : true; }
+  function done(){ try { return localStorage.getItem(KEY()) === '1'; } catch(e){ return false; } }
+  function mark(){ try { localStorage.setItem(KEY(), '1'); } catch(e){} }
+  function el(){ return document.getElementById('sallef_welcome'); }
+  function close(){ var e = el(); if (e) e.remove(); mark(); }
+
+  window.welcomeNext = function(){ step = Math.min(step + 1, 2); paint(); };
+  window.welcomeClose = function(){ close(); };
+  window.welcomeStart = function(kind){
+    close();
+    if (kind === 'post') { D.screen = 'new'; render(); }
+    else { D.screen = 'community'; render(); }
+  };
+
+  var cards = function(){
+    if (ar()) return [
+      { t: 'إيه الحكاية؟', b: 'سلّف مهارة مكان بسيط: حد عنده مهارة يعلّمها، وحد عايز يتعلّمها. مش كورسات ولا فلوس كتير، حد بيعلّم حد.' },
+      { t: 'إزاي بتحصل الجلسة؟', b: 'بتختار الشخص، بتتفقوا على ميعاد، وبيتبعتلكم لينك ميتنج أو زووم. الكلام والفلوس بره التطبيق، إحنا بس بنوصّل الناس ببعض.' },
+      { t: 'ابدأ بحاجة واحدة', b: 'انشر مهارة بتعرفها، أو شوف اللي الناس بتعلّمه. أول خطوة بتاخد دقيقة.' }
+    ];
+    return [
+      { t: 'What is this?', b: 'A simple place: someone has a skill to teach, someone wants to learn it. No big courses, no big money, one person teaching another.' },
+      { t: 'How does a session work?', b: 'Pick a person, agree a time, and you both get a Meet or Zoom link. Payment and talking happen outside the app; we just connect people.' },
+      { t: 'Start with one thing', b: 'Post a skill you know, or look at what people are teaching. The first step takes a minute.' }
+    ];
+  };
+
+  function paint(){
+    var e = el(); if (!e) return;
+    var c = cards()[step];
+    var isLast = step === 2;
+    e.querySelector('[data-wt]').textContent = c.t;
+    e.querySelector('[data-wb]').textContent = c.b;
+    e.querySelector('[data-wdots]').innerHTML = cards().map(function(_, i){
+      return '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 3px;background:' + (i === step ? '#fff' : 'rgba(255,255,255,.35)') + '"></span>';
+    }).join('');
+    e.querySelector('[data-wnext]').textContent = isLast ? (ar() ? 'يلا نبدأ' : 'Let\'s start') : (ar() ? 'التالي' : 'Next');
+    e.querySelector('[data-wnext]').onclick = isLast ? function(){ window.welcomeStart('browse'); } : window.welcomeNext;
+    e.querySelector('[data-wpost]').style.display = isLast ? 'block' : 'none';
+  }
+
+  window.__sallefWelcome = function(){
+    if (done()) return;
+    if (!D || !D.user) return;
+    if (D.screen !== 'home') return;
+    if (el()) return;
+    var c = cards()[step];
+    var d = document.createElement('div');
+    d.id = 'sallef_welcome';
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,14,20,.92);display:flex;align-items:center;justify-content:center;padding:22px;font-family:inherit';
+    d.innerHTML = ''
+      + '<div style="width:100%;max-width:420px;background:linear-gradient(160deg,#1c2333,#141821);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px 20px 18px;color:#fff">'
+      + '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">'
+      + '    <div style="font-size:13px;opacity:.6">' + (ar() ? 'قبل ما تبدأ' : 'Before you start') + '</div>'
+      + '    <button onclick="welcomeClose()" style="background:transparent;border:0;color:#fff;opacity:.55;font-size:22px;line-height:1;cursor:pointer" aria-label="' + (ar() ? 'إغلاق' : 'Close') + '">&times;</button>'
+      + '  </div>'
+      + '  <div data-wt style="font-size:21px;font-weight:800;margin-bottom:10px"></div>'
+      + '  <div data-wb style="font-size:15px;line-height:1.85;opacity:.85;margin-bottom:18px"></div>'
+      + '  <div data-wdots style="text-align:center;margin-bottom:16px"></div>'
+      + '  <button data-wnext style="width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--g,#5b8cff),var(--g2,#8b5bff));color:#fff;font-size:16px;font-weight:700;cursor:pointer"></button>'
+      + '  <button data-wpost onclick="welcomeStart(\'post\')" style="display:none;width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;font-size:15px;font-weight:600;cursor:pointer">' + (ar() ? 'انشر مهارة عندك' : 'Post a skill you have') + '</button>'
+      + '</div>';
+    document.body.appendChild(d);
+    paint();
+  };
+
+  var prev = window.render;
+  window.render = function(){
+    var out = prev.apply(this, arguments);
+    setTimeout(window.__sallefWelcome, 60);
+    return out;
+  };
+})();
+</script>
 </body>
 </html>
