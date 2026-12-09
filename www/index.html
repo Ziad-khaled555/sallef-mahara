@@ -128,8 +128,15 @@ const sq = (v) => String(v == null ? '' : v).replace(/['"<>&`]/g, ' ').slice(0, 
 function avatarHTML(p, style) {
   const u = (p && p.avatar_url) || '';
   const st = style || '';
-  if (u) return `<img class="av" src="${esc(u)}" alt="" loading="lazy" decoding="async" style="object-fit:cover;${st}">`;
+  if (u) return `<img class="av" src="${esc(u)}" alt="" loading="lazy" decoding="async" data-n="${esc(((p && p.name) || '؟').slice(0, 1))}" onerror="avFallback(this)" style="object-fit:cover;${st}">`;
   return `<div class="av" style="${st}">${esc(((p && p.name) || '؟').slice(0, 1))}</div>`;
+}
+function avFallback(img) {
+  const d = document.createElement('div');
+  d.className = 'av';
+  d.setAttribute('style', img.getAttribute('style') || '');
+  d.textContent = img.getAttribute('data-n') || '؟';
+  if (img.parentNode) img.parentNode.replaceChild(d, img);
 }
 function badgeHTML(p) {
   if (!p || !p.verified) return '';
