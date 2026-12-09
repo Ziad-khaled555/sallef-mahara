@@ -7,7 +7,7 @@
     "serve": "npx --yes serve www -l 8080",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
-    "android:apk": "cd android && ./gradlew assembleDebug"
+    "android:apk": "cap sync android && rm -rf android/app/src/main/assets/public/download && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
     "@capacitor/android": "^6.1.2",

@@ -370,6 +370,9 @@ const T = {
     sending:'One moment…', welcome:'Welcome', city:'City', edit_profile:'Edit profile', my_offers:'My offers',
     session_with:'with', minutes:'min', dur:'Session length', dur_hint:'The teacher sets how long the session is', rate_ok:'Rating saved', comment:'Comment', save_ok:'Saved', cert_title:'Certificate title', cert_issuer:'Issuer', cert_year:'Year' }
 };
+/* مفاتيح شاشة "مفيش نت": كانت بتظهر خام (offline_t / offline_s / retry) */
+Object.assign(T.ar, { offline_t: 'مفيش إنترنت', offline_s: 'التطبيق شغال أونلاين بس. ارجع للنت وكمّل.', retry: 'حاول تاني' });
+Object.assign(T.en, { offline_t: 'No internet', offline_s: 'The app works online only. Get back on the network to continue.', retry: 'Try again' });
 const t = (k) => (T[D.lang] && T[D.lang][k]) || T.ar[k] || k;
 
 /* ---------- theme / dir ---------- */
