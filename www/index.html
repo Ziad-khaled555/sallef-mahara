@@ -146,6 +146,30 @@ body.scrolled .hdr{border-bottom-color:var(--line)}
 </div>
 <script>
 (function(){
+  var el=null;
+  function show(){
+    if(el || !document.body) return;
+    el=document.createElement('div');
+    el.id='net_banner';
+    el.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99997;background:#D93A3A;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl;flex-wrap:wrap';
+    el.innerHTML='<span>مفيش نت — التطبيق محتاج اتصال عشان يجيب البيانات.</span>'
+      + '<button onclick="location.reload()" style="border:0;border-radius:10px;padding:7px 12px;background:#fff;color:#D93A3A;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer">حاول تاني</button>';
+    document.body.appendChild(el);
+    try { document.body.style.paddingTop='46px'; } catch(e){}
+  }
+  function hide(){
+    if(el){ try{ el.remove(); }catch(e){} el=null; try{ document.body.style.paddingTop=''; }catch(e){} }
+    var a=document.getElementById('app');
+    if(a && !a.innerHTML.trim()){ try{ location.reload(); }catch(e){} }
+  }
+  window.__sallefNetBanner=show;
+  window.addEventListener('offline', show);
+  window.addEventListener('online', hide);
+  if(!navigator.onLine) setTimeout(show, 200);
+})();
+</script>
+<script>
+(function(){
   var shown=false;
   function show(msg){ try{ if(shown) return; shown=true; var b=document.getElementById('boot_fallback'); if(!b) return; b.style.display='block'; document.getElementById('boot_msg').textContent=msg||''; }catch(e){} }
   window.__sallefShowError=show;
@@ -447,6 +471,10 @@ async function doSignup() {
   await boot();
 }
 function googleEnabled() {
+  // Google OAuth cannot hand a session back inside an embedded WebView, so the installed app
+  // uses email + password only until the system-browser flow is wired and proven on a device.
+  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (native) return false;
   return !!(window.CONFIG && window.CONFIG.oauth && window.CONFIG.oauth.google);
 }
 function googleRedirect() {
@@ -2739,13 +2767,13 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
 
   var cards = function(){
     if (ar()) return [
-      { t: 'إيه الحكاية؟', b: 'سلّف مهارة مكان بسيط: حد عنده مهارة يعلّمها، وحد عايز يتعلّمها. مش كورسات ولا فلوس كتير، حد بيعلّم حد.' },
-      { t: 'إزاي بتحصل الجلسة؟', b: 'بتختار الشخص، بتتفقوا على ميعاد، وبيتبعتلكم لينك ميتنج أو زووم. الكلام والفلوس بره التطبيق، إحنا بس بنوصّل الناس ببعض.' },
+      { t: 'إيه الحكاية؟', b: 'سلّف مهارة مكان بسيط ومجاني: حد عنده مهارة يعلّمها، وحد عايز يتعلّمها. الناس بتفيد بعض، وكل واحد بيكسب حاجة.' },
+      { t: 'إزاي بتحصل الجلسة؟', b: 'بتختار الشخص، بتتفقوا على ميعاد، وبيوصلكم لينك ميتنج أو زووم تعملوا المكالمة عليه. مفيش أي فلوس بتتدفع لحد بره التطبيق.' },
       { t: 'ابدأ بحاجة واحدة', b: 'انشر مهارة بتعرفها، أو شوف اللي الناس بتعلّمه. أول خطوة بتاخد دقيقة.' }
     ];
     return [
-      { t: 'What is this?', b: 'A simple place: someone has a skill to teach, someone wants to learn it. No big courses, no big money, one person teaching another.' },
-      { t: 'How does a session work?', b: 'Pick a person, agree a time, and you both get a Meet or Zoom link. Payment and talking happen outside the app; we just connect people.' },
+      { t: 'What is this?', b: 'A simple, free place: someone has a skill to teach, someone wants to learn it. People help each other and both come out ahead.' },
+      { t: 'How does a session work?', b: 'Pick a person, agree a time, and you both get a Meet or Zoom link for the call. No money is paid to anyone outside the app.' },
       { t: 'Start with one thing', b: 'Post a skill you know, or look at what people are teaching. The first step takes a minute.' }
     ];
   };
