@@ -671,15 +671,20 @@ function filteredOffers() {
 }
 function offerCard(o) {
   const p = o.profiles || {};
-  return `<div class="card" onclick="requestSession('${o.id}')" style="cursor:pointer">
+  return `<div class="card" onclick="openOfferCard('${o.id}')" style="cursor:pointer">
       <div class="row">${avatarHTML(p)}
         <div style="flex:1"><div style="font-weight:800">${esc(o.teach_skill)}</div>
           <div class="muted">${esc(p.name || '')}${badgeHTML(p)} ${p.rating ? '· ' + Number(p.rating).toFixed(1) + ' ★' : ''} · ${t('minutes')} ${o.mins}${p.is_demo ? ' · ' + t('demo') : ''}</div></div>
-        <span class="chip">${t('request')}</span>
+        <button class="btn sm" style="padding:7px 12px" onclick="event.stopPropagation();requestSession('${o.id}')">${t('request')}</button>
         <button class="btn sm ghost" onclick="event.stopPropagation();shareOffer('${o.id}')" style="padding:7px 9px">↗</button></div>
       <div style="margin-top:8px"><span class="tag">${catLabel(o.category || 'other')}</span>${o.want_skill ? `<span class="tag">${t('learn')}: ${esc(o.want_skill)}</span>` : ''}</div>
       ${o.body ? `<div class="muted" style="margin-top:4px">${esc(o.body)}</div>` : ''}
     </div>`;
+}
+function openOfferCard(id) {
+  const o = (D.offers || []).find(function (x) { return x.id === id; });
+  if (!o) return;
+  D.shared = o; D.screen = 'offer'; render();
 }
 function renderFeed() {
   const box = $('#feed'); if (!box) return;
