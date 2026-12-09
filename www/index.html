@@ -1,0 +1,2576 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7C66">
+<title>سلّف مهارة</title>
+<link rel="preconnect" href="https://xsmtszexmzerghromxjr.supabase.co" crossorigin>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--g:#0E7C66;--g2:#49C0A2;--bg:#F4F7F5;--card:#fff;--ink:#12201B;--mut:#6C7C75;--line:#E3EAE6;--warn:#C4452F;--soft:#E9F5F1}
+body.dark{--bg:#0B1714;--card:#12211C;--ink:#EAF3EF;--mut:#9FB4AC;--line:#20332C;--soft:#14312A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Cairo',-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl}
+body[dir=ltr]{direction:ltr}
+body{min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:520px;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:80px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 8px}
+.hdr h1{font-size:19px;margin:0}
+.muted{color:var(--mut);font-size:12.5px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 16px;box-shadow:0 6px 18px rgba(18,32,27,.07)}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--card);color:var(--g);border:1.5px solid var(--line)}
+.btn.sm{padding:9px 13px;font-size:13px;width:auto;border-radius:11px}
+.btn.red{background:var(--warn)}
+.inp{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);margin-bottom:10px}
+.inp:focus{outline:2px solid var(--g2);border-color:transparent}
+.pw-wrap{position:relative}
+.pw-wrap .eye{position:absolute;inset-inline-end:10px;top:9px;background:none;border:0;font-size:16px;cursor:pointer;color:var(--mut);padding:6px}
+.chk{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);margin:2px 0}
+.chk.ok{color:var(--g);font-weight:700}
+.chip{display:inline-block;background:var(--soft);color:var(--g);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700}
+.chip.gray{background:rgba(128,140,134,.14);color:var(--mut)}
+.pill{display:inline-block;background:#FFF4E5;color:#9A6417;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700}
+.av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:0 0 auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 14px;z-index:20}
+.tab{border:0;background:none;font-family:inherit;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700}
+.tab.on{color:var(--g)}
+.tab svg{width:22px;height:22px}
+.msg{max-width:78%;padding:10px 13px;border-radius:15px;margin:6px 0;font-size:14.5px;line-height:1.5}
+.msg.me{background:var(--g);color:#fff;margin-inline-start:auto;border-bottom-left-radius:5px}
+.msg.them{background:var(--card);border-bottom-right-radius:5px}
+.chatbox{display:flex;gap:8px;position:fixed;bottom:74px;left:0;right:0;max-width:520px;margin:0 auto;padding:8px 12px;background:var(--bg)}
+#offline{position:fixed;inset:0;background:#0B1714;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:99;text-align:center;padding:24px}
+#offline.show{display:flex}
+#call{position:fixed;inset:0;background:#08120F;z-index:80;display:none}
+#call.show{display:block}
+#call iframe{width:100%;height:100%;border:0}
+#call .close{position:absolute;top:12px;inset-inline-start:12px;z-index:2}
+.empty{text-align:center;color:var(--mut);padding:28px 16px;font-size:14px;line-height:1.8}
+.fld{margin-bottom:10px}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:6px}
+h2{font-size:16px;margin:0 0 8px}
+.tag{display:inline-block;background:var(--soft);color:var(--g);border-radius:9px;padding:4px 9px;font-size:12px;font-weight:700;margin:0 0 6px 6px}
+.stars{color:#E0A32A;font-size:13px;letter-spacing:1px}
+.linkbtn{background:none;border:0;color:var(--g);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px}
+
+/* ---------- polish ---------- */
+.ub{unicode-bidi:plaintext;text-align:start}
+.feedbtn{flex:1;border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--mut);padding:10px 0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.feedbtn.on{color:var(--g)}
+.feedbtn:active{background:var(--soft)}
+.pop{animation:pop .32s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.card{animation:fade .28s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn:active{transform:scale(.975)}
+.btn,.tab,.chip{transition:transform .12s ease,opacity .15s ease,background .15s ease}
+:focus-visible{outline:2.5px solid var(--g2);outline-offset:2px;border-radius:8px}
+.tabs{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#app{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.chatbox{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+input[type=email],input[type=password]{direction:ltr;text-align:left}
+.skel{background:linear-gradient(90deg,var(--soft) 25%,rgba(255,255,255,.55) 37%,var(--soft) 63%);background-size:400% 100%;animation:sh 1.2s infinite;border-radius:14px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.err{color:var(--warn);font-size:12.5px;font-weight:700;margin:-4px 0 8px;display:none}
+.err.show{display:block}
+.tst{animation:tin .25s ease both}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){.tab{font-size:10px;gap:2px}.tab svg{width:20px;height:20px}.hdr h1{font-size:17px}.card{margin:10px 12px}.btn.sm{padding:8px 10px}}
+@media (min-width:900px){
+  body{background:radial-gradient(1200px 600px at 50% -10%,#17705C,#0A1512 70%)}
+  #app{max-width:560px;box-shadow:0 30px 90px rgba(0,0,0,.45);border-inline:1px solid rgba(255,255,255,.07)}
+  .tabs,.chatbox{max-width:560px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="call"><button class="btn ghost close sm" id="callclose">✕</button><div id="callframe"></div></div>
+<div id="offline">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#49C0A2" stroke-width="1.7" stroke-linecap="round"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5.5 12.4a11 11 0 0 1 13 0"/><path d="M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.1" fill="#49C0A2"/><path d="M3 3l18 18" stroke="#C4452F"/></svg>
+  <div style="font-size:20px;font-weight:800" data-t="offline_t">مفيش إنترنت</div>
+  <div style="font-size:13.5px;opacity:.75;max-width:280px;line-height:1.7" data-t="offline_s">التطبيق شغال أونلاين بس. ارجع للنت وكمّل.</div>
+  <button class="btn" style="max-width:200px" onclick="location.reload()" data-t="retry">حاول تاني</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+/* ================= سلّف مهارة — real build ================= */
+const CFG = window.CONFIG;
+const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+const D = {
+  user: null, profile: null, offers: [], sessions: [], msgs: [], credits: [], certs: [], support: [], q: '', cat: 'all', shared: null, notifMsgs: [], reminder: null, ncount: 0, push: 'off', pushMsg: '', newMins: 60, replyTo: null, posts: [], post: null, comments: [], reports: [], bannedList: [], blocked: [], isAdmin: false, postImg: null, inbox: [], unreadTotal: 0, sessFilter: 'all', sessionsLoaded: false, creditsLoaded: false, feedComments: {}, feedLimit: 10, postsLoaded: false, following: [], userView: null, feedFilter: 'all', otherRead: null, peerTyping: false, typingCh: null,
+  matches: [], screen: 'home', sessionId: null, loading: true, authMsg: '', verEmail: localStorage.getItem('sm_ver_email') || '', verCd: 0,
+  lang: localStorage.getItem('sm_lang') || 'ar',
+  theme: localStorage.getItem('sm_theme') || 'dark',
+};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sq = (v) => String(v == null ? '' : v).replace(/['"<>&`]/g, ' ').slice(0, 80);
+function avatarHTML(p, style) {
+  const u = (p && p.avatar_url) || '';
+  const st = style || '';
+  if (u) return `<img class="av" src="${esc(u)}" alt="" loading="lazy" decoding="async" style="object-fit:cover;${st}">`;
+  return `<div class="av" style="${st}">${esc(((p && p.name) || '؟').slice(0, 1))}</div>`;
+}
+function badgeHTML(p) {
+  if (!p || !p.verified) return '';
+  return `<span class="chip" style="background:var(--g);color:#fff;font-size:11px;padding:3px 8px;margin-inline-start:6px">✓ ${t('verified')}</span>`;
+}
+function shareOffer(id) {
+  const o = D.offers.find(x => x.id === id); if (!o) return;
+  const url = location.origin + '/?offer=' + id;
+  const text = (D.lang === 'ar' ? 'معلّم ' + o.teach_skill + ' على سلّف مهارة' : 'Learn ' + o.teach_skill + ' on Sallef Mahara');
+  if (navigator.share) { navigator.share({ title: 'سلّف مهارة', text: text, url: url }).catch(() => showShareBox(url, text)); return; }
+  showShareBox(url, text);
+}
+function showShareBox(url, text) {
+  const enc = encodeURIComponent(text + '\n' + url);
+  const box = document.createElement('div');
+  box.id = 'sharebox';
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;align-items:center;justify-content:center;padding:20px';
+  box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:360px">'
+    + '<div style="font-weight:800;margin-bottom:10px">' + t('share') + '</div>'
+    + '<a class="btn" style="display:block;text-align:center;margin-bottom:8px;text-decoration:none" href="https://wa.me/?text=' + enc + '" target="_blank" rel="noopener">WhatsApp</a>'
+    + '<a class="btn" style="display:block;text-align:center;margin-bottom:8px;background:#1877F2;text-decoration:none" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">Facebook</a>'
+    + '<button class="btn ghost" style="margin-bottom:8px" onclick="copyCall(\'' + url + '\')">' + t('copy_link') + '</button>'
+    + '<button class="btn ghost" onclick="document.getElementById(\'sharebox\').remove()">' + t('cancel') + '</button></div>';
+  document.body.appendChild(box);
+}
+async function setAvatar(url) {
+  const { error } = await sb.from('profiles').update({ avatar_url: url }).eq('id', D.user.id);
+  if (error) return toast(error.message, true);
+  D.profile.avatar_url = url; render();
+}
+function pickAvatar(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  resizeAndUpload(f);
+}
+async function resizeAndUpload(file) {
+  try {
+    const img = new Image(); const u = URL.createObjectURL(file);
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = u; });
+    const S = 320; const c = document.createElement('canvas'); c.width = S; c.height = S;
+    const ctx = c.getContext('2d');
+    const side = Math.min(img.width, img.height);
+    ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+    const path = D.user.id + '/avatar-' + Date.now() + '.jpg';
+    const { error } = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg' });
+    if (error) return toast(error.message, true);
+    const { data } = sb.storage.from('avatars').getPublicUrl(path);
+    await setAvatar(data.publicUrl);
+  } catch (e) { toast(e.message || 'upload failed', true); }
+}
+
+function errMsg(e) {
+  const m = String((e && (e.message || e.error_description)) || e || '');
+  if (/Invalid login credentials/i.test(m)) return D.lang === 'ar' ? 'الإيميل أو كلمة السر غلط. جرّب تاني.' : 'Wrong email or password. Try again.';
+  if (/already registered|already exists|User already/i.test(m)) return D.lang === 'ar' ? 'الإيميل ده متسجل قبل كده. جرّب تسجيل الدخول.' : 'That email is already registered. Try signing in.';
+  if (/Email not confirmed/i.test(m)) return D.lang === 'ar' ? 'لازم تأكد إيميلك الأول من اللينك اللي بعتناه.' : 'Confirm your email first.';
+  if (/expired|invalid|Token has|otp/i.test(m)) return D.lang === 'ar' ? 'الكود غلط أو انتهت صلاحيته. اطلب كود جديد وجرّب تاني.' : 'Wrong or expired code. Request a new one.';
+  if (/rate limit|too many|For security purposes/i.test(m)) return D.lang === 'ar' ? 'حاولت كتير في وقت قصير. استنى دقيقة وجرّب تاني.' : 'Too many attempts. Wait a minute.';
+  if (/Failed to fetch|NetworkError|Load failed|timeout/i.test(m)) return D.lang === 'ar' ? 'النت وقع. اتأكد من الاتصال وجرّب تاني.' : 'Network problem. Check your connection.';
+  if (/موقوف/.test(m)) return m;
+  if (/الروابط ممنوعة هنا/.test(m)) return m;
+  if (/row-level security|permission denied/i.test(m)) return D.lang === 'ar' ? 'مش مسموح بالعملية دي.' : 'Not allowed.';
+  if (/duplicate key/i.test(m)) return D.lang === 'ar' ? 'اتعمل قبل كده.' : 'Already done.';
+  return D.lang === 'ar' ? 'حصلت مشكلة، جرّب تاني بعد شوية.' : 'Something went wrong. Try again shortly.';
+}
+function fieldErr(id, msg) {
+  const el = document.getElementById(id + '_err');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('show', !!msg);
+}
+function skelCards(n) {
+  let out = '';
+  for (let i = 0; i < n; i++) out += '<div class="card"><div class="row" style="gap:10px"><div class="skel" style="width:44px;height:44px;border-radius:14px"></div><div style="flex:1"><div class="skel" style="height:12px;width:55%;margin-bottom:8px"></div><div class="skel" style="height:10px;width:35%"></div></div></div><div class="skel" style="height:12px;margin-top:14px"></div><div class="skel" style="height:12px;margin-top:8px;width:80%"></div></div>';
+  return out;
+}
+function onboarding() {
+  if (localStorage.getItem('sm_onboard')) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:160;display:flex;align-items:center;justify-content:center;padding:18px';
+  const steps = D.lang === 'ar'
+    ? [['🤝', 'علّم اللي بتعرفه', 'انشر مهارة، وكل ساعة تعلّمها بتتحسب لك رصيد.'], ['📚', 'اتعلّم حاجة جديدة', 'استخدم رصيدك في جلسات أونلاين بالفيديو مع ناس زيك.'], ['🛡️', 'أمان أول', 'كل الجلسات أونلاين. متشاركش بيانات تواصل، وأي حد يضايقك بلّغ عنه.']]
+    : [['🤝', 'Teach what you know', 'Post a skill and every hour you teach earns credit.'], ['📚', 'Learn something new', 'Spend credit on live video sessions with people like you.'], ['🛡️', 'Safety first', 'All sessions are online. Do not share contact details, and report anyone who bothers you.']];
+  box.innerHTML = '<div style="background:var(--card);border-radius:24px;padding:22px;width:100%;max-width:400px">'
+    + '<div style="font-size:21px;font-weight:900;margin-bottom:14px">' + (D.lang === 'ar' ? 'أهلاً ' + esc((D.profile && D.profile.name) || '') + ' 👋' : 'Welcome ' + esc((D.profile && D.profile.name) || '') + ' 👋') + '</div>'
+    + steps.map(st => '<div class="row" style="gap:12px;align-items:flex-start;margin-bottom:14px"><div style="font-size:24px">' + st[0] + '</div><div><div style="font-weight:800">' + st[1] + '</div><div class="muted" style="line-height:1.6">' + st[2] + '</div></div></div>').join('')
+    + '<button class="btn" onclick="localStorage.setItem(\'sm_onboard\',\'1\');this.parentNode.parentNode.remove()">' + (D.lang === 'ar' ? 'يلا نبدأ' : 'Let\'s go') + '</button></div>';
+  document.body.appendChild(box);
+}
+
+const stars = (n) => n ? '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n)) : '';
+const fmt = (iso) => { try { return new Date(iso).toLocaleDateString(D.lang === 'ar' ? 'ar-EG' : 'en-GB', {day:'numeric', month:'short'}); } catch(e){ return ''; } };
+
+/* ---------- i18n ---------- */
+const T = {
+  ar: { home:'الرئيسية', post:'انشر', sessions:'جلساتي', wallet:'الرصيد', profile:'حسابي', settings:'الإعدادات',
+    online:'معلّمين أونلاين', all_online:'كل الجلسات فيديو أونلاين ١٠٠٪', empty_feed:'مفيش عروض لسه. أول ما حد ينشر مهارة هتظهر هنا فوراً.',
+    request:'اطلب', teach:'بيعلّم', learn:'عايز يتعلم', my_hours:'رصيدك', hours:'ساعة', logout:'خروج',
+    new_offer:'انشر مهارة', skill_teach:'المهارة اللي بتعلّمها', skill_learn:'المهارة اللي عايز تتعلمها',
+    desc:'وصف قصير', publish:'انشر العرض', my_sessions:'جلساتي', no_sessions:'مفيش جلسات لسه.',
+    pending:'مستنية موافقة', accepted:'متأكدة', done:'خلصت', declined:'مرفوضة', accept:'اقبل',
+    confirm_done:'أكد إنها حصلت', confirmed:'أكدت ✓', start_video:'ابدأ فيديو', chat:'شات', back:'رجوع',
+    balance:'رصيدك الحالي', history:'آخر العمليات', no_history:'مفيش عمليات لسه', taught:'علّمت', learned:'اتعلمت', starter:'هدية البداية', demo:'حساب تجريبي', support_chat:'تواصل مع الدعم', bot_name:'مساعد سلّف', avatar:'الصورة', av_boys:'شباب', av_girls:'بنات', av_gallery:'من المعرض', av_camera:'كاميرا', verified:'موثّق', your_offer:'ده عرضك', notifs:'التنبيهات', no_notifs:'مفيش تنبيهات جديدة.', notif:'الإشعارات', notif_on:'مقفولة', notif_enable:'تشغيل الإشعارات', notif_hint:'هيوصلك إشعار على الموبايل لما حد يبعتلك رسالة أو يحجز جلسة، ولما تبقى الجلسة قربت — حتى لو التطبيق مقفول.', notif_yes:'تمام، الإشعارات شغالة ✅', notif_denied:'الإشعارات متقفلة من إعدادات المتصفح. افتح إعدادات المتصفح ← الإشعارات ← اسمح للموقع.', notif_err:'مقدرناش نشغّل الإشعارات. جرّب تاني.', notif_unsup:'المتصفح ده مش بيدعم الإشعارات.', add_calendar:'أضف للتقويم', share:'شارك العرض', copy_link:'انسخ اللينك', hours_progress:'ساعات التدريس', to_verify:'للتوثيق', search_ph:'ابحث عن مهارة أو معلّم…', category:'القسم', no_results:'مفيش نتايج مطابقة. جرّب كلمة تانية أو قسم تاني.', sup_ph:'اكتب سؤالك…', sup_send:'إرسال', sup_escalate:'ابعت رسالة للدعم', sup_saved:'وصلت رسالتك للدعم، شكراً!', sup_intro:'أهلاً! أنا مساعد سلّف. اسألني عن الرصيد، طلب الجلسات، المكالمة، أو الأمان.', sup_fallback:'مش متأكد إني فهمت السؤال. تقدر تبعت رسالتك لفريق الدعم وهنرد عليك.', no_credits:'رصيدك مش كفاية للجلسة دي. علّم حد الأول واكسب رصيد.',
+    bio:'نبذة', certs:'الشهادات', add_cert:'ضيف شهادة', ratings:'التقييمات', rate:'قيّم الجلسة', send:'إرسال',
+    msg_ph:'اكتب رسالة...', save:'حفظ', cancel:'إلغاء', language:'اللغة', theme:'الشكل', dark:'غامق', light:'فاتح',
+    support:'الدعم', contact:'تواصل مع الدعم', terms:'شروط الاستخدام', no_support:'عنوان الدعم هيتحدد قريب',
+    signup:'إنشاء حساب', login:'تسجيل الدخول', name:'الاسم', email:'الإيميل', password:'كلمة السر',
+    have:'عندك حساب؟', no_acc:'مفيش حساب؟', check_mail:'اتأكد من إيميلك', check_mail_s:'افتح الرابط اللي وصلك على الإيميل عشان تأكد حسابك، وبعدها ارجع سجّل الدخول بنفس الإيميل وكلمة السر.', check_spam:'لو مش لاقي الرسالة، بص في الـ Spam أو استنى شوية قبل ما تطلب واحدة تانية.',
+    agree:'أوافق على شروط الاستخدام', agree_err:'لازم توافق على الشروط الأول', pw_short:'8 حروف على الأقل',
+    pw_up:'حرف كبير', pw_low:'حرف صغير', pw_num:'رقم', pw_sym:'رمز (!@#$)', err_pw:'كلمة السر لازم تحقق كل الشروط',
+    ver_title:'أكد إيميلك', ver_sub:'بعتنالك كود من ٦ أرقام على الإيميل ده. اكتبه تحت عشان نتأكد إن الإيميل بتاعك فعلاً.',
+    verify_btn:'تأكيد', resend:'ابعت الكود تاني', resend_in:'ابعت تاني بعد {s} ثانية', no_code:'الكود مش وصل؟',
+    change_email:'غيّر الإيميل', otp_need:'اكتب الـ٦ أرقام كلها.', otp_resent:'بعتنالك كود جديد، بص على إيميلك.',
+    test_mode_note:'نسخة تجريبية: أي إيميل وكلمة سر بيدخلوا على طول من غير رسالة تأكيد. مش محتاج إيميل حقيقي.',
+    privacy:'سياسة الخصوصية', del_acc:'حذف الحساب', del_acc_warn:'الحذف نهائي: بروفايلك وعروضك وبوستاتك وتعليقاتك وشاتك وصورك كلها هتتمسح ومش هينفع ترجعها.', del_acc_yes:'احذف حسابي', del_need_pw:'اكتب كلمة السر الأول.', del_bad_pw:'كلمة السر غلط.', del_acc_done:'تم حذف حسابك. شكراً إنك كنت معانا.',
+    match_title:'ناس تناسبك', match_sub:'معلّمين بيعلموا اللي انت عايز تتعلمه، وناس عايزة تتعلم اللي انت بتعلمه.',
+    match_teaches:'بيعلّم', match_wants:'عايز يتعلم', match_see:'شوف',
+    sending:'لحظة…', welcome:'أهلاً', city:'المدينة', edit_profile:'تعديل البروفايل', my_offers:'عروضي',
+    session_with:'مع', minutes:'دقيقة', dur:'مدة الجلسة', dur_hint:'المعلّم هو اللي يحدد مدة العرض', rate_ok:'تم التقييم', comment:'تعليق', save_ok:'تم الحفظ', cert_title:'اسم الشهادة', cert_issuer:'الجهة', cert_year:'السنة' },
+  en: { home:'Home', post:'Post', sessions:'Sessions', wallet:'Wallet', profile:'Profile', settings:'Settings',
+    online:'Online teachers', all_online:'All sessions are 100% online video', empty_feed:'No offers yet. A new post shows up here instantly.',
+    request:'Request', teach:'Teaches', learn:'Wants to learn', my_hours:'Balance', hours:'hours', logout:'Log out',
+    new_offer:'Post a skill', skill_teach:'Skill you teach', skill_learn:'Skill you want to learn',
+    desc:'Short description', publish:'Publish', my_sessions:'My sessions', no_sessions:'No sessions yet.',
+    pending:'Waiting approval', accepted:'Confirmed', done:'Completed', declined:'Declined', accept:'Accept',
+    confirm_done:'Confirm it happened', confirmed:'Confirmed ✓', start_video:'Start video', chat:'Chat', back:'Back',
+    balance:'Current balance', history:'Recent activity', no_history:'No activity yet', taught:'Taught', learned:'Learned', starter:'Welcome credit', demo:'demo account', support_chat:'Contact support', bot_name:'Sallef Assistant', avatar:'Picture', av_boys:'Boys', av_girls:'Girls', av_gallery:'From gallery', av_camera:'Camera', verified:'Verified', your_offer:'This is your offer', notifs:'Notifications', no_notifs:'No new notifications.', notif:'Notifications', notif_on:'On', notif_enable:'Turn on notifications', notif_hint:'Get a phone notification for new messages, session requests and session reminders — even when the app is closed.', notif_yes:'Notifications are on ✅', notif_denied:'Notifications are blocked in your browser settings. Open browser settings → Notifications → allow this site.', notif_err:'Could not turn notifications on. Try again.', notif_unsup:'This browser does not support notifications.', add_calendar:'Add to calendar', share:'Share offer', copy_link:'Copy link', hours_progress:'Teaching hours', to_verify:'to get verified', search_ph:'Search a skill or teacher…', category:'Category', no_results:'No matching results. Try another word or category.', sup_ph:'Type your question…', sup_send:'Send', sup_escalate:'Send to support', sup_saved:'Your message reached support. Thanks!', sup_intro:"Hi! I'm the Sallef assistant. Ask me about credits, requesting sessions, the call, or safety.", sup_fallback:"I'm not sure I understood. You can send your message to the support team and we'll reply.", no_credits:'Not enough credit for this session. Teach someone first to earn credit.',
+    bio:'Bio', certs:'Certificates', add_cert:'Add certificate', ratings:'Ratings', rate:'Rate this session', send:'Send',
+    msg_ph:'Write a message...', save:'Save', cancel:'Cancel', language:'Language', theme:'Appearance', dark:'Dark', light:'Light',
+    support:'Support', contact:'Contact support', terms:'Terms of use', no_support:'Support address coming soon',
+    signup:'Create account', login:'Log in', name:'Name', email:'Email', password:'Password',
+    have:'Have an account?', no_acc:'No account?', check_mail:'Check your email', check_mail_s:'Open the link we sent to your email to confirm your account, then come back and log in with the same email and password.', check_spam:"Can't find it? Check your spam folder, or wait a little before asking for another one.",
+    agree:'I agree to the terms of use', agree_err:'Please accept the terms first', pw_short:'At least 8 characters',
+    pw_up:'Uppercase letter', pw_low:'Lowercase letter', pw_num:'Number', pw_sym:'Symbol (!@#$)', err_pw:'Password must meet all rules',
+    ver_title:'Verify your email', ver_sub:'We sent a 6-digit code to this address. Enter it below to confirm the email is yours.',
+    verify_btn:'Verify', resend:'Resend code', resend_in:'Resend in {s}s', no_code:"Didn't get the code?",
+    change_email:'Change email', otp_need:'Enter all 6 digits.', otp_resent:'New code sent. Check your email.',
+    test_mode_note:'Test build: any email and password sign you in immediately, no confirmation email needed. A real email is not required.',
+    privacy:'Privacy Policy', del_acc:'Delete account', del_acc_warn:'This is permanent: your profile, offers, posts, comments, chats and pictures will be erased and cannot be restored.', del_acc_yes:'Delete my account', del_need_pw:'Enter your password first.', del_bad_pw:'Wrong password.', del_acc_done:'Your account was deleted.',
+    match_title:'People for you', match_sub:'Teachers who teach what you want to learn, and people who want to learn what you teach.',
+    match_teaches:'Teaches', match_wants:'Wants to learn', match_see:'View',
+    sending:'One moment…', welcome:'Welcome', city:'City', edit_profile:'Edit profile', my_offers:'My offers',
+    session_with:'with', minutes:'min', dur:'Session length', dur_hint:'The teacher sets how long the session is', rate_ok:'Rating saved', comment:'Comment', save_ok:'Saved', cert_title:'Certificate title', cert_issuer:'Issuer', cert_year:'Year' }
+};
+const t = (k) => (T[D.lang] && T[D.lang][k]) || T.ar[k] || k;
+
+/* ---------- theme / dir ---------- */
+function applyTheme() {
+  const isDark = D.theme === 'dark';
+  document.body.classList.toggle('dark', isDark);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#0B1714' : '#0E7C66');
+  document.body.setAttribute('dir', D.lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.lang = D.lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+}
+
+/* ---------- data ---------- */
+async function loadProfile() {
+  if (!D.user) return;
+  const { data } = await sb.from('profiles').select('*').eq('id', D.user.id).maybeSingle();
+  D.profile = data;
+  if (data) {
+    if (data.lang && !localStorage.getItem('sm_lang')) D.lang = data.lang;
+    if (data.theme && !localStorage.getItem('sm_theme')) D.theme = data.theme;
+  }
+}
+async function loadOffers() {
+  const { data } = await sb.from('offers')
+    .select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)')
+    .eq('active', true).order('created_at', { ascending: false }).limit(60);
+  D.offers = (data || []).filter(o => !isBlk(o.user_id)); D.offersLoaded = true;
+}
+async function loadSessions() {
+  if (!D.user) return;
+  const { data } = await sb.from('sessions')
+    .select('*,teacher:profiles!sessions_teacher_id_fkey(name,rating,avatar_url,verified),learner:profiles!sessions_learner_id_fkey(name,rating,avatar_url,verified)')
+    .or(`teacher_id.eq.${D.user.id},learner_id.eq.${D.user.id}`)
+    .order('created_at', { ascending: false });
+  D.sessions = data || []; D.sessionsLoaded = true;
+}
+async function loadCredits() {
+  if (!D.user) return;
+  const { data } = await sb.from('credit_events').select('*').eq('user_id', D.user.id).order('created_at', { ascending: false }).limit(50);
+  D.credits = data || []; D.creditsLoaded = true;
+}
+async function loadCerts() {
+  if (!D.user) return;
+  const { data } = await sb.from('certificates').select('*').eq('user_id', D.user.id).order('created_at', { ascending: false });
+  D.certs = data || [];
+}
+async function loadMsgs() {
+  if (!D.sessionId) return;
+  const { data } = await sb.from('messages').select('*').eq('session_id', D.sessionId).order('created_at');
+  D.msgs = data || [];
+}
+const balance = () => {
+  const base = Number(CFG.starterHours || 0);
+  const sum = D.credits.reduce((a, c) => a + Number(c.delta), 0);
+  return +(base + sum).toFixed(2);
+};
+const otherOf = (s) => (s.teacher_id === D.user.id ? s.learner : s.teacher);
+const otherIdOf = (s) => (s.teacher_id === D.user.id ? s.learner_id : s.teacher_id);
+
+async function refreshAll() {
+  await Promise.all([loadOffers(), loadSessions(), loadCredits(), loadCerts()]);
+  render();
+}
+
+/* ---------- realtime ---------- */
+const CH = {};
+function subscribe() {
+  Object.keys(CH).forEach(k => { try { sb.removeChannel(CH[k]); } catch (e) {} delete CH[k]; });
+  CH.offers = sb.channel('rt-offers').on('postgres_changes', { event: '*', schema: 'public', table: 'offers' }, async () => { await loadOffers(); render(); }).subscribe();
+  CH.sessions = sb.channel('rt-sessions').on('postgres_changes', { event: '*', schema: 'public', table: 'sessions' }, async () => { await loadSessions(); render(); }).subscribe();
+  CH.msgs = sb.channel('rt-msgs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async (p) => {
+    if (!p.new) return;
+    if (p.new.session_id === D.sessionId) { await loadMsgs(); if (D.screen === 'chat') { render(); await markRead(D.sessionId); return; } }
+    await loadInbox();
+    if (['inbox', 'home', 'sessions', 'community'].includes(D.screen)) render();
+    else { const b = document.getElementById('nbadge'); if (b) { b.textContent = D.ncount || ''; b.style.display = D.ncount ? 'inline' : 'none'; } }
+  }).subscribe();
+}
+
+/* ---------- auth ---------- */
+function pwChecks(pw) {
+  return {
+    len: pw.length >= 8, up: /[A-Z]/.test(pw), low: /[a-z]/.test(pw),
+    num: /[0-9]/.test(pw), sym: /[^A-Za-z0-9]/.test(pw)
+  };
+}
+async function doSignup() {
+  const name = $('#a_name').value.trim(), email = $('#a_email').value.trim(), pw = $('#a_pass').value;
+  const agree = $('#a_agree').checked;
+  fieldErr('a_name', ''); fieldErr('a_email', ''); fieldErr('a_pass', '');
+  if (!name || name.trim().length < 2) return fieldErr('a_name', D.lang === 'ar' ? 'اكتب اسمك (حرفين على الأقل).' : 'Enter your name (2+ letters).');
+  if (!email || !/.+@.+\..+/.test(email)) return fieldErr('a_email', D.lang === 'ar' ? 'اكتب إيميل صح.' : 'Enter a valid email.');
+  const c = pwChecks(pw);
+  if (!(c.len && c.up && c.low && c.num && c.sym)) return fieldErr('a_pass', t('err_pw'));
+  if (!agree) return fieldErr('a_agree', t('agree_err'));
+  D.authMsg = t('sending'); render();
+  const { data, error } = await sb.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: location.origin } });
+  if (error) { D.authMsg = ''; render(); return fieldErr('a_pass', errMsg(error)); }
+  if (!data.session) {
+    if (CFG.emailCode) {
+      D.verEmail = email; localStorage.setItem('sm_ver_email', email);
+      D.authMsg = 'verify'; render(); startVerCd(60); return;
+    }
+    D.verEmail = email; D.authMsg = 'check'; render(); return;
+  }
+  await boot();
+}
+async function doLogin() {
+  const email = $('#a_email').value.trim(), pw = $('#a_pass').value;
+  fieldErr('a_email', ''); fieldErr('a_pass', '');
+  if (!email || !/.+@.+\..+/.test(email)) return fieldErr('a_email', D.lang === 'ar' ? 'اكتب إيميل صح.' : 'Enter a valid email.');
+  if (!pw) return fieldErr('a_pass', D.lang === 'ar' ? 'اكتب كلمة السر.' : 'Enter your password.');
+  D.authMsg = t('sending'); render();
+  const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+  if (error) { D.authMsg = ''; render(); return fieldErr('a_pass', errMsg(error)); }
+  D.authMsg = ''; await boot();
+}
+async function doLogout() { await sb.auth.signOut(); D.user = null; D.profile = null; D.screen = 'home'; render(); }
+
+/* ---------- email verification code ---------- */
+function otpCode() {
+  let s = '';
+  for (let i = 0; i < 6; i++) { const el = document.getElementById('otp' + i); s += (el && el.value) || ''; }
+  return s.replace(/\D/g, '');
+}
+function otpInput(i, el) {
+  const v = String(el.value || '').replace(/\D/g, '');
+  el.value = v.slice(-1);
+  const e = document.getElementById('v_err'); if (e) e.textContent = '';
+  if (el.value && i < 5) { const n = document.getElementById('otp' + (i + 1)); if (n) n.focus(); }
+}
+function otpKey(i, ev) {
+  if (ev.key === 'Backspace' && !ev.target.value && i > 0) { const p = document.getElementById('otp' + (i - 1)); if (p) { p.focus(); p.value = ''; } }
+  if (ev.key === 'Enter') doVerify();
+}
+function otpPaste(ev) {
+  const dt = ev.clipboardData || window.clipboardData;
+  const txt = (dt && dt.getData ? dt.getData('text') : '') || '';
+  const s = String(txt).replace(/\D/g, '').slice(0, 6);
+  if (!s) return;
+  ev.preventDefault();
+  for (let i = 0; i < 6; i++) { const el = document.getElementById('otp' + i); if (el) el.value = s[i] || ''; }
+  const nx = document.getElementById('otp' + Math.min(s.length, 5)); if (nx) nx.focus();
+}
+function startVerCd(sec) {
+  D.verCd = sec;
+  if (D.verT) clearInterval(D.verT);
+  const paint = () => {
+    const b = document.getElementById('resendBtn'); if (!b) return;
+    if (D.verCd > 0) { b.disabled = true; b.style.opacity = '.55'; b.textContent = t('resend_in').replace('{s}', D.verCd); }
+    else { b.disabled = false; b.style.opacity = '1'; b.textContent = t('resend'); }
+  };
+  paint();
+  D.verT = setInterval(() => { D.verCd--; paint(); if (D.verCd <= 0) clearInterval(D.verT); }, 1000);
+}
+async function doVerify() {
+  const code = otpCode();
+  const eBox = document.getElementById('v_err');
+  if (code.length !== 6) { if (eBox) eBox.textContent = t('otp_need'); return; }
+  const btn = document.getElementById('vbtn');
+  if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
+  if (eBox) eBox.textContent = '';
+  let { data, error } = await sb.auth.verifyOtp({ email: D.verEmail, token: code, type: 'signup' });
+  if (error) {
+    const r2 = await sb.auth.verifyOtp({ email: D.verEmail, token: code, type: 'email' });
+    if (!r2.error && r2.data && r2.data.session) { data = r2.data; error = null; }
+  }
+  if (error || !(data && data.session)) {
+    if (btn) { btn.disabled = false; btn.textContent = t('verify_btn'); }
+    if (eBox) eBox.textContent = errMsg(error || {});
+    return;
+  }
+  localStorage.removeItem('sm_ver_email'); D.verEmail = ''; D.authMsg = '';
+  await boot();
+}
+async function doResend() {
+  if (D.verCd > 0 || !D.verEmail) return;
+  const { error } = await sb.auth.resend({ type: 'signup', email: D.verEmail });
+  if (error) { toast(errMsg(error), true); return; }
+  toast(t('otp_resent'));
+  startVerCd(60);
+}
+function backToSignup() {
+  localStorage.removeItem('sm_ver_email'); D.verEmail = ''; D.authMsg = '';
+  if (D.verT) clearInterval(D.verT);
+  render();
+}
+function viewVerify() {
+  const boxes = [0,1,2,3,4,5].map(i => `<input class="inp otp" id="otp${i}" inputmode="numeric" autocomplete="${i===0?'one-time-code':'off'}" maxlength="1" aria-label="${i+1}" style="width:46px;height:54px;text-align:center;font-size:22px;font-weight:800;padding:0" oninput="otpInput(${i},this)" onkeydown="otpKey(${i},event)" onpaste="otpPaste(event)">`).join('');
+  return `<div style="padding:26px 20px 0;text-align:center">
+    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,#0E7C66,#49C0A2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+    </div>
+    <div style="font-size:22px;font-weight:900">${t('ver_title')}</div>
+    <div class="muted" style="margin:8px 0 4px;line-height:1.8">${t('ver_sub')}</div>
+    <div style="font-weight:800;direction:ltr;word-break:break-all;margin-bottom:16px">${esc(D.verEmail)}</div>
+  </div>
+  <div class="card">
+    <div style="display:flex;gap:8px;justify-content:center;direction:ltr" onpaste="otpPaste(event)">${boxes}</div>
+    <div class="err" id="v_err" style="text-align:center;margin-top:8px"></div>
+    <button class="btn" id="vbtn" style="margin-top:14px" onclick="doVerify()">${t('verify_btn')}</button>
+    <div class="muted" style="text-align:center;font-size:12.5px;margin-top:14px">${t('no_code')}</div>
+    <button class="btn ghost sm" id="resendBtn" style="width:100%;margin-top:6px" onclick="doResend()">${t('resend')}</button>
+    <button class="btn ghost sm" style="width:100%;margin-top:4px" onclick="backToSignup()">${t('change_email')}</button>
+  </div>
+  <div class="muted" style="text-align:center;padding:12px">By ZK Techy</div>`;
+}
+
+/* ---------- actions ---------- */
+async function postOffer() {
+  const teach = $('#n_teach').value.trim(), learn = $('#n_learn').value.trim(), body = $('#n_desc').value.trim();
+  if (!teach || teach.trim().length < 2) { toast(D.lang === 'ar' ? 'اكتب المهارة اللي هتعلّمها.' : 'Add the skill you will teach.', true); return; }
+  const catEl = $('#n_cat');
+  const category = catEl ? catEl.value : 'other';
+  const { error } = await sb.from('offers').insert({ user_id: D.user.id, teach_skill: teach, want_skill: learn, body, category, mins: D.newMins || 60 });
+  if (error) return toast(errMsg(error), true);
+  const prof = D.profile || {};
+  const teachArr = Array.from(new Set([...(prof.teach || []), teach]));
+  const learnArr = learn ? Array.from(new Set([...(prof.learn || []), learn])) : (prof.learn || []);
+  await sb.from('profiles').update({ teach: teachArr, learn: learnArr }).eq('id', D.user.id);
+  D.newMins = 60;
+  await loadProfile(); await loadOffers();
+  const oid = new URLSearchParams(location.search).get('offer');
+  if (oid) {
+    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('id', oid).maybeSingle();
+    if (data) { D.shared = data; D.screen = 'offer'; render(); return; }
+  }
+  D.screen = 'home'; render();
+}
+async function requestSession(offerId) {
+  const o = D.offers.find(x => x.id === offerId);
+  if (!o) return;
+  if (o.user_id === D.user.id) return;
+  if (balance() < (o.mins || 60) / 60) { toast(t('no_credits'), true); return; }
+  const { error } = await sb.from('sessions').insert({ offer_id: o.id, teacher_id: o.user_id, learner_id: D.user.id, skill: o.teach_skill, mins: o.mins || 60 });
+  if (error) return toast(error.message, true);
+  await loadSessions(); D.screen = 'sessions'; render();
+}
+async function setStatus(id, patch) {
+  const { error } = await sb.from('sessions').update(patch).eq('id', id);
+  if (error) return toast(error.message, true);
+  await loadSessions(); render();
+}
+async function confirmDone(s) {
+  const mine = s.teacher_id === D.user.id ? { teacher_ok: true } : { learner_ok: true };
+  const other = s.teacher_id === D.user.id ? s.learner_ok : s.teacher_ok;
+  const bothNow = (mine.teacher_ok || s.teacher_ok) && (mine.learner_ok || s.learner_ok) || (other && true);
+  await setStatus(s.id, Object.assign({}, mine, bothNow ? { status: 'done' } : {}));
+  await loadCredits();
+}
+async function sendMsg() {
+  const el = $('#c_text');
+  const v = ((el && el.value) || '').trim();
+  if (!v || !D.sessionId) return;
+  el.value = '';
+  const tmp = { id: 'tmp-' + Date.now(), sender_id: D.user.id, body: v, created_at: new Date().toISOString() };
+  D.msgs = (D.msgs || []).concat([tmp]); render();
+  const { error } = await sb.from('messages').insert({ session_id: D.sessionId, sender_id: D.user.id, body: v });
+  if (error) { toast(errMsg(error), true); D.msgs = D.msgs.filter(m => m.id !== tmp.id); render(); return; }
+  await markRead(D.sessionId);
+  await loadMsgs(); render();
+  const box = document.querySelector('.chatbox'); if (box) box.scrollIntoView({ block: 'end' });
+}
+async function rateSession(sessionId, rateeId, starsVal, comment) {
+  const { error } = await sb.from('ratings').insert({ session_id: sessionId, rater_id: D.user.id, ratee_id: rateeId, stars: starsVal, comment });
+  if (error) return toast(error.message, true);
+  toast(t('rate_ok'));
+  render();
+}
+async function saveProfile() {
+  const name = $('#p_name').value.trim(), bio = $('#p_bio').value.trim(), city = $('#p_city').value.trim();
+  const teach = $('#p_teach').value.split(',').map(s => s.trim()).filter(Boolean);
+  const learn = $('#p_learn').value.split(',').map(s => s.trim()).filter(Boolean);
+  const { error } = await sb.from('profiles').update({ name, bio, city, teach, learn, lang: D.lang, theme: D.theme }).eq('id', D.user.id);
+  if (error) return toast(error.message, true);
+  await loadProfile(); D.screen = 'profile'; render();
+}
+async function addCert() {
+  const title = $('#c_title').value.trim(); if (!title) return;
+  const issuer = $('#c_issuer').value.trim(), year = parseInt($('#c_year').value || '0', 10) || null;
+  const { error } = await sb.from('certificates').insert({ user_id: D.user.id, title, issuer, year });
+  if (error) return toast(error.message, true);
+  await loadCerts(); render();
+}
+function copyCall(url) {
+  const ok = () => toast(D.lang === 'ar' ? 'اتنسخ اللينك، ابعته للطرف التاني' : 'Link copied, send it to the other person');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok).catch(() => prompt('Copy:', url));
+  else prompt('Copy:', url);
+}
+function openCall(room) {
+  const host = (CFG.jitsiHost || 'meet.ffmuc.net');
+  const url = 'https://' + host + '/' + encodeURIComponent(room);
+  const ar = D.lang === 'ar';
+  $('#callframe').innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:24px;text-align:center;color:#fff">'
+    + '<div style="font-size:42px">🎥</div>'
+    + '<div style="font-weight:900;font-size:19px">' + (ar?'مكالمة الجلسة':'Session call') + '</div>'
+    + '<div style="opacity:.8;font-size:13px;line-height:1.9;max-width:320px">' + (ar?'المكالمة بتفتح في تاب جديد ومن غير تسجيل دخول. ابعت اللينك للطرف التاني من الشات عشان تدخلوا نفس الغرفة.':'The call opens in a new tab, no sign-in needed. Send the link to the other person in chat so you join the same room.') + '</div>'
+    + '<button class="btn" style="max-width:280px" onclick="window.open(\'' + url + '\',\'_blank\')">' + (ar?'افتح المكالمة':'Open the call') + '</button>'
+    + '<button class="btn ghost sm" style="background:#fff" onclick="copyCall(\'' + url + '\')">' + (ar?'انسخ لينك المكالمة':'Copy call link') + '</button>'
+    + '<div style="opacity:.5;font-size:11px;direction:ltr">' + url + '</div></div>';
+  $('#call').classList.add('show');
+}
+
+/* ---------- views ---------- */
+function viewAuth() {
+  if (D.authMsg === 'verify') return viewVerify();
+  if (D.authMsg === 'check') return `<div style="padding:40px 22px;text-align:center">
+      <div style="font-size:22px;font-weight:900">${t('check_mail')}</div>
+      <div class="muted" style="margin-top:10px;line-height:1.8">${t('check_mail_s')}</div>
+      ${D.verEmail ? `<div style="font-weight:800;direction:ltr;word-break:break-all;margin-top:10px">${esc(D.verEmail)}</div>` : ''}
+      <div class="muted" style="margin-top:14px;font-size:12px;line-height:1.7">${t('check_spam')}</div>
+      <button class="btn ghost" style="margin-top:18px" onclick="D.authMsg='';render()">${t('login')}</button></div>`;
+  return `<div style="padding:26px 20px 0;text-align:center">
+    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,#0E7C66,#49C0A2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M20 7a8.5 8.5 0 0 0-14.9-1"/><path d="M4 3v4h4"/><path d="M4 17a8.5 8.5 0 0 0 14.9 1"/><path d="M20 21v-4h-4"/></svg>
+    </div>
+    <div style="font-size:25px;font-weight:900">سلّف مهارة</div>
+    <div class="muted" style="margin:6px 0 18px">${D.lang==='ar'?'علّم اللي بتعرفه · اتعلّم اللي نفسك فيه':'Teach what you know · learn what you want'}</div>
+    <span class="pill">${esc(CFG.buildLabel || '')}</span>
+  </div>
+  <div class="card">
+<div class="fld"><label>${t('name')}</label><input class="inp" id="a_name" placeholder="${D.lang==='ar'?'اسمك':'Your name'}"><div class="err" id="a_name_err"></div></div>
+    <div class="fld"><label>${t('email')}</label><input class="inp" id="a_email" type="email" inputmode="email" placeholder="you@mail.com"><div class="err" id="a_email_err"></div></div>
+    <div class="fld"><label>${t('password')}</label>
+      <div class="pw-wrap"><input class="inp" id="a_pass" type="password" placeholder="••••••••" oninput="pwHint()">
+        <button class="eye" type="button" aria-label="${t('password')}" onclick="togglePw('a_pass',this)">👁</button></div>
+      <div class="err" id="a_pass_err"></div>
+      <div id="pwhint">
+        <div class="chk" data-c="len">• ${t('pw_short')}</div><div class="chk" data-c="up">• ${t('pw_up')}</div>
+        <div class="chk" data-c="low">• ${t('pw_low')}</div><div class="chk" data-c="num">• ${t('pw_num')}</div>
+        <div class="chk" data-c="sym">• ${t('pw_sym')}</div>
+      </div>
+    </div>
+    <label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
+      <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} — <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
+    </label>
+    <div class="err" id="a_agree_err"></div>
+    ${CFG.testMode ? `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px">${t('test_mode_note')}</div>` : ''}
+    <button class="btn" style="margin-top:12px" onclick="doSignup()">${t('signup')}</button>
+    <div class="between" style="margin-top:12px"><span class="muted">${t('have')}</span><button class="btn ghost sm" onclick="doLogin()">${t('login')}</button></div>
+    ${D.authMsg && D.authMsg !== 'check' ? `<div class="muted" style="text-align:center;margin-top:8px">${esc(D.authMsg)}</div>` : ''}
+  </div>
+  <div class="muted" style="text-align:center;padding:12px">By ZK Techy</div>`;
+}
+
+Object.assign(T.ar, {
+  community:'المجتمع', report:'إبلاغ', c_ph:'اكتب حاجة للمجتمع…', c_publish:'انشر', c_photo:'صورة',
+  c_empty:'اكتب حاجة الأول أو ضيف صورة.', c_empty_feed:'مفيش بوستات لسه. ابدأ انت الأول 👋',
+  c_safety:'ممنوع تشارك أرقام تليفون أو إيميلات أو روابط تواصل هنا، وممنوع أي محتوى مسيء. لو حد ضايقك استخدم زر الإبلاغ أو الحظر. كل الجلسات أونلاين بالفيديو بس.',
+  c_post:'بوست', c_comment:'تعليق', c_offer:'عرض', c_user:'مستخدم', c_comments:'التعليقات',
+  c_no_comments:'مفيش تعليقات لسه. كن أول واحد يعلّق.', c_cph:'اكتب تعليق…',
+  c_del_q:'متأكد إنك عايز تحذف؟ مش هينفع ترجع.', c_reported:'وصلنا بلاغك، شكراً. فريق الإدارة هيراجعه.',
+  c_block_q:'تحظر المستخدم ده؟ مش هتشوف بوستاته ولا تعليقاته تاني.', chat_menu:'خيارات', block_u:'حظر المستخدم', unblock_u:'فك الحظر', blocked_me:'أنت حاظر المستخدم ده. فك الحظر عشان تقدر تكمل المحادثة.', blocked_by:'مش قادر تبعت رسالة للمستخدم ده.', view_prof:'عرض البروفايل',
+  c_reports:'البلاغات', c_hide:'احذف', c_ban:'أوقف الحساب', c_banned_ok:'تم إيقاف الحساب. مش هيعرف ينشر ولا يتكلم.',
+  c_hidden:'مخفي', c_view:'اعرض', c_delete:'احذف المحتوى', c_ban_author:'أوقف صاحب المحتوى',
+  c_dismiss:'تجاهل البلاغ', c_no_reports:'مفيش بلاغات مفتوحة.', c_closed:'بلاغات مقفولة', c_yes:'أيوه', c_like:'أعجبني', follow:'متابعة', unfollow:'إلغاء المتابعة', c_following:'متابَعون', c_all:'الكل', c_no_following_posts:'مفيش بوستات من اللي بتتابعهم لسه. تابع ناس من المجتمع وهتظهر هنا.', c_share:'مشاركة', c_more:'خيارات', c_more_posts:'شوف بوستات أقدم', c_copied:'اتنسخ اللينك', c_del_post:'احذف البوست', c_delete_short:'حذف', c_comments_short:'تعليق', refresh:'تحديث', typing:'بيكتب…', video:'فيديو', c_ban_reason:'السبب (اختياري)', c_ban_go:'أوقف الحساب', c_new:'جديد', inbox_empty:'مفيش محادثات لسه. أول ما تقبل جلسة هتلاقي الشات هنا.', c_banned_list:'الحسابات الموقوفة', c_unban:'رجّع الحساب', c_none_banned:'مفيش حسابات موقوفة.', c_unbanned:'تم رجوع الحساب.', c_open:'مفتوح', c_done_s:'اتحل', c_dismissed:'اتجاهل'
+});
+Object.assign(T.en, {
+  community:'Community', report:'Report', c_ph:'Write something to the community…', c_publish:'Post', c_photo:'Photo',
+  c_empty:'Write something first or add a photo.', c_empty_feed:'No posts yet. Be the first 👋',
+  c_safety:'Do not share phone numbers, emails or contact links here, and no abusive content. If someone bothers you, use report or block. All sessions are online video only.',
+  c_post:'Post', c_comment:'Comment', c_offer:'Offer', c_user:'User', c_comments:'Comments',
+  c_no_comments:'No comments yet. Be the first.', c_cph:'Write a comment…',
+  c_del_q:'Delete for good? This cannot be undone.', c_reported:'Report received. Thank you, the team will review it.',
+  c_block_q:'Block this user? You will not see their posts or comments again.', chat_menu:'Options', block_u:'Block user', unblock_u:'Unblock user', blocked_me:'You blocked this user. Unblock to continue the chat.', blocked_by:'You cannot message this user.', view_prof:'View profile',
+  c_reports:'Reports', c_hide:'Delete', c_ban:'Ban user', c_banned_ok:'Account suspended. They can no longer post or chat.',
+  c_hidden:'hidden', c_view:'View', c_delete:'Delete content', c_ban_author:'Ban author',
+  c_dismiss:'Dismiss', c_no_reports:'No open reports.', c_closed:'Closed reports', c_yes:'Yes', c_like:'Like', follow:'Follow', unfollow:'Unfollow', c_following:'Following', c_all:'All', c_no_following_posts:'No posts from people you follow yet. Follow people in the community.', c_share:'Share', c_more:'Options', c_more_posts:'See older posts', c_copied:'Link copied', c_del_post:'Delete post', c_delete_short:'Delete', c_comments_short:'comments', refresh:'Refresh', typing:'typing…', video:'Video', c_ban_reason:'Reason (optional)', c_ban_go:'Suspend account', c_new:'new', inbox_empty:'No conversations yet. Once a session is accepted, its chat shows up here.', c_banned_list:'Suspended accounts', c_unban:'Restore', c_none_banned:'No suspended accounts.', c_unbanned:'Account restored.', c_open:'open', c_done_s:'resolved', c_dismissed:'dismissed'
+});
+
+const CATS = [
+  { id:'all', ar:'الكل', en:'All' },
+  { id:'languages', ar:'لغات', en:'Languages' },
+  { id:'programming', ar:'برمجة', en:'Programming' },
+  { id:'design', ar:'تصميم', en:'Design' },
+  { id:'math', ar:'رياضة وعلوم', en:'Math & Science' },
+  { id:'music', ar:'موسيقى', en:'Music' },
+  { id:'business', ar:'بزنس', en:'Business' },
+  { id:'other', ar:'أخرى', en:'Other' }
+];
+const catLabel = (id) => { const c = CATS.find(x => x.id === id) || CATS[CATS.length - 1]; return D.lang === 'ar' ? c.ar : c.en; };
+function filteredOffers() {
+  const q = (D.q || '').trim().toLowerCase();
+  return D.offers.filter(o => {
+    if (D.user && o.user_id === D.user.id) return false;
+    if (D.cat && D.cat !== 'all' && (o.category || 'other') !== D.cat) return false;
+    if (!q) return true;
+    const p = o.profiles || {};
+    const hay = [o.teach_skill, o.want_skill, o.body, p.name].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+}
+function offerCard(o) {
+  const p = o.profiles || {};
+  return `<div class="card" onclick="requestSession('${o.id}')" style="cursor:pointer">
+      <div class="row">${avatarHTML(p)}
+        <div style="flex:1"><div style="font-weight:800">${esc(o.teach_skill)}</div>
+          <div class="muted">${esc(p.name || '')}${badgeHTML(p)} ${p.rating ? '· ' + Number(p.rating).toFixed(1) + ' ★' : ''} · ${t('minutes')} ${o.mins}${p.is_demo ? ' · ' + t('demo') : ''}</div></div>
+        <span class="chip">${t('request')}</span>
+        <button class="btn sm ghost" onclick="event.stopPropagation();shareOffer('${o.id}')" style="padding:7px 9px">↗</button></div>
+      <div style="margin-top:8px"><span class="tag">${catLabel(o.category || 'other')}</span>${o.want_skill ? `<span class="tag">${t('learn')}: ${esc(o.want_skill)}</span>` : ''}</div>
+      ${o.body ? `<div class="muted" style="margin-top:4px">${esc(o.body)}</div>` : ''}
+    </div>`;
+}
+function renderFeed() {
+  const box = $('#feed'); if (!box) return;
+  const list = filteredOffers();
+  box.innerHTML = list.length ? list.map(offerCard).join('') : `<div class="empty">${t('no_results')}</div>`;
+  const c = $('#feedcount'); if (c) c.textContent = list.length;
+}
+function setCat(id) { D.cat = id; render(); }
+function onSearch(v) { D.q = v; renderFeed(); }
+function viewOffer() {
+  const o = D.shared; if (!o) return `<div class="empty">—</div>`;
+  const p = o.profiles || {};
+  const mine = D.user && o.user_id === D.user.id;
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.shared=null;D.screen='home';render()">${t('back')}</button><h1>${esc(o.teach_skill)}</h1><span style="width:60px"></span></div>
+    <div class="card">
+      <div class="row" style="cursor:pointer" onclick="viewUser('${o.user_id}')">${avatarHTML(p)}
+        <div style="flex:1"><div style="font-weight:800">${esc(p.name || '')}${badgeHTML(p)}</div>
+          <div class="muted">${p.rating ? Number(p.rating).toFixed(1) + ' ★ · ' : ''}${t('minutes')} ${o.mins}</div></div></div>
+      <div style="margin-top:10px"><span class="tag">${catLabel(o.category || 'other')}</span>${o.want_skill ? `<span class="tag">${t('learn')}: ${esc(o.want_skill)}</span>` : ''}</div>
+      ${o.body ? `<div class="muted" style="margin-top:8px">${esc(o.body)}</div>` : ''}
+      <div style="margin-top:12px">${mine ? `<div class="pill">${t('your_offer')}</div>` : `<button class="btn" onclick="requestSession('${o.id}')">${t('request')}</button>`}</div>
+      <div style="margin-top:8px">${followBtn(o.user_id, true)}</div>
+      <button class="btn ghost" style="margin-top:8px" onclick="shareOffer('${o.id}')">${t('share')}</button>
+    </div>`;
+}
+function viewHome() {
+  const list = filteredOffers();
+  const chips = CATS.map(c => `<button class="chip" style="border:0;cursor:pointer;font-family:inherit;${(D.cat || 'all') === c.id ? 'background:var(--g);color:#fff' : 'background:var(--soft);color:var(--g)'}" onclick="setCat('${c.id}')">${D.lang === 'ar' ? c.ar : c.en}</button>`).join('');
+  return `<div class="hdr"><div class="row"><span onclick="D.screen='profile';render()" style="cursor:pointer">${avatarHTML(D.profile)}</span>
+      <div><div style="font-weight:800">${esc(D.profile ? D.profile.name : '')}</div><div class="muted">${t('my_hours')} ${balance()} ${t('hours')}</div></div></div>
+      <div class="row" style="gap:6px"><button class="btn sm ghost" onclick="openNotifs()" aria-label="التنبيهات" style="position:relative">🔔<span id="nbadge" style="position:absolute;top:-4px;inset-inline-end:-4px;background:var(--warn);color:#fff;border-radius:9px;font-size:10px;padding:1px 5px;display:${D.ncount ? 'inline' : 'none'}">${D.ncount || ''}</span></button>
+      <button class="btn sm ghost" aria-label="الإعدادات" onclick="D.screen='settings';render()">⚙</button></div></div>
+    <div style="padding:0 16px 6px"><input class="inp" id="h_q" value="${esc(D.q || '')}" placeholder="${t('search_ph')}" oninput="onSearch(this.value)" style="margin:0"></div>
+    <div style="padding:4px 16px 2px;display:flex;gap:6px;flex-wrap:wrap">${chips}</div>
+    <div class="card" style="padding:12px"><div class="between"><h2 style="margin:0">${t('online')}</h2><span class="chip" id="feedcount">${list.length}</span></div>
+      <div class="muted" style="margin-top:4px">${t('all_online')}</div></div>
+    ${matchSection()}
+    <div id="feed">${!D.offersLoaded ? skelCards(3) : (list.length ? list.map(offerCard).join('') : `<div class="empty">${t('no_results')}</div>`)}</div>`;
+}
+
+function viewWallet() {
+  const rows = D.credits.map(c => `<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)">
+      <div><div style="font-weight:700">${c.reason === 'taught' ? t('taught') : (c.reason === 'starter' ? t('starter') : t('learned'))}</div><div class="muted">${fmt(c.created_at)}</div></div>
+      <div style="font-weight:800;color:${Number(c.delta) > 0 ? 'var(--g)' : 'var(--warn)'}">${Number(c.delta) > 0 ? '+' : ''}${Number(c.delta).toFixed(1)}</div></div>`).join('');
+  return `<div class="hdr"><h1>${t('wallet')}</h1></div>
+    <div class="card" style="text-align:center;padding:22px"><div class="muted">${t('balance')}</div>
+      <div style="font-size:44px;font-weight:900;color:var(--g);line-height:1.2">${balance()}</div>
+      <div class="muted">${t('hours')}</div>
+      <div class="pill" style="margin-top:10px">${D.lang==='ar'?'ساعة تعلّمها = ساعة رصيد':'One hour taught = one hour credit'}</div></div>
+    <div class="card"><h2>${t('history')}</h2>${!D.creditsLoaded ? '<div class="skel" style="height:14px;margin:8px 0"></div><div class="skel" style="height:14px;margin:8px 0;width:70%"></div>' : (rows || `<div class="empty">${t('no_history')}</div>`)}</div>`;
+}
+
+
+function viewProfile() {
+  const p = D.profile || {};
+  const teach = (p.teach || []).map(s => `<span class="tag">${esc(s)}</span>`).join('') || `<span class="muted">—</span>`;
+  const learn = (p.learn || []).map(s => `<span class="tag">${esc(s)}</span>`).join('') || `<span class="muted">—</span>`;
+  const certs = D.certs.length ? D.certs.map(c => `<div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700">${esc(c.title)}</div><div class="muted">${esc(c.issuer || '')} ${c.year || ''}</div></div><span class="chip">✓</span></div>`).join('') : `<div class="muted">—</div>`;
+  return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
+    <div class="card" style="text-align:center">
+      ${avatarHTML(p, 'width:66px;height:66px;border-radius:22px;font-size:26px;margin:0 auto 8px')}
+      <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
+      <div class="muted">${esc(p.city || '')}</div>
+      <div class="stars" style="margin-top:6px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) + ' (' + (p.ratings_count || 0) + ')' : ''}</div>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip">${t('my_hours')} ${balance()} ${t('hours')}</span><span class="chip">${(D.sessions || []).filter(x => x.status === 'done').length} ${D.lang === 'ar' ? 'جلسة' : 'sessions'}</span><span class="chip">${(p.ratings_count || 0)} ${D.lang === 'ar' ? 'تقييم' : 'reviews'}</span></div>
+    </div>
+    <div class="card">
+      <div class="between"><h2 style="margin:0">${t('hours_progress')}</h2><span class="muted">${((p.taught_mins || 0) / 60).toFixed(1)} / 25 ${t('hours')}</span></div>
+      <div style="height:10px;background:var(--soft);border-radius:8px;margin:10px 0 6px;overflow:hidden"><div style="height:100%;width:${Math.min(100, ((p.taught_mins || 0) / 1500) * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--g),var(--g2))"></div></div>
+      <div class="muted">${p.verified ? '✓ ' + t('verified') : (D.lang === 'ar' ? 'كمّل 25 ساعة تدريس + إيميل مؤكد + بروفايل كامل (اسم، نبذة، مهارة) وهتاخد شارة "موثّق".' : 'Complete 25 teaching hours + confirmed email + full profile (name, bio, a skill) to earn the Verified badge.')}</div>
+    </div>
+    <div class="card"><h2>${t('teach')}</h2>${teach}<h2 style="margin-top:12px">${t('learn')}</h2>${learn}
+      <div style="margin-top:12px" class="muted">${esc(p.bio || '')}</div>
+      <button class="btn ghost sm" style="margin-top:12px" onclick="D.screen='edit';render()">${t('edit_profile')}</button></div>
+    <div class="card"><h2>${t('certs')}</h2>${certs}
+      <div style="margin-top:10px"><input class="inp" id="c_title" placeholder="${t('cert_title')}"><input class="inp" id="c_issuer" placeholder="${t('cert_issuer')}"><input class="inp" id="c_year" placeholder="${t('cert_year')}" inputmode="numeric">
+      <button class="btn sm" onclick="addCert()">${t('add_cert')}</button></div></div>`;
+}
+
+
+function viewEdit() {
+  const p = D.profile || {};
+  return `<div class="hdr"><h1>${t('edit_profile')}</h1></div>
+  <div class="card">
+        <label>${t('avatar')}</label>
+    <div class="row" style="gap:10px;align-items:center;margin-bottom:10px">
+      ${avatarHTML(p, 'width:64px;height:64px;border-radius:20px;font-size:24px')}
+      <div style="flex:1">
+        <label style="margin:0 0 4px">${t('av_boys')}</label>
+        <div class="row" style="gap:6px;flex-wrap:wrap">${[1,2,3,4,5,6].map(n => `<img src="avatars/a${n}.png" onclick="setAvatar('avatars/a${n}.png')" style="width:38px;height:38px;border-radius:11px;cursor:pointer;border:2px solid ${(p.avatar_url||'').indexOf('a'+n+'.png')>-1?'var(--g)':'transparent'}">`).join('')}</div>
+        <label style="margin:8px 0 4px">${t('av_girls')}</label>
+        <div class="row" style="gap:6px;flex-wrap:wrap">${[7,8,9,10,11,12].map(n => `<img src="avatars/a${n}.png" onclick="setAvatar('avatars/a${n}.png')" style="width:38px;height:38px;border-radius:11px;cursor:pointer;border:2px solid ${(p.avatar_url||'').indexOf('a'+n+'.png')>-1?'var(--g)':'transparent'}">`).join('')}</div>
+      </div>
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:12px">
+      <label class="btn ghost sm" style="margin:0;cursor:pointer;color:var(--g);font-weight:700;font-size:13px">${t('av_gallery')}<input type="file" accept="image/*" onchange="pickAvatar(event)" style="display:none"></label>
+      <label class="btn ghost sm" style="margin:0;cursor:pointer;color:var(--g);font-weight:700;font-size:13px">${t('av_camera')}<input type="file" accept="image/*" capture="user" onchange="pickAvatar(event)" style="display:none"></label>
+    </div>
+    <div class="fld"><label>${t('name')}</label><input class="inp" id="p_name" value="${esc(p.name || '')}"></div>
+    <div class="fld"><label>${t('city')}</label><input class="inp" id="p_city" value="${esc(p.city || '')}"></div>
+    <div class="fld"><label>${t('teach')} (،)</label><input class="inp" id="p_teach" value="${esc((p.teach || []).join(', '))}"></div>
+    <div class="fld"><label>${t('learn')} (،)</label><input class="inp" id="p_learn" value="${esc((p.learn || []).join(', '))}"></div>
+    <div class="fld"><label>${t('bio')}</label><textarea class="inp" id="p_bio" rows="3">${esc(p.bio || '')}</textarea></div>
+    <button class="btn" onclick="saveProfile()">${t('save')}</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="D.screen='profile';render()">${t('cancel')}</button>
+  </div>`;
+}
+
+
+function b64ToU8(b){const p='='.repeat((4-b.length%4)%4);const s=(b+p).replace(/-/g,'+').replace(/_/g,'/');const r=atob(s);const o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o;}
+function pushSupported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+async function pushState(){
+  if(!pushSupported()) return 'unsupported';
+  if(Notification.permission==='denied') return 'denied';
+  if(Notification.permission!=='granted') return 'off';
+  try{ const r=await navigator.serviceWorker.getRegistration(); const s=r && await r.pushManager.getSubscription(); return s?'on':'off'; }catch(e){ return 'off'; }
+}
+async function savePushSub(s){
+  if(!D.user) return;
+  const j=s.toJSON(), k=j.keys||{};
+  await sb.from('push_subs').upsert({ user_id:D.user.id, endpoint:j.endpoint, p256dh:k.p256dh||'', auth:k.auth||'', ua:navigator.userAgent.slice(0,120) },{ onConflict:'endpoint' });
+}
+async function ensurePushSub(){
+  try{
+    if(!pushSupported() || Notification.permission!=='granted') return false;
+    const r=await navigator.serviceWorker.ready;
+    let s=await r.pushManager.getSubscription();
+    if(!s) s=await r.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToU8(CFG.vapidPublicKey) });
+    await savePushSub(s); return true;
+  }catch(e){ return false; }
+}
+async function enablePush(){
+  if(!pushSupported()){ D.push='unsupported'; render(); return; }
+  let p='default';
+  try{ p=await Notification.requestPermission(); }catch(e){}
+  if(p!=='granted'){ D.pushMsg=t('notif_denied'); D.push=await pushState(); render(); return; }
+  const ok=await ensurePushSub();
+  D.pushMsg=ok?t('notif_yes'):t('notif_err');
+  D.push=await pushState(); render();
+}
+async function disablePush(){
+  try{
+    const r=await navigator.serviceWorker.ready;
+    const s=await r.pushManager.getSubscription();
+    if(s){ const ep=s.endpoint; await s.unsubscribe(); await sb.from('push_subs').delete().eq('endpoint',ep); }
+  }catch(e){}
+  D.pushMsg=''; D.push=await pushState(); render();
+}
+function viewSettings() {
+  const sup = CFG.supportEmail || '';
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='profile';render()">${t('back')}</button><h1>${t('settings')}</h1><span style="width:60px"></span></div>
+  <div class="card">
+    <div class="between"><div style="font-weight:700">${t('language')}</div>
+      <div class="row"><button class="btn sm ${D.lang==='ar'?'':'ghost'}" onclick="setLang('ar')">عربي</button>
+      <button class="btn sm ${D.lang==='en'?'':'ghost'}" onclick="setLang('en')">English</button></div></div>
+    <div class="between" style="margin-top:14px"><div style="font-weight:700">${t('theme')}</div>
+      <div class="row"><button class="btn sm ${D.theme==='light'?'':'ghost'}" onclick="setTheme('light')">${t('light')}</button>
+      <button class="btn sm ${D.theme==='dark'?'':'ghost'}" onclick="setTheme('dark')">${t('dark')}</button></div></div>
+  </div>
+  <div class="card"><div class="between"><div style="font-weight:700">${t('notif')}</div>
+      <div class="row">${D.push==='on'?`<span class="chip" style="background:var(--g);color:#fff;border:0">${t('notif_on')}</span><button class="btn sm ghost" onclick="disablePush()">${t('cancel')}</button>`:(D.push==='denied'||D.push==='unsupported')?`<span class="chip">${D.push==='denied'?t('notif_denied'):t('notif_unsup')}</span>`:`<button class="btn sm" onclick="enablePush()">${t('notif_enable')}</button>`}</div></div>
+    <div class="muted" style="font-size:12px;line-height:1.8;margin-top:8px">${D.pushMsg||t('notif_hint')}</div></div>
+  <div class="card"><h2>${t('support')}</h2>
+    <div class="muted" style="margin-bottom:10px">${t('sup_intro')}</div>
+    <button class="btn" onclick="D.screen='support';render()">${t('support_chat')}</button>
+    ${sup ? `<button class="btn ghost" style="margin-top:8px" onclick="location.href='mailto:${esc(sup)}'">${t('contact')}</button>` : ''}</div>
+  <div class="card"><button class="btn ghost" onclick="D.screen='terms';render()">${t('terms')}</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="D.screen='privacy';render()">${t('privacy')}</button></div>
+  <div class="card"><button class="btn red" onclick="doLogout()">${t('logout')}</button>
+    <button class="btn ghost" style="margin-top:10px;color:#c0392b;border-color:#f0c8c2" onclick="askDeleteAccount()">${t('del_acc')}</button></div>`;
+}
+
+
+function askDeleteAccount() {
+  const m = document.createElement('div');
+  m.id = 'delModal';
+  m.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(8,20,18,.45);display:flex;align-items:center;justify-content:center;padding:18px';
+  m.innerHTML = `<div class="card" style="max-width:420px;width:100%;margin:0;text-align:start">
+    <h2 style="margin:0 0 6px">${t('del_acc')}</h2>
+    <div class="muted" style="line-height:1.8;font-size:13px">${t('del_acc_warn')}</div>
+    <div class="fld" style="margin-top:12px"><label>${t('password')}</label>
+      <div class="pw-wrap"><input class="inp" id="del_pw" type="password" placeholder="••••••••">
+        <button class="eye" type="button" aria-label="${t('password')}" onclick="togglePw('del_pw',this)">👁</button></div>
+      <div class="err" id="del_err"></div></div>
+    <div class="row" style="gap:8px;margin-top:10px">
+      <button class="btn ghost" style="flex:1" onclick="closeDel()">${t('cancel')}</button>
+      <button class="btn red" id="del_btn" style="flex:1" onclick="doDeleteAccount()">${t('del_acc_yes')}</button>
+    </div></div>`;
+  document.body.appendChild(m);
+}
+function closeDel() { const m = document.getElementById('delModal'); if (m) m.remove(); }
+async function doDeleteAccount() {
+  const pw = (document.getElementById('del_pw') || {}).value || '';
+  const eBox = document.getElementById('del_err');
+  if (!pw) { if (eBox) eBox.textContent = t('del_need_pw'); return; }
+  const btn = document.getElementById('del_btn');
+  if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
+  const email = (D.user && D.user.email) || '';
+  const re = await sb.auth.signInWithPassword({ email, password: pw });
+  if (re.error) {
+    if (btn) { btn.disabled = false; btn.textContent = t('del_acc_yes'); }
+    if (eBox) eBox.textContent = t('del_bad_pw');
+    return;
+  }
+  // امسح ملفات المستخدم من التخزين الأول (Supabase بيمنع الحذف المباشر من الجداول)
+  for (const b of ['avatars', 'posts', 'chat']) {
+    try {
+      const { data: files } = await sb.storage.from(b).list(D.user.id, { limit: 100 });
+      if (files && files.length) await sb.storage.from(b).remove(files.map(f => D.user.id + '/' + f.name));
+    } catch (e) {}
+  }
+  const { error } = await sb.rpc('delete_my_account');
+  if (error) {
+    if (btn) { btn.disabled = false; btn.textContent = t('del_acc_yes'); }
+    if (eBox) eBox.textContent = errMsg(error);
+    return;
+  }
+  closeDel();
+  await sb.auth.signOut();
+  D.user = null; D.profile = null; D.authMsg = '';
+  localStorage.removeItem('sm_ver_email');
+  render();
+  toast(t('del_acc_done'));
+}
+function viewPrivacy() {
+  const ar = `<div style="font-weight:800;margin-bottom:6px">سياسة الخصوصية — مسودة</div>
+    <div class="muted" style="line-height:1.9;font-size:13px">
+    <b>مسودة محتاجة مراجعة محامي.</b> النص ده مكتوب كبداية وبيوضح اللي التطبيق بيعمله فعلاً، ومش بديل عن مراجعة قانونية قبل الإطلاق الرسمي.<br><br>
+    <b>1) إيه اللي بنجمعه:</b> الاسم، الإيميل، كلمة السر (متشفرة عندنا ومش بنشوفها)، الصورة اللي تختارها، المدينة اللي تكتبها، المهارات اللي بتعلمها واللي عايز تتعلمها، ورسايل الشات والبوستات والتعليقات اللي بتكتبها.<br><br>
+    <b>2) ليه بنجمعه:</b> عشان تعمل حساب، وتلاقي ناس تناسبك، وتحجز جلسات، وتتكلم مع اللي بتتعلم أو بتعلم معاهم. مفيش استخدام تاني.<br><br>
+    <b>3) مين بيشوف إيه:</b> بياناتك الأساسية (الاسم، الصورة، المهارات، التقييم) ظاهرة لباقي المستخدمين. الإيميل بتاعك مش ظاهر لحد. الشات بينك وبين الطرف التاني بس، وفريق الإدارة بيقدر يشوف الشات لو فيه بلاغ أو شكوى أمان.<br><br>
+    <b>4) مفيش بيع بيانات:</b> إحنا مش بنبيع بياناتك ومش بنشاركها مع معلنين.<br><br>
+    <b>5) الجلسات أونلاين بس:</b> كل الجلسات فيديو أونلاين، ومفيش أي لقاءات على الأرض.<br><br>
+    <b>6) مدة الاحتفاظ:</b> بياناتك بتفضل لحد ما تمسح حسابك. لما تمسح الحساب، بنمسح البروفايل والعروض والبوستات والتعليقات والشات والملفات المرفوعة بتاعتك نهائياً.<br><br>
+    <b>7) حقوقك:</b> تقدر تعدّل بياناتك في أي وقت، وتقدر تمسح حسابك من الإعدادات. لو عندك سؤال عن بياناتك، كلّم الدعم من جوه التطبيق.<br><br>
+    <b>8) الأمان:</b> بنستخدم تشفير في النقل، وصلاحيات على مستوى الداتابيز تمنع أي حد يشوف أو يعدّل حاجة مش بتاعته.<br><br>
+    <b>9) التغييرات:</b> لو غيّرنا السياسة هنقولك جوه التطبيق.<br><br>
+    <b>10) التواصل:</b> الدعم من جوه التطبيق (شاشة الدعم) — مفيش إيميل شخصي منشور.</div>`;
+  const en = `<div style="font-weight:800;margin-bottom:6px">Privacy Policy — draft</div>
+    <div class="muted" style="line-height:1.9;font-size:13px">
+    <b>Draft, needs a lawyer's review.</b> This text is a starting point that describes what the app actually does. It is not a substitute for legal review before launch.<br><br>
+    <b>1) What we collect:</b> your name, email, password (stored hashed, we never see it), the picture you choose, the city you type, the skills you teach and want to learn, and the chat messages, posts and comments you write.<br><br>
+    <b>2) Why:</b> to create your account, suggest people who match you, book sessions, and let you talk to the people you learn from or teach. Nothing else.<br><br>
+    <b>3) Who sees what:</b> your basic profile (name, picture, skills, rating) is visible to other users. Your email is not shown to anyone. Chats are only between the two people in them; admins can see a chat if there is a report or a safety complaint.<br><br>
+    <b>4) No selling:</b> we do not sell your data and we do not share it with advertisers.<br><br>
+    <b>5) Online only:</b> all sessions are online video. There are no in-person meetings.<br><br>
+    <b>6) Retention:</b> your data stays until you delete your account. Deleting removes your profile, offers, posts, comments, chats and uploaded files.<br><br>
+    <b>7) Your rights:</b> edit your data any time, and delete your account from Settings. For any data question, use the in-app support.<br><br>
+    <b>8) Security:</b> encrypted in transit, and database-level permissions stop anyone from reading or changing data that is not theirs.<br><br>
+    <b>9) Changes:</b> if the policy changes we will tell you in the app.<br><br>
+    <b>10) Contact:</b> in-app support only, no personal email is published.</div>`;
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='settings';render()">${t('back')}</button><h1>${t('privacy')}</h1><span style="width:60px"></span></div>
+    <div class="card">${D.lang === 'ar' ? ar : en}</div>`;
+}
+
+function viewTerms() {
+  const ar = `<div style="font-weight:800;margin-bottom:6px">شروط الاستخدام — مسودة</div>
+    <div class="muted" style="line-height:1.9;font-size:13px">
+    <b>مسودة للمراجعة:</b> النص ده مبدئي ولازم يراجعه محامي قبل الإطلاق الرسمي.<br><br>
+    ١) كل الجلسات أونلاين ١٠٠٪ من خلال فيديو داخل التطبيق. ممنوع أي لقاء شخصي أو في مكان عام.<br>
+    ٢) ممنوع تحويل فلوس أو الاتفاق على أي تعامل مالي بين المستخدمين. التطبيق مبني على تبادل الوقت فقط.<br>
+    ٣) التطبيق لا يتحمل أي مسؤولية عن أي تعامل شخصي يحدث خارج التطبيق.<br>
+    ٤) يحق لإدارة التطبيق إيقاف أو إغلاق أي حساب يخالف الشروط.<br>
+    ٥) التقييمات لازم تكون صادقة، وأي تقييم مزيف يعرّض الحساب للإيقاف.<br>
+    ٦) بإنشاء حساب، أنت موافق على الشروط دي.</div>`;
+  const en = `<div style="font-weight:800;margin-bottom:6px">Terms of use — draft</div>
+    <div class="muted" style="line-height:1.9;font-size:13px">
+    <b>Draft for review:</b> this text is a starting point and should be reviewed by a lawyer before public launch.<br><br>
+    1) All sessions are 100% online video calls inside the app. No in-person meetups or public-place meetings.<br>
+    2) Sending money or arranging any paid deal between users is forbidden. The app runs on time exchange only.<br>
+    3) The app takes no responsibility for any personal dealings that happen outside it.<br>
+    4) Accounts can be suspended or closed for breaking these terms.<br>
+    5) Ratings must be honest; fake ratings can get an account suspended.<br>
+    6) By creating an account you agree to these terms.</div>`;
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('terms')}</h1><span style="width:60px"></span></div>
+    <div class="card">${D.lang === 'ar' ? ar : en}</div>`;
+}
+
+
+function viewRate() {
+  const s = D.sessions.find(x => x.id === D.sessionId);
+  if (!s) return `<div class="empty">—</div>`;
+  const other = otherOf(s) || {};
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='sessions';render()">${t('back')}</button><h1>${t('rate')}</h1><span style="width:60px"></span></div>
+    <div class="card"><div style="font-weight:800;margin-bottom:8px">${esc(other.name || '')}</div>
+      <div class="row" style="gap:6px;margin-bottom:10px">${[1,2,3,4,5].map(n => `<button class="btn sm ghost" onclick="rateSession('${s.id}','${s.teacher_id === D.user.id ? s.learner_id : s.teacher_id}',${n},document.getElementById('r_c').value)">${n} ★</button>`).join('')}</div>
+      <input class="inp" id="r_c" placeholder="${t('comment')}">
+    </div>`;
+}
+
+/* ---------- notifications + calendar ---------- */
+async function loadNotifMsgs() {
+  const since = localStorage.getItem('sm_seen') || new Date(Date.now() - 7 * 864e5).toISOString();
+  const { data } = await sb.from('messages').select('id,session_id,body,created_at,sender_id').gt('created_at', since).order('created_at', { ascending: false }).limit(30);
+  D.notifMsgs = (data || []).filter(m => m.sender_id !== D.user.id);
+}
+
+function viewNew() {
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('new_offer')}</h1><span style="width:60px"></span></div>
+  <div class="card">
+    <div class="fld"><label>${t('skill_teach')}</label><input class="inp" id="n_teach" placeholder="${D.lang==='ar'?'مثال: برمجة React':'e.g. React'}" ></div>
+    <div class="fld"><label>${t('skill_learn')}</label><input class="inp" id="n_learn" placeholder="${D.lang==='ar'?'مثال: إنجليزي':'e.g. English'}"></div>
+    <div class="fld"><label>${t('category')}</label><select class="inp" id="n_cat">${CATS.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${D.lang === 'ar' ? c.ar : c.en}</option>`).join('')}</select></div>
+    <div class="fld"><label>${t('desc')}</label><textarea class="inp" id="n_desc" rows="3"></textarea></div>
+    <div class="fld"><label>${t('dur')}</label>
+      <div class="row" style="gap:8px">${[30,45,60].map(m => `<button class="btn sm ${(D.newMins||60)===m?'':'ghost'}" style="flex:1" onclick="D.newMins=${m};render()">${m} ${t('minutes')}</button>`).join('')}</div>
+      <div class="muted" style="font-size:12px;margin-top:6px">${t('dur_hint')}</div></div>
+    <div class="pill">${(D.newMins||60)} ${t('minutes')} · ${t('all_online')}</div>
+    <button class="btn" style="margin-top:14px" onclick="postOffer()">${t('publish')}</button>
+  </div>`;
+}
+
+function sessionCard(s) {
+  const other = otherOf(s) || {};
+  const iAmTeacher = s.teacher_id === D.user.id;
+  const mine = iAmTeacher ? s.teacher_ok : s.learner_ok;
+  const st = t(s.status);
+  return `<div class="card">
+    <div class="between"><div style="font-weight:800">${esc(s.skill)}</div><span class="chip ${s.status==='pending'?'gray':''}">${st}</span></div>
+    <div class="muted" style="margin:6px 0">${t('session_with')} ${esc(other.name || '')} · ${t('minutes')} ${s.mins} · ${s.created_at ? fmt(s.created_at) : ''}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      ${s.status === 'pending' && iAmTeacher ? `<button class="btn sm" onclick="setStatus('${s.id}',{status:'accepted'})">${t('accept')}</button>` : ''}
+      ${s.status !== 'done' ? `<button class="btn sm ghost" ${mine?'disabled':''} onclick='confirmDone(${JSON.stringify({id:s.id,teacher_id:s.teacher_id,teacher_ok:s.teacher_ok,learner_ok:s.learner_ok})})'>${mine?t('confirmed'):t('confirm_done')}</button>` : ''}
+      ${(s.status === 'accepted' || s.status === 'done') ? `<button class="btn sm ghost" onclick="openCall('${esc(s.room)}')">${t('start_video')}</button>` : ''}
+      ${s.status === 'accepted' ? (s.scheduled_at ? `<span class="chip">📅 ${fmt(s.scheduled_at)}</span><button class="btn sm ghost" onclick="addToCalendar(${JSON.stringify({ id: s.id, skill: s.skill, mins: s.mins, room: s.room, scheduled_at: s.scheduled_at })})">${t('add_calendar')}</button>` : `<input class="inp" type="datetime-local" style="margin:0;max-width:200px" onchange="setSchedule('${s.id}', this.value)">`) : ''}
+      <button class="btn sm ghost" onclick="openChat('${s.id}')">${t('chat')}</button>
+      ${s.status === 'done' ? `<button class="btn sm ghost" onclick="D.sessionId='${s.id}';D.screen='rate';render()">${t('rate')}</button>` : ''}
+    </div>
+  </div>`;
+}
+function viewSessions() {
+  const f = D.sessFilter || 'all';
+  const all = D.sessions || [];
+  const list = all.filter(x => f === 'all' ? true : (f === 'live' ? (x.status === 'pending' || x.status === 'accepted') : x.status === 'done'));
+  const chip = (id, label) => `<button class="chip" style="border:0;cursor:pointer;font-family:inherit;${f === id ? 'background:var(--g);color:#fff' : 'background:var(--soft);color:var(--g)'}" onclick="D.sessFilter='${id}';render()">${label}</button>`;
+  return `<div class="hdr"><h1>${t('my_sessions')}</h1></div>
+    <div style="padding:0 16px 6px;display:flex;gap:6px;flex-wrap:wrap">
+      ${chip('all', D.lang === 'ar' ? 'الكل' : 'All')}${chip('live', D.lang === 'ar' ? 'جارية' : 'Active')}${chip('done', D.lang === 'ar' ? 'خلصت' : 'Done')}
+    </div>
+    ${!D.sessionsLoaded ? skelCards(2) : (list.length ? list.map(sessionCard).join('') : `<div class="empty">${t('no_sessions')}<div style="margin-top:12px"><button class="btn ghost sm" onclick="go('home')">${D.lang === 'ar' ? 'شوف المعلّمين' : 'Browse teachers'}</button></div></div>`)}`;
+}
+
+/* ---------- chat (messenger style) ---------- */
+function dayKey(iso) { const d = new Date(iso); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+function dayLabel(iso) {
+  const d = new Date(iso), n = new Date();
+  const k = dayKey(iso), kn = dayKey(n.toISOString()), ky = dayKey(new Date(Date.now() - 864e5).toISOString());
+  if (k === kn) return D.lang === 'ar' ? 'النهاردة' : 'Today';
+  if (k === ky) return D.lang === 'ar' ? 'امبارح' : 'Yesterday';
+  return d.toLocaleDateString(D.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long' });
+}
+function hhmm(iso) { try { return new Date(iso).toLocaleTimeString(D.lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+async function loadOtherRead(sid) {
+  D.otherRead = null;
+  try {
+    const { data } = await sb.from('chat_reads').select('user_id,last_read_at').eq('session_id', sid);
+    const other = (data || []).find(r => r.user_id !== D.user.id);
+    if (other) D.otherRead = other.last_read_at;
+  } catch (e) {}
+}
+function ticks(m) {
+  if (m.sender_id !== D.user.id) return '';
+  const read = D.otherRead && new Date(D.otherRead).getTime() >= new Date(m.created_at).getTime();
+  return `<span style="font-size:11px;margin-inline-start:5px;opacity:.9;color:${read ? '#7DE2FF' : 'inherit'}">${read ? '✓✓' : '✓'}</span>`;
+}
+function viewChat() {
+  const s = D.sessions.find(x => x.id === D.sessionId);
+  if (!s) return `<div class="empty">—</div>`;
+  const other = otherOf(s) || {};
+  let lastDay = '';
+  const msgs = (D.msgs || []).map(m => {
+    const k = dayKey(m.created_at);
+    const sep = k !== lastDay ? `<div style="text-align:center;margin:14px 0 6px"><span class="chip gray" style="font-size:11px">${dayLabel(m.created_at)}</span></div>` : '';
+    lastDay = k;
+    const me = m.sender_id === D.user.id;
+    return sep + `<div class="msg ${me ? 'me' : 'them'}">${m.image_url ? `<img src="${esc(m.image_url)}" onclick="lightbox('${esc(m.image_url)}')" style="max-width:220px;border-radius:12px;display:block;cursor:pointer">` : ''}${m.body ? `<div class="ub">${esc(m.body)}</div>` : ''}<div style="font-size:10.5px;opacity:.75;text-align:end;margin-top:3px">${hhmm(m.created_at)}${ticks(m)}</div></div>`;
+  }).join('');
+  const typing = D.peerTyping ? `<div class="msg them" style="font-size:13px;opacity:.8">${t('typing')}</div>` : '';
+  return `<div class="hdr" style="position:sticky;top:0;background:var(--bg);z-index:12"><button class="btn sm ghost" onclick="D.screen='inbox';loadInbox().then(render)" aria-label="${t('back')}">${t('back')}</button>
+      <div style="text-align:center"><div style="font-weight:800">${esc(other.name || '')}${badgeHTML(other)}</div><div class="muted">${esc(s.skill)}</div></div>
+      <div class="row" style="gap:4px"><button class="btn sm ghost" aria-label="${t('video')}" title="${t('video')}" onclick="startVideo('${s.id}')">🎥</button>
+      <button class="btn sm ghost" aria-label="${t('chat_menu')}" title="${t('chat_menu')}" onclick="chatMenu('${s.id}')">⋯</button></div></div>
+    <div style="padding:0 14px 110px">${msgs || `<div class="empty">${t('chat')}</div>`}${typing}</div>
+    ${isBlk(otherIdOf(s)) ? `<div class="chatbox" style="align-items:center;justify-content:center;flex-direction:column;gap:8px"><div class="muted" style="text-align:center;font-size:13px">${t('blocked_me')}</div><button class="btn sm ghost" onclick="unblockUser('${otherIdOf(s)}').then(()=>refreshBlockedViews())">${t('unblock_u')}</button></div>` : `<div class="chatbox" style="align-items:center">
+      <label class="btn sm ghost" style="margin:0;border-radius:50%;width:42px;height:42px;padding:0" aria-label="${t('c_photo')}" title="${t('c_photo')}">📎<input type="file" accept="image/*" style="display:none" onchange="pickChatImage(event)"></label>
+      <input class="inp" id="c_text" placeholder="${t('msg_ph')}" style="margin:0;border-radius:22px" onkeydown="if(event.key==='Enter')sendMsg()" oninput="onTyping()">
+      <button class="btn sm" style="border-radius:22px;width:48px;height:42px;padding:0" aria-label="${t('send')}" onclick="sendMsg()">➤</button>
+    </div>`}`;
+}
+
+function chatMenu(sid) {
+  const s = (D.sessions || []).find(x => x.id === sid); if (!s) return;
+  const other = otherOf(s) || {}; const uid = otherIdOf(s) || '';
+  const blk = isBlk(uid);
+  const items = [
+    ['👤', t('view_prof'), `closeSheet();viewUser('${uid}')`],
+    [blk ? '✅' : '🚫', blk ? t('unblock_u') : t('block_u'), blk ? `closeSheet();unblockUser('${uid}').then(()=>refreshBlockedViews())` : `closeSheet();blockUser('${uid}').then(()=>refreshBlockedViews())`],
+    ['⚠️', t('report'), `closeSheet();reportBox('user','${uid}','${esc(other.name || '')}')`]
+  ];
+  const box = document.createElement('div');
+  box.id = 'chatSheet';
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:140;display:flex;align-items:flex-end;justify-content:center';
+  box.innerHTML = `<div style="background:var(--card);border-radius:22px 22px 0 0;padding:14px;width:100%;max-width:520px">
+    <div style="font-weight:800;margin-bottom:10px">${esc(other.name || '')}</div>
+    ${items.map(i => `<button class="btn ghost" style="width:100%;justify-content:flex-start;gap:10px;margin-bottom:8px" onclick="${i[2]}"><span>${i[0]}</span>${i[1]}</button>`).join('')}
+    <button class="btn" style="width:100%" onclick="closeSheet()">${t('cancel')}</button></div>`;
+  box.addEventListener('click', e => { if (e.target === box) closeSheet(); });
+  document.body.appendChild(box);
+}
+function closeSheet() { const b = document.getElementById('chatSheet'); if (b) b.remove(); }
+async function pickChatImage(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  try {
+    const img = new Image(); const u = URL.createObjectURL(f);
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = u; });
+    const MAX = 1200, sc = Math.min(1, MAX / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+    const path = D.user.id + '/chat-' + Date.now() + '.jpg';
+    const up = await sb.storage.from('chat').upload(path, blob, { contentType: 'image/jpeg' });
+    if (up.error) return toast(errMsg(up.error), true);
+    const { data } = sb.storage.from('chat').getPublicUrl(path);
+    const tmp = { id: 'tmp-' + Date.now(), sender_id: D.user.id, body: '', image_url: data.publicUrl, created_at: new Date().toISOString() };
+    D.msgs = (D.msgs || []).concat([tmp]); render();
+    const { error } = await sb.from('messages').insert({ session_id: D.sessionId, sender_id: D.user.id, body: '', image_url: data.publicUrl });
+    if (error) toast(errMsg(error), true);
+    await markRead(D.sessionId);
+    await loadMsgs(); render();
+  } catch (e) { toast(e.message || 'upload failed', true); }
+}
+function onTyping() {
+  if (!D.typingCh || !D.sessionId) return;
+  const now = Date.now();
+  if (now - (D.lastTyped || 0) < 1800) return;
+  D.lastTyped = now;
+  try { D.typingCh.send({ type: 'broadcast', event: 'typing', payload: { sid: D.sessionId, uid: D.user.id } }); } catch (e) {}
+}
+function openTypingChannel(sid) {
+  try { if (D.typingCh) sb.removeChannel(D.typingCh); } catch (e) {}
+  D.peerTyping = false;
+  D.typingCh = sb.channel('typing-' + sid).on('broadcast', { event: 'typing' }, (p) => {
+    if (!p || !p.payload || p.payload.uid === D.user.id) return;
+    D.peerTyping = true; if (D.screen === 'chat') render();
+    clearTimeout(D.typingT);
+    D.typingT = setTimeout(() => { D.peerTyping = false; if (D.screen === 'chat') render(); }, 2500);
+  }).subscribe();
+}
+
+function notifItems() {
+  const out = [];
+  const now = Date.now();
+  D.sessions.forEach(s => {
+    const other = otherOf(s) || {};
+    if (s.teacher_id === D.user.id && s.status === 'pending') out.push({ icon: '📩', t: (D.lang === 'ar' ? 'طلب جلسة جديد من ' : 'New session request from ') + (other.name || ''), d: s.skill, at: s.created_at });
+    if (s.status === 'accepted' && s.scheduled_at) {
+      const diff = new Date(s.scheduled_at).getTime() - now;
+      if (diff > 0 && diff <= 864e5) out.push({ icon: '⏰', t: (D.lang === 'ar' ? 'جلسة مع ' : 'Session with ') + (other.name || ''), d: fmt(s.scheduled_at) + (diff <= 36e5 ? (D.lang === 'ar' ? ' · خلال أقل من ساعة' : ' · within an hour') : ''), at: s.scheduled_at });
+    }
+  });
+  (D.offers || []).filter(o => isFollowing(o.user_id) && (Date.now() - new Date(o.created_at).getTime()) < 7 * 864e5).forEach(o => {
+    const pr = o.profiles || {};
+    out.push({ icon: '✨', t: (D.lang === 'ar' ? 'عرض جديد من ' : 'New offer from ') + (pr.name || ''), d: o.teach_skill, at: o.created_at });
+  });
+  (D.inbox || []).filter(x => x.unread > 0 && x.last).forEach(x => {
+    const other = otherOf(x.s) || {};
+    out.push({ icon: '💬', t: (D.lang === 'ar' ? 'رسالة من ' : 'Message from ') + (other.name || ''), d: (x.last.body || '').slice(0, 60), at: x.last.created_at, sid: x.s.id });
+  });
+  return out.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+}
+async function openNotifs() {
+  await loadNotifMsgs();
+  D.screen = 'notifs'; render();
+  localStorage.setItem('sm_seen', new Date().toISOString());
+}
+function viewNotifs() {
+  const items = notifItems();
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('notifs')}</h1><span style="width:60px"></span></div>
+    ${items.length ? items.map(i => `<div class="card" style="padding:12px"><div class="row"><div style="font-size:20px">${i.icon}</div><div style="flex:1"><div style="font-weight:700">${esc(i.t)}</div><div class="muted">${esc(i.d || '')}</div></div><div class="muted" style="font-size:11px">${i.at ? fmt(i.at) : ''}</div></div></div>`).join('') : `<div class="empty">${t('no_notifs')}</div>`}`;
+}
+async function setSchedule(id, val) {
+  if (!val) return;
+  const { error } = await sb.from('sessions').update({ scheduled_at: new Date(val).toISOString() }).eq('id', id);
+  if (error) return toast(error.message, true);
+  await loadSessions(); render();
+}
+function icsStamp(d) { return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }
+function addToCalendar(s) {
+  const start = new Date(s.scheduled_at), end = new Date(start.getTime() + (s.mins || 60) * 60000);
+  const url = 'https://' + (CFG.jitsiHost || 'meet.ffmuc.net') + '/' + s.room;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sallef Mahara//AR//EN', 'BEGIN:VEVENT', 'UID:' + s.id + '@sallef',
+    'DTSTAMP:' + icsStamp(new Date()), 'DTSTART:' + icsStamp(start), 'DTEND:' + icsStamp(end),
+    'SUMMARY:' + (D.lang === 'ar' ? 'جلسة سلّف مهارة — ' : 'Sallef session — ') + s.skill,
+    'DESCRIPTION:' + (D.lang === 'ar' ? 'مكالمة أونلاين: ' : 'Online call: ') + url,
+    'LOCATION:' + url, 'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY',
+    'DESCRIPTION:' + (D.lang === 'ar' ? 'جلستك بعد ساعة' : 'Session in 1 hour'), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'sallef-session.ics'; a.click();
+}
+function checkReminders() {
+  if (!D.user) return;
+  const now = Date.now();
+  const soon = D.sessions.find(s => s.status === 'accepted' && s.scheduled_at && new Date(s.scheduled_at).getTime() - now > 0 && new Date(s.scheduled_at).getTime() - now <= 36e5);
+  const next = soon ? { text: (D.lang === 'ar' ? 'جلستك مع ' : 'Your session with ') + ((otherOf(soon) || {}).name || '') + (D.lang === 'ar' ? ' بعد أقل من ساعة' : ' starts within an hour'), id: soon.id } : null;
+  const changed = JSON.stringify(next) !== JSON.stringify(D.reminder);
+  D.reminder = next;
+  if (changed) render();
+}
+
+/* ---------- support assistant (curated FAQ, no external AI) ---------- */
+const FAQ = [
+  { id:'about', kw:['ايه التطبيق','التطبيق ده','يعني ايه','بتاع ايه','فكره التطبيق','what is this','about the app','app for'],
+    ar:'سلّف مهارة تطبيق مقايضة مهارات: بتعلّم اللي بتعرفه وتكسب رصيد، وبعدين تصرف الرصيد إنك تتعلم حاجة جديدة. مفيش فلوس بين المستخدمين — الوقت بدل الفلوس.',
+    en:'Sallef Mahara is a skill-swap app: teach what you know to earn credit, then spend that credit learning something new. No money between users — time instead of cash.' },
+  { id:'free', kw:['مجاني','بفلوس','بكام','سعر','اشتراك','عموله','عمولة','is it free','free to use','commission','free','subscription','how much'],
+    ar:'التطبيق مجاني تمامًا: مفيش اشتراك ولا عمولة. اللي بتدفعه هو وقتك — ساعة تعلّم = ساعة رصيد.',
+    en:'The app is completely free: no subscription and no commission. What you spend is your time — one hour taught = one hour of credit.' },
+  { id:'credits', kw:['اكسب رصيد','ازاي اكسب','رصيد','الرصيد','كريدت','credit','credits','wallet','balance'], chip:'credits',
+    ar:'الرصيد بيشتغل كده: بتبدأ بـ 3 ساعات هدية. كل ساعة بتعلّمها لحد بتضيفلك ساعة رصيد، وكل ساعة بتتعلمها بتنقص ساعة. الرصيد بيتحسب لما الجلسة تتأكد من الطرفين. سجلك كله في تبويب "الرصيد".',
+    en:'Credits: you start with 3 gift hours. Every hour you teach adds an hour; every hour you learn uses one. Credit is applied when both sides confirm the session. Your full history is in the Wallet tab.' },
+  { id:'request', kw:['اطلب','طلب جلسه','طلب جلسة','احجز','حجز','ازاي اتعلم','session','request','book a'], chip:'request',
+    ar:'عشان تطلب جلسة: من الرئيسية اضغط "اطلب" على العرض اللي يناسبك. صاحب العرض يقبل أو يرفض، وبعد القبول تتفقوا في الشات على الميعاد، والمكالمة بتتعمل أونلاين.',
+    en:'To request a session: on Home tap "Request" on the offer you like. The teacher accepts or declines; after accepting you agree on a time in chat and take the call online.' },
+  { id:'find', kw:['مدرس انجليزي','اجد مدرس','الاقي مدرس','ألاقي مدرس','مدرسين','مدرس','معلم','معلّم','الاقي','ألاقي','teacher','find a teacher','find','search','browse'],
+    ar:'كل عرض في الرئيسية معناه معلّم. اتفرج على "معلّمين أونلاين" واضغط "اطلب" على اللي يناسبك، والعروض الجديدة بتظهر أول بأول.',
+    en:'Every offer on Home is a teacher. Browse "Online teachers" and tap Request on the one you like. New offers show up instantly.' },
+  { id:'post', kw:['اعرض مهارتي','اعرض مهاره','انشر عرض','انزل عرض','انشر','أنشر','اعرض','بوست','post an offer','post','publish','offer'], chip:'post',
+    ar:'من تبويب "انشر": اكتب المهارة اللي بتعلّمها، والمهارة اللي عايز تتعلمها، ووصف قصير (مستواك، إزاي بتشرح، وميعادك المفضل). مثال: "بعلّم إكسل من الصفر — عايز أتعلم إنجليزي محادثة".',
+    en:'In the Post tab: write the skill you teach, the skill you want to learn, and a short description (your level, how you explain, your preferred time). Example: "I teach Excel from scratch — I want to learn conversational English."' },
+  { id:'skills', kw:['اكتب ايه','اكتب ايه في','المهارات','skill','skills','teach learn','كلمه واحده'],
+    ar:'اكتب المهارة بكلمتين واضحتين (زي: إكسل، تصميم، إنجليزي محادثة) مش جملة طويلة. لو عندك أكتر من مهارة افصل بينهم بفاصلة.',
+    en:'Write each skill in one or two clear words (e.g. Excel, design, conversational English), not a long sentence. Separate several skills with a comma.' },
+  { id:'nocr', kw:['مش مكفي','مش مكفيه','مش كفايه','مش كفاية','ماعنديش رصيد','رصيد صفر','not enough credit','not enough','cannot request'],
+    ar:'لو ظهرتلك "رصيدك مش كفاية": محتاج تكسب رصيد الأول. انشر عرض لمهارة بتعلّمها، ولما تخلّص جلسة تعليم هيتحسبلك رصيد.',
+    en:'If you see "not enough credit": earn credit first. Post an offer for a skill you teach; when a teaching session is completed, credit is added.' },
+  { id:'duration', kw:['مده','مدة','كام دقيقه','وقت الجلسه','duration','how long','minutes'],
+    ar:'المعلّم هو اللي يحدد مدة الجلسة في عرضه: 30 أو 45 أو 60 دقيقة. الرصيد بنسبة الوقت: نص ساعة = نص ساعة رصيد، وساعة = ساعة.',
+    en:'The teacher sets the session length on the offer: 30, 45 or 60 minutes. Credit follows the time: half an hour = half an hour of credit.' },
+  { id:'cancel', kw:['الغي الجلسه','الغاء الجلسه','الغي','ألغي','الغاء','تاجيل','أأجل','ميعاد جديد','cancel a session','cancel session','cancel','reschedule','postpone'], chip:'cancel',
+    ar:'مفيش زرار إلغاء تلقائي لسه: اتفق مع الطرف التاني في الشات على ميعاد جديد أو إنكوا تلغوا. لو مش بيرد، ابعت رسالة للدعم من الشات ده وهنتابع.',
+    en:'There is no automatic cancel button yet: agree with the other person in chat on a new time or to cancel. If they do not reply, message support from this chat and we will follow up.' },
+  { id:'noshow', kw:['المدرس مجاش','الطرف مجاش','مجاش','ماجاش','مستني','مستنيه','مش جاي','مش حاضر','no show','didnt show','did not show','never showed'],
+    ar:'لو الطرف التاني مجاش: استنى شوية وكلّمه في الشات. لو مفيش رد، متأكدش إن الجلسة خلصت (متضغطش تأكيد) وابعت للدعم اسمه وتفاصيل الميعاد.',
+    en:'If the other person did not show: wait a bit and message them in chat. If there is no reply, do not confirm the session as done, and send support their name and the agreed time.' },
+  { id:'rating', kw:['تقييم','نجوم','rate','rating','stars','review'],
+    ar:'بعد ما الجلسة تتأكد من الطرفين، اضغط "قيّم الجلسة" واختار من 1 لـ 5 نجوم. متوسط تقييمك بيظهر على بروفايلك.',
+    en:'After a session is confirmed by both sides, tap "Rate the session" and pick 1 to 5 stars. Your average rating shows on your profile.' },
+  { id:'dispute', kw:['ظلم','تقييم وحش','تقييم ظلم','dispute','unfair','bad rating','شكوى تقييم'],
+    ar:'لو حاسس إن تقييم ظلمك: ابعت للدعم اسم الطرف التاني وتفاصيل الجلسة وهنراجعها. التقييمات لازم تكون صادقة ومبنية على الجلسة نفسها.',
+    en:'If you think a rating is unfair: send support the other person\'s name and the session details and we will review it. Ratings must be honest and about that session.' },
+  { id:'report', kw:['بيضايقني','ضايق','مضايق','يتحرش','تحرش','ابلغ','بلّغ','تبليغ','report a user','report','block','حظر','بلوك','سبام','spam'], chip:'report',
+    ar:'لو حد ضايقك أو طلب منك فلوس: ابعت للدعم من الشات ده واكتب اسمه وتفاصيل اللي حصل. الحسابات اللي تخالف الشروط بتتوقف. زر الحظر جاي في تحديث.',
+    en:'If someone harasses you or asks for money: message support from this chat with their name and what happened. Accounts that break the rules get suspended. A block button is coming in an update.' },
+  { id:'profile', kw:['بروفايل','حسابي','تعديل','صوره','صورة','avatar','profile','edit profile','photo'],
+    ar:'من "حسابي" → عدّل: الاسم، النبذة، المدينة، مهارات التدريس، والمهارات اللي عايز تتعلمها. الصورة حاليًا حرف من اسمك، ورفع صورة جاي في تحديث.',
+    en:'In Profile → Edit: name, bio, city, skills you teach and skills you want to learn. Your avatar is the first letter of your name for now; photo upload is coming in an update.' },
+  { id:'certs', kw:['شهاده','شهادة','certificate','certificates','كورس','دوره','دورة'],
+    ar:'تقدر تضيف شهاداتك من صفحة حسابك: اسم الشهادة، الجهة اللي أصدرتها، والسنة. بتظهر على بروفايلك كدليل على مستواك.',
+    en:'You can add certificates from your profile: title, issuer and year. They show on your profile as proof of your level.' },
+  { id:'lang', kw:['اللغه','اللغة','غير اللغه','عربي وانجليزي','انجليزي','عربي','دارك','فاتح','غامق','language','theme','dark mode','light mode'],
+    ar:'من الإعدادات: غيّر اللغة بين عربي وإنجليزي، والشكل بين فاتح وغامق. اختيارك بيتحفظ على حسابك.',
+    en:'In Settings: switch between Arabic and English, and between light and dark. Your choice is saved to your account.' },
+  { id:'install', kw:['اثبت التطبيق','تثبيت التطبيق','تنزيل التطبيق','تحميل التطبيق','اندرويد','android','تثبيت','ابلكيشن','تنزيل','تحميل','install the app','install','download','apk','app store','ايفون','iphone'], chip:'install',
+    ar:'التطبيق بيشتغل من المتصفح على طول. على الأندرويد: ثبّت ملف APK اللي وصلك (اسمح بالتثبيت من مصدر غير معروف). على الآيفون: افتح الرابط في سفاري → مشاركة → إضافة إلى الشاشة الرئيسية. لو ثبّت الـ APK، التحديثات بتظهر تلقائي من غير تثبيت جديد.',
+    en:'The app runs straight in the browser. Android: install the APK you received (allow install from unknown sources). iPhone: open the link in Safari → Share → Add to Home Screen. With the APK installed, updates appear automatically without reinstalling.' },
+  { id:'offline', kw:['النت قطع','النت واقف','النت ضعيف','مفيش نت','بدون نت','الشبكه','اوفلاين','offline','no internet','connection'],
+    ar:'التطبيق أونلاين بس ومحتاج نت في كل خطوة. لو النت قطع هتظهر شاشة "مفيش إنترنت" — رجّع النت واضغط "حاول تاني".',
+    en:'The app is online-only and needs internet for every step. If the connection drops you will see a no-internet screen — reconnect and tap retry.' },
+  { id:'noemail', kw:['مش واصل','ماجاش','مش لاقي الرساله','الايميل مش','spam','رسالة التاكيد','not received','no email','verify email not','مش وصلني'], chip:'noemail',
+    ar:'لو رسالة التأكيد مش واصلة: بص في Spam/Promotions، اتأكد إن الإيميل مكتوب صح، واستنى دقيقة وجرب تاني. الإيميلات المؤقتة مرفوضة. لو لسه، ابعت للدعم.',
+    en:'If the verification email did not arrive: check Spam/Promotions, make sure the address is right, wait a minute and try again. Temporary emails are rejected. If it still does not arrive, message support.' },
+  { id:'forgot', kw:['نسيت الباسورد','نسيت كلمة السر','نسيت','استعاده','forgot my password','forgot password','forgot','reset password'],
+    ar:'لو نسيت كلمة السر: مفيش استعادة تلقائية لسه. ابعت للدعم من هنا واكتب إيميل حسابك وهنساعدك ترجع لحسابك.',
+    en:'If you forgot your password: there is no automatic reset yet. Message support here with your account email and we will help you get back in.' },
+  { id:'password', kw:['باسورد','كلمه السر','كلمة السر','password','pass'],
+    ar:'كلمة السر لازم 8 حروف على الأقل، وفيها حرف كبير وحرف صغير ورقم ورمز زي !@#$. أيقونة العين جنب الخانة توريك اللي كتبته.',
+    en:'A password needs at least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol like !@#$. The eye icon shows what you typed.' },
+  { id:'call', kw:['مكالمه','مكالمة','فيديو','كاميرا','call','video','camera','meeting'], chip:'call',
+    ar:'المكالمة: من "جلساتي" اضغط "افتح المكالمة" — غرفة فيديو مجانية بتفتح في تاب جديد من غير تسجيل دخول. اضغط "انسخ لينك المكالمة" وابعته للطرف التاني في الشات عشان يدخل نفس الغرفة.',
+    en:'The call: in Sessions tap "Open the call" — a free video room opens in a new tab with no sign-in. Tap "Copy call link" and send it to the other person in chat so they join the same room.' },
+  { id:'online', kw:['اونلاين','أونلاين','انترنت بس','حضوري','مقابله','مقابلة','online','offline meetup','in person'],
+    ar:'كل الجلسات أونلاين 100% بمكالمة فيديو. مفيش مقابلات شخصية ولا أماكن عامة — ده من شروط الاستخدام.',
+    en:'All sessions are 100% online video calls. No in-person meetups or public places — that is in the terms.' },
+  { id:'safety', kw:['حد طلب مني فلوس','طلب مني فلوس','طلبت مني فلوس','asked me for money','send money','نصب','احتيال','بياناتي','خصوصيه','خصوصية','امان','أمان','فلوس','safety','scam','privacy','trust'],
+    ar:'قواعد الأمان: متبعتش فلوس لأي حد ومتبعتش بياناتك الشخصية. التطبيق مش بيتعامل في فلوس بين المستخدمين، وأي اتفاق خارج التطبيق مسؤوليته على صاحبه. لو حد طلب منك فلوس، بلّغ الدعم فورًا.',
+    en:'Safety: never send money to anyone and never share personal data. The app does not handle money between users; any deal outside the app is at your own risk. If someone asks for money, report it to support right away.' },
+  { id:'chat', kw:['ابعت رساله','رساله في الشات','الشات','شات','محادثه','رسايل','send a message','chat','message','messaging'],
+    ar:'الشات جوه الجلسة: من "جلساتي" اضغط "شات" على الجلسة وابعت رسالتك. الرسايل بتوصل لحظيًا للطرف التاني.',
+    en:'Chat lives inside a session: in Sessions tap Chat on the session and send your message. Messages reach the other person instantly.' },
+  { id:'suspended', kw:['حسابي اتوقف','حسابي موقوف','اتوقف','موقوف','محظور','suspended','banned'],
+    ar:'لو حسابك اتوقف فغالبًا بسبب مخالفة الشروط (طلب فلوس، إساءة، بيانات مزيفة). ابعت للدعم وهنراجع الحالة.',
+    en:'If your account was suspended it is usually for breaking the rules (asking for money, abuse, fake details). Message support and we will review it.' },
+  { id:'age', kw:['كام سني','كام سنه','السن المطلوب','سن','عمر','age','how old','kids','children'],
+    ar:'التطبيق للمستخدمين من 13 سنة أو أكتر، والجلسات أونلاين بس.',
+    en:'The app is for users aged 13 or older, and sessions are online only.' },
+  { id:'bug', kw:['مش شغال','فيه مشكله','فيه مشكلة','مش بيفتح','بيفصل','not opening','is not opening','not working','error','bug','broken'],
+    ar:'لو حاجة مش شغالة: جرّب تعمل Refresh واتأكد إن النت شغال. لو المشكلة مستمرة ابعت للدعم واكتب إيه اللي حصل ونوع الموبايل.',
+    en:'If something is not working: refresh and check your connection. If it continues, message support with what happened and your phone model.' },
+  { id:'emailchange', kw:['اغير الايميل','تغيير الايميل','change email'],
+    ar:'تغيير الإيميل مش متاح من التطبيق حاليًا. ابعت للدعم بالإيميل القديم والجديد وهنساعدك.',
+    en:'Changing your email is not available in the app yet. Message support with your old and new email and we will help.' },
+  { id:'demo', kw:['تجريبي','تجريبيه','demo','fake'],
+    ar:'العروض اللي مكتوب جنبها "حساب تجريبي" بيانات تجريبية عشان تشوف شكل التطبيق، مش ناس حقيقيين.',
+    en:'Offers marked "demo account" are sample data so you can see how the app looks, not real people.' },
+  { id:'terms', kw:['شروط','قوانين','اتفاقيه','اتفاقية','terms','rules','policy'],
+    ar:'شروط الاستخدام في الإعدادات: كل الجلسات أونلاين، ممنوع أي تعامل مالي بين المستخدمين، التطبيق مش مسؤول عن أي اتفاق خارجي، والحسابات اللي تخالف الشروط بتتوقف. الشروط مسودة محتاجة مراجعة قانونية.',
+    en:'Terms are in Settings: all sessions online, no money deals between users, the app is not responsible for outside agreements, and accounts that break the rules can be suspended. The terms are a draft pending legal review.' },
+  { id:'account', kw:['حذف حسابي','حذف الحساب','امسح حسابي','الغاء الحساب','إلغاء الحساب','حذف','delete my account','delete account','delete','remove account'],
+    ar:'لو عايز تحذف حسابك، ابعت رسالة للدعم من هنا وهنمسحه.',
+    en:'To delete your account, send a message to support here and we will remove it.' }
+];
+const SUP_LABEL = { about:{ar:'التطبيق ده إيه',en:'what is this app'}, free:{ar:'مجاني؟',en:'is it free'}, credits:{ar:'الرصيد',en:'credits'}, request:{ar:'طلب جلسة',en:'requesting a session'}, find:{ar:'ألاقي معلّم',en:'find a teacher'}, post:{ar:'أنشر عرض',en:'post an offer'}, skills:{ar:'أكتب إيه',en:'what to write'}, nocr:{ar:'رصيدي مش كفاية',en:'not enough credit'}, duration:{ar:'مدة الجلسة',en:'session length'}, cancel:{ar:'إلغاء أو تأجيل',en:'cancel or reschedule'}, noshow:{ar:'الطرف مجاش',en:'no-show'}, rating:{ar:'التقييم',en:'rating'}, dispute:{ar:'تقييم ظلم',en:'unfair rating'}, report:{ar:'أبلّغ عن حد',en:'report a user'}, profile:{ar:'تعديل البروفايل',en:'edit profile'}, certs:{ar:'الشهادات',en:'certificates'}, lang:{ar:'اللغة والشكل',en:'language and theme'}, install:{ar:'تثبيت التطبيق',en:'install the app'}, offline:{ar:'النت واقف',en:'offline'}, noemail:{ar:'رسالة التأكيد مش واصلة',en:'verification email'}, forgot:{ar:'نسيت كلمة السر',en:'forgot password'}, password:{ar:'قواعد كلمة السر',en:'password rules'}, call:{ar:'المكالمة',en:'the call'}, online:{ar:'أونلاين بس',en:'online only'}, safety:{ar:'الأمان',en:'safety'}, chat:{ar:'الشات',en:'chat'}, suspended:{ar:'الحساب موقوف',en:'suspended account'}, age:{ar:'السن',en:'age'}, bug:{ar:'فيه مشكلة',en:'something broke'}, emailchange:{ar:'تغيير الإيميل',en:'change email'}, demo:{ar:'حسابات تجريبية',en:'demo accounts'}, terms:{ar:'الشروط',en:'terms'}, account:{ar:'حذف الحساب',en:'delete account'} };
+function norm(t) {
+  return (t || '').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[^\w\u0600-\u06FF\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function faqMatch(text) {
+  const n = norm(text); if (!n) return null;
+  let best = null, bestScore = 0;
+  for (const f of FAQ) {
+    let sc = 0;
+    for (const k of f.kw) { const kn = norm(k); if (kn && n.indexOf(kn) !== -1) sc += kn.length; }
+    if (sc > bestScore) { bestScore = sc; best = f; }
+  }
+  return bestScore >= 5 ? best : null;
+}
+function supPush(from, text, extra) { D.support.push(Object.assign({ from, text }, extra || {})); }
+function supportAsk(id) {
+  const f = FAQ.find(x => x.id === id); if (!f) return;
+  const L = SUP_LABEL[id] || { ar: id, en: id };
+  supPush('me', D.lang === 'ar' ? L.ar : L.en);
+  supPush('bot', D.lang === 'ar' ? f.ar : f.en);
+  render();
+}
+function supportSend() {
+  const el = $('#s_text'); const v = (el && el.value || '').trim();
+  if (!v) return;
+  el.value = '';
+  supPush('me', v);
+  const hit = faqMatch(v);
+  if (hit) supPush('bot', D.lang === 'ar' ? hit.ar : hit.en);
+  else supPush('bot', t('sup_fallback'), { offer: true, src: v });
+  render();
+}
+async function supportEscalate(text) {
+  const { error } = await sb.from('support_messages').insert({ user_id: D.user.id, body: text });
+  if (error) return toast(error.message, true);
+  D.support.push({ from: 'bot', text: t('sup_saved') });
+  render();
+}
+function viewSupport() {
+  if (!D.support.length) supPush('bot', t('sup_intro'));
+  const msgs = D.support.map(m => `<div class="msg ${m.from === 'me' ? 'me' : 'them'}">${esc(m.text)}${m.offer ? `<div style="margin-top:8px"><button class="btn sm" onclick='supportEscalate(${JSON.stringify(m.src)})'>${t('sup_escalate')}</button></div>` : ''}</div>`).join('');
+  const chips = FAQ.filter(f => f.chip).map(f => { const L = SUP_LABEL[f.id] || { ar: f.id, en: f.id }; return `<button class="btn sm ghost" style="margin:0 4px 6px 0;font-size:12px" onclick="supportAsk('${f.id}')">${D.lang === 'ar' ? L.ar : L.en}</button>`; }).join('');
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='settings';render()">${t('back')}</button>
+      <div style="text-align:center"><div style="font-weight:800">${t('bot_name')}</div><div class="muted">${t('support_chat')}</div></div><span style="width:60px"></span></div>
+    <div style="padding:0 16px 160px">${msgs}<div style="margin-top:10px">${chips}</div></div>
+    <div class="chatbox"><input class="inp" id="s_text" placeholder="${t('sup_ph')}" style="margin:0" onkeydown="if(event.key==='Enter')supportSend()"><button class="btn sm" onclick="supportSend()">${t('sup_send')}</button></div>`;
+}
+
+/* ---------- render ---------- */
+/* ---------- follow ---------- */
+async function loadFollows() {
+  if (!D.user) return;
+  const { data } = await sb.from('follows').select('followee_id');
+  D.following = (data || []).map(r => r.followee_id);
+}
+
+/* ---------- ناس تناسبك ---------- */
+function skillNorm(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0649/g, '\u064a').replace(/\u0629/g, '\u0647')
+    .replace(/\s+/g, ' ').trim();
+}
+function skillHit(a, b) {
+  const x = skillNorm(a), y = skillNorm(b);
+  if (!x || !y || x.length < 3 || y.length < 3) return false;
+  return x === y || x.indexOf(y) > -1 || y.indexOf(x) > -1;
+}
+async function loadMatches() {
+  D.matches = [];
+  if (!D.user) return;
+  const me = D.profile || {};
+  const want = (me.learn || []).filter(Boolean);
+  const canTeach = (me.teach || []).filter(Boolean);
+  if (!want.length && !canTeach.length) return;
+  const { data } = await sb.from('profiles')
+    .select('id,name,avatar_url,rating,ratings_count,teach,learn,city,verified')
+    .neq('id', D.user.id).limit(200);
+  const rows = data || [];
+  const out = [];
+  rows.forEach(p => {
+    if (isBlk(p.id)) return;
+    const t = (p.teach || []).filter(Boolean), l = (p.learn || []).filter(Boolean);
+    let hit = null, why = '';
+    for (const w of want) { const s = t.find(x => skillHit(x, w)); if (s) { hit = s; why = 'teach'; break; } }
+    if (!hit) for (const w of canTeach) { const s = l.find(x => skillHit(x, w)); if (s) { hit = s; why = 'learn'; break; } }
+    if (hit) out.push({ p, skill: hit, why });
+  });
+  out.sort((a, b) => (a.why === b.why ? (Number(b.p.ratings_count || 0) - Number(a.p.ratings_count || 0)) : (a.why === 'teach' ? -1 : 1)));
+  D.matches = out.slice(0, 10);
+}
+function matchSection() {
+  if (!D.matches || !D.matches.length) return '';
+  const cards = D.matches.map(m => `<div style="min-width:140px;max-width:140px;background:var(--soft);border-radius:16px;padding:12px 10px;text-align:center">
+      <div onclick="viewUser('${m.p.id}')" style="cursor:pointer">${avatarHTML(m.p, 'width:54px;height:54px;margin:0 auto')}</div>
+      <div style="font-weight:800;font-size:13px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.p.name)}</div>
+      <div class="muted" style="font-size:11px;margin-top:2px">${m.why === 'teach' ? t('match_teaches') : t('match_wants')}</div>
+      <div style="font-weight:800;font-size:12.5px;color:var(--g);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.skill)}</div>
+      <button class="btn sm" style="margin-top:9px;width:100%" onclick="viewUser('${m.p.id}')">${t('match_see')}</button>
+    </div>`).join('');
+  return `<div class="card" style="padding:12px 12px 8px">
+    <div class="between"><h2 style="margin:0">${t('match_title')}</h2><span class="chip">${D.matches.length}</span></div>
+    <div class="muted" style="margin:4px 0 10px;font-size:12px;line-height:1.7">${t('match_sub')}</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch">${cards}</div>
+  </div>`;
+}
+function isFollowing(uid) { return (D.following || []).indexOf(uid) > -1; }
+function followBtn(uid, big) {
+  if (!uid || !D.user || uid === D.user.id) return '';
+  const on = isFollowing(uid);
+  return `<button class="btn ${on ? 'ghost' : ''} ${big ? '' : 'sm'}" id="fb_${uid}" onclick="toggleFollow('${uid}')">${on ? t('unfollow') : '+ ' + t('follow')}</button>`;
+}
+async function toggleFollow(uid) {
+  if (!D.user || uid === D.user.id) return;
+  const on = isFollowing(uid);
+  D.following = on ? (D.following || []).filter(x => x !== uid) : (D.following || []).concat([uid]);
+  render();
+  if (on) await sb.from('follows').delete().eq('follower_id', D.user.id).eq('followee_id', uid);
+  else {
+    const { error } = await sb.from('follows').insert({ follower_id: D.user.id, followee_id: uid });
+    if (error) { toast(errMsg(error), true); D.following = (D.following || []).filter(x => x !== uid); render(); return; }
+    toast(D.lang === 'ar' ? 'بقيت متابع ' + (D.userNames && D.userNames[uid] ? D.userNames[uid] : '') : 'Following');
+  }
+  await loadInbox().catch(() => {});
+}
+async function viewUser(uid) {
+  D.screen = 'user'; D.userView = { id: uid, p: null, offers: [] };
+  render();
+  const { data } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+  const { data: offs } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles!offers_user_id_fkey(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('user_id', uid).eq('active', true).order('created_at', { ascending: false });
+  D.userView = { id: uid, p: data || {}, offers: offs || [] };
+  render();
+}
+function viewUserScreen() {
+  const v = D.userView || {};
+  const p = v.p || {};
+  if (!v.p) return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='community';render()">${t('back')}</button><h1>…</h1><span style="width:60px"></span></div>${skelCards(2)}`;
+  const teach = (p.teach || []).map(x => `<span class="tag">${esc(x)}</span>`).join('');
+  const offers = (v.offers || []).map(o => `<div class="card" style="padding:12px"><div style="font-weight:800">${esc(o.teach_skill)}</div><div class="muted" style="font-size:12px">${o.mins} ${t('minutes')}${o.want_skill ? ' · ' + t('learn') + ': ' + esc(o.want_skill) : ''}</div>${o.body ? `<div class="muted" style="margin-top:6px">${esc(o.body)}</div>` : ''}<button class="btn sm" style="margin-top:8px" onclick="requestSession('${o.id}')">${t('request')}</button></div>`).join('');
+  return `<div class="hdr"><button class="btn sm ghost" onclick="history.length>1?history.back():(D.screen='community',render())">${t('back')}</button><h1>${D.lang === 'ar' ? 'حساب المعلّم' : 'Profile'}</h1><span style="width:60px"></span></div>
+    <div class="card" style="text-align:center">
+      ${avatarHTML(p, 'width:66px;height:66px;border-radius:22px;font-size:26px;margin:0 auto 8px')}
+      <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
+      <div class="stars" style="margin-top:4px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) : ''}</div>
+      ${p.bio ? `<div class="muted" style="margin-top:8px;line-height:1.6">${esc(p.bio)}</div>` : ''}
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">${followBtn(p.id, true)}<button class="btn ghost sm" onclick="reportBox('user','${p.id}','${sq(p.name || '')}')">⚠ ${t('report')}</button></div>
+    </div>
+    ${teach ? `<div class="card"><h2>${t('teach')}</h2>${teach}</div>` : ''}
+    ${offers ? `<div style="padding:0 4px"><div class="muted" style="margin:8px 16px">${D.lang === 'ar' ? 'عروضه' : 'Their offers'}</div>${offers}</div>` : `<div class="empty">${D.lang === 'ar' ? 'مفيش عروض حالياً.' : 'No offers yet.'}</div>`}`;
+}
+
+/* ---------- chat inbox ---------- */
+async function loadInbox() {
+  if (!D.user) return;
+  const ids = (D.sessions || []).map(s => s.id);
+  if (!ids.length) { D.inbox = []; D.unreadTotal = 0; return; }
+  const { data: msgs } = await sb.from('messages').select('id,session_id,sender_id,body,created_at')
+    .in('session_id', ids).order('created_at', { ascending: false }).limit(500);
+  const { data: reads } = await sb.from('chat_reads').select('session_id,last_read_at').eq('user_id', D.user.id);
+  const readMap = {}; (reads || []).forEach(r => { readMap[r.session_id] = r.last_read_at; });
+  D.inbox = (D.sessions || []).filter(s => s.status !== 'declined' && !isBlk(otherIdOf(s))).map(s => {
+    const list = (msgs || []).filter(m => m.session_id === s.id);
+    const last = list[0] || null;
+    const lr = new Date(readMap[s.id] || 0).getTime();
+    const unread = list.filter(m => m.sender_id !== D.user.id && new Date(m.created_at).getTime() > lr).length;
+    return { s: s, last: last, unread: unread, at: (last && last.created_at) || s.created_at };
+  }).filter(x => x.last || x.s.status === 'accepted' || x.s.status === 'pending')
+    .sort((a, b) => new Date(b.at) - new Date(a.at));
+  D.unreadTotal = D.inbox.reduce((n, x) => n + x.unread, 0); D.inboxLoaded = true;
+  D.ncount = notifItems().length;
+}
+async function markRead(sid) {
+  if (!sid || !D.user) return;
+  try {
+    await sb.from('chat_reads').upsert({ session_id: sid, user_id: D.user.id, last_read_at: new Date().toISOString() }, { onConflict: 'session_id,user_id' });
+  } catch (e) {}
+}
+async function openChat(sid) {
+  D.sessionId = sid; D.screen = 'chat';
+  await loadMsgs();
+  await loadOtherRead(sid);
+  openTypingChannel(sid);
+  render();
+  await markRead(sid);
+  const row = (D.inbox || []).find(x => x.s.id === sid); if (row) row.unread = 0;
+  D.unreadTotal = (D.inbox || []).reduce((n, x) => n + x.unread, 0);
+  D.ncount = notifItems().length;
+  setTimeout(() => {
+    window.scrollTo(0, document.body.scrollHeight);
+    const el = document.querySelector('.chatbox input'); if (el) el.focus();
+  }, 150);
+}
+function viewInbox() {
+  const list = D.inbox || [];
+  const rows = list.map(x => {
+    const o = otherOf(x.s) || {};
+    const mine = x.last && x.last.sender_id === D.user.id;
+    const prev = x.last ? ((mine ? (D.lang === 'ar' ? 'أنت: ' : 'You: ') : '') + (x.last.body || '').slice(0, 48)) : (D.lang === 'ar' ? 'ابدأ الكلام…' : 'Say hello…');
+    return `<div class="card" style="padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center" onclick="openChat('${x.s.id}')">
+      <div style="position:relative">${avatarHTML(o)}
+        ${x.unread ? `<span style="position:absolute;top:-4px;inset-inline-end:-6px;background:var(--warn);color:#fff;border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px">${x.unread}</span>` : ''}</div>
+      <div style="flex:1;min-width:0">
+        <div class="between"><div style="font-weight:800">${esc(o.name || '')}${badgeHTML(o)}</div><div class="muted" style="font-size:11px">${ago(x.at)}</div></div>
+        <div class="muted" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(prev)}</div>
+      </div></div>`;
+  }).join('');
+  return `<div class="hdr"><h1>${t('chat')}</h1>${D.unreadTotal ? `<span class="chip" style="background:var(--warn);color:#fff">${D.unreadTotal} ${t('c_new')}</span>` : ''}</div>
+    <div style="padding:0 16px 90px">${!D.inboxLoaded ? skelCards(3) : (list.length ? rows : `<div class="empty">${t('inbox_empty')}</div>`)}</div>`;
+}
+
+/* ---------- community + moderation + owner admin ---------- */
+function toast(msg, bad) {
+  let box = document.getElementById('toasts');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'toasts';
+    box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;max-width:420px;padding:0 16px;pointer-events:none';
+    document.body.appendChild(box);
+  }
+  const d = document.createElement('div');
+  d.className = 'tst';
+  d.setAttribute('role', 'status');
+  d.style.cssText = 'background:' + (bad ? 'var(--warn)' : 'var(--g)') + ';color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:100%';
+  d.textContent = msg;
+  box.appendChild(d);
+  setTimeout(function () { d.remove(); if (box && !box.children.length) box.remove(); }, 2800);
+}
+const REPORT_REASONS = [
+  { id: 'abuse', ar: 'سب أو إساءة', en: 'Abuse' },
+  { id: 'spam', ar: 'سبام أو إعلانات', en: 'Spam' },
+  { id: 'sexual', ar: 'محتوى غير لائق', en: 'Inappropriate' },
+  { id: 'contact', ar: 'بيشارك بيانات تواصل', en: 'Contact details' },
+  { id: 'fake', ar: 'حساب أو محتوى مزيف', en: 'Fake' },
+  { id: 'other', ar: 'سبب تاني', en: 'Other' },
+];
+function ago(iso) {
+  try {
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 60) return D.lang === 'ar' ? 'الآن' : 'now';
+    if (s < 3600) return Math.floor(s / 60) + (D.lang === 'ar' ? ' د' : 'm');
+    if (s < 86400) return Math.floor(s / 3600) + (D.lang === 'ar' ? ' س' : 'h');
+    return Math.floor(s / 86400) + (D.lang === 'ar' ? ' ي' : 'd');
+  } catch (e) { return ''; }
+}
+async function loadAdmin() {
+  try { const r = await sb.rpc('is_admin'); D.isAdmin = !!r.data; } catch (e) { D.isAdmin = false; }
+}
+async function loadBlocks() {
+  if (!D.user) return;
+  const { data } = await sb.from('blocks').select('blocked_id');
+  D.blocked = (data || []).map(r => r.blocked_id);
+}
+function isBlk(uid) { return (D.blocked || []).indexOf(uid) > -1; }
+async function refreshBlockedViews() { await loadBlocks(); await loadPosts(); await loadOffers(); await loadMatches(); await loadInbox(); render(); }
+async function loadPosts() {
+  if (!D.user) return;
+  D.feedLimit = D.feedLimit || 10;
+  const { data, error } = await sb.from('posts')
+    .select('id,user_id,body,image_url,created_at,hidden,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id),post_comments(id)')
+    .order('created_at', { ascending: false }).limit(D.feedLimit || 10);
+  if (error) console.warn('posts:', error.message);
+  D.posts = (data || []).filter(p => !isBlk(p.user_id));
+  await loadFeedComments(D.posts.map(p => p.id));
+  D.postsLoaded = true;
+}
+async function loadPost(id) {
+  const { data } = await sb.from('posts')
+    .select('id,user_id,body,image_url,created_at,hidden,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id)')
+    .eq('id', id).maybeSingle();
+  D.post = data || null;
+  const { data: cs } = await sb.from('post_comments')
+    .select('id,user_id,body,created_at,hidden,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified,is_demo)')
+    .eq('post_id', id).order('created_at', { ascending: true }).limit(200);
+  D.comments = (cs || []).filter(c => !isBlk(c.user_id));
+}
+async function loadBanned() {
+  if (!D.isAdmin) return;
+  const { data } = await sb.from('profiles').select('id,name,banned,ban_reason,avatar_url').eq('banned', true).limit(50);
+  D.bannedList = data || [];
+}
+async function loadReports() {
+  if (!D.isAdmin) return;
+  const { data } = await sb.from('reports').select('*').order('created_at', { ascending: false }).limit(100);
+  D.reports = data || [];
+}
+function pickPostImage(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (f) uploadPostImage(f);
+}
+async function uploadPostImage(file) {
+  try {
+    const img = new Image(); const u = URL.createObjectURL(file);
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = u; });
+    const MAX = 1000;
+    const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+    const path = D.user.id + '/post-' + Date.now() + '.jpg';
+    const { error } = await sb.storage.from('posts').upload(path, blob, { contentType: 'image/jpeg' });
+    if (error) return toast(error.message, true);
+    const { data } = sb.storage.from('posts').getPublicUrl(path);
+    D.postImg = data.publicUrl; render();
+  } catch (e) { toast(e.message || 'upload failed', true); }
+}
+async function createPost() {
+  const el = document.getElementById('c_body');
+  const body = ((el && el.value) || '').trim();
+  if (!body && !D.postImg) return toast(t('c_empty'), true);
+  const btn = document.getElementById('c_send'); if (btn) btn.disabled = true;
+  const { error } = await sb.from('posts').insert({ user_id: D.user.id, body: body, image_url: D.postImg || null });
+  if (btn) btn.disabled = false;
+  if (error) return toast(error.message, true);
+  D.postImg = null;
+  D.feedLimit = 10;
+  await loadPosts();
+  D.screen = 'community'; render();
+  toast(D.lang === 'ar' ? 'تم النشر ✅' : 'Posted ✅');
+}
+async function toggleLike(id) {
+  const p = (D.screen === 'post' && D.post && D.post.id === id) ? D.post : D.posts.find(x => x.id === id);
+  const liked = p && (p.post_likes || []).some(l => l.user_id === D.user.id);
+  if (liked) await sb.from('post_likes').delete().eq('post_id', id).eq('user_id', D.user.id);
+  else { const { error } = await sb.from('post_likes').insert({ post_id: id, user_id: D.user.id }); if (error) return toast(error.message, true); }
+  await loadPosts();
+  if (D.screen === 'post') await loadPost(id);
+  render();
+}
+async function addComment(postId) {
+  const el = document.getElementById('cm_body');
+  const body = ((el && el.value) || '').trim();
+  if (!body) return;
+  const payload = { post_id: postId, user_id: D.user.id, body: body };
+  if (D.replyTo && D.replyTo.id) payload.parent_id = D.replyTo.id;
+  const { error } = await sb.from('post_comments').insert(payload);
+  if (error) return toast(errMsg(error), true);
+  el.value = ''; D.replyTo = null;
+  await loadPost(postId); render();
+}
+function setReply(cid, name) {
+  D.replyTo = { id: cid, name: name || '' };
+  render();
+  const el = document.getElementById('cm_body'); if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); }
+}
+function clearReply() { D.replyTo = null; render(); }
+async function delPost(id) {
+  if (!await askYes(t('c_del_q'))) return;
+  const { error } = await sb.from('posts').delete().eq('id', id);
+  if (error) return toast(error.message, true);
+  if (D.screen === 'post') D.screen = 'community';
+  await loadPosts(); render();
+}
+async function delComment(id, postId) {
+  if (!await askYes(t('c_del_q'))) return;
+  const { error } = await sb.from('post_comments').delete().eq('id', id);
+  if (error) return toast(errMsg(error), true);
+  await loadFeedComments((D.posts || []).map(p => p.id));
+  if (D.screen === 'post') { await loadPost(postId); }
+  render();
+}
+function openPost(id) { D.screen = 'post'; loadPost(id).then(render); }
+function reportBox(type, id, label) {
+  const box = document.createElement('div');
+  box.id = 'repbox';
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:130;display:flex;align-items:center;justify-content:center;padding:20px';
+  const chips = REPORT_REASONS.map(r => `<button class="btn sm ghost" style="margin:0 6px 8px 0" onclick="sendReport('${type}','${id}','${r.id}')">${D.lang === 'ar' ? r.ar : r.en}</button>`).join('');
+  box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:380px">'
+    + '<div style="font-weight:800;margin-bottom:4px">' + t('report') + '</div>'
+    + '<div class="muted" style="margin-bottom:12px;font-size:13px">' + esc(label || '') + '</div>'
+    + '<div style="display:flex;flex-wrap:wrap">' + chips + '</div>'
+    + '<button class="btn ghost" onclick="document.getElementById(\'repbox\').remove()">' + t('cancel') + '</button></div>';
+  document.body.appendChild(box);
+}
+async function sendReport(type, id, reason) {
+  const box = document.getElementById('repbox'); if (box) box.remove();
+  const { error } = await sb.from('reports').insert({ reporter_id: D.user.id, target_type: type, target_id: id, reason: reason });
+  if (error) return toast(error.message, true);
+  toast(t('c_reported'));
+}
+async function blockUser(uid) {
+  if (!await askYes(t('c_block_q'))) return;
+  const { error } = await sb.from('blocks').insert({ blocker_id: D.user.id, blocked_id: uid });
+  if (error) return toast(error.message, true);
+  await loadBlocks(); await loadPosts();
+  if (D.screen === 'post' && D.post) { await loadPost(D.post.id); }
+  render();
+}
+async function unblockUser(uid) {
+  await sb.from('blocks').delete().eq('blocker_id', D.user.id).eq('blocked_id', uid);
+  await loadBlocks(); await loadPosts(); render();
+}
+function askYes(msg) {
+  return new Promise(function (res) {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:150;display:flex;align-items:center;justify-content:center;padding:20px';
+    box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:360px">'
+      + '<div style="font-weight:700;margin-bottom:14px;line-height:1.5">' + esc(msg) + '</div>'
+      + '<button class="btn red" id="ay_yes">' + t('c_yes') + '</button>'
+      + '<button class="btn ghost" style="margin-top:8px" id="ay_no">' + t('cancel') + '</button></div>';
+    document.body.appendChild(box);
+    box.querySelector('#ay_yes').onclick = function () { box.remove(); res(true); };
+    box.querySelector('#ay_no').onclick = function () { box.remove(); res(false); };
+  });
+}
+/* admin */
+async function adminHide(type, id) {
+  const tbl = type === 'post' ? 'posts' : 'post_comments';
+  const { error } = await sb.from(tbl).update({ hidden: true, hidden_by: D.user.id }).eq('id', id);
+  if (error) return toast(error.message, true);
+  await sb.from('reports').update({ status: 'resolved', resolved_by: D.user.id, resolved_at: new Date().toISOString() })
+    .eq('target_id', id).eq('status', 'open');
+  await loadPosts(); await loadReports();
+  if (D.screen === 'post' && D.post) await loadPost(D.post.id);
+  if (D.screen === 'reports') render(); else render();
+}
+async function adminUnhide(type, id) {
+  const tbl = type === 'post' ? 'posts' : 'post_comments';
+  await sb.from(tbl).update({ hidden: false, hidden_by: null }).eq('id', id);
+  await loadPosts(); render();
+}
+function adminBan(uid, name) {
+  const box = document.createElement('div');
+  box.id = 'banbox';
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:140;display:flex;align-items:center;justify-content:center;padding:20px';
+  box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:380px">'
+    + '<div style="font-weight:800;margin-bottom:6px">' + t('c_ban') + '</div>'
+    + '<div class="muted" style="margin-bottom:10px;font-size:13px">' + esc(name || '') + '</div>'
+    + '<input class="inp" id="ban_reason" placeholder="' + t('c_ban_reason') + '">'
+    + '<button class="btn red" onclick="adminBanGo(\'' + uid + '\')">' + t('c_ban_go') + '</button>'
+    + '<button class="btn ghost" style="margin-top:8px" onclick="document.getElementById(\'banbox\').remove()">' + t('cancel') + '</button></div>';
+  document.body.appendChild(box);
+}
+async function adminBanGo(uid) {
+  const el = document.getElementById('ban_reason');
+  const reason = ((el && el.value) || '').trim() || 'admin';
+  const box = document.getElementById('banbox'); if (box) box.remove();
+  const { error } = await sb.from('profiles').update({ banned: true, ban_reason: reason || 'admin', banned_at: new Date().toISOString() }).eq('id', uid);
+  if (error) return toast(error.message, true);
+  await sb.from('reports').update({ status: 'resolved', resolved_by: D.user.id, resolved_at: new Date().toISOString() })
+    .eq('target_type', 'user').eq('target_id', uid).eq('status', 'open');
+  await loadPosts(); await loadReports(); await loadBanned(); render();
+  toast(t('c_banned_ok'));
+}
+async function adminUnban(uid) {
+  const { error } = await sb.from('profiles').update({ banned: false, ban_reason: null, banned_at: null }).eq('id', uid);
+  if (error) return toast(error.message, true);
+  await loadBanned(); await loadReports(); render();
+  toast(t('c_unbanned'));
+}
+async function resolveReport(id, status) {
+  await sb.from('reports').update({ status: status, resolved_by: D.user.id, resolved_at: new Date().toISOString() }).eq('id', id);
+  await loadReports(); render();
+}
+function reportTargetLabel(r) {
+  const typeName = { post: t('c_post'), comment: t('c_comment'), offer: t('c_offer'), user: t('c_user') }[r.target_type] || r.target_type;
+  const reason = (REPORT_REASONS.find(x => x.id === r.reason) || {});
+  return typeName + ' · ' + (D.lang === 'ar' ? (reason.ar || r.reason) : (reason.en || r.reason));
+}
+/* views */
+/* ---------- facebook-style feed ---------- */
+async function loadFeedComments(ids) {
+  if (!ids || !ids.length) { D.feedComments = {}; return; }
+  const { data } = await sb.from('post_comments')
+    .select('id,post_id,user_id,body,created_at,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified)')
+    .in('post_id', ids).order('created_at', { ascending: false }).limit(400);
+  const map = {};
+  (data || []).forEach(c => { (map[c.post_id] = map[c.post_id] || []).push(c); });
+  D.feedComments = map;
+}
+async function loadMorePosts() {
+  D.feedLimit = (D.feedLimit || 10) + 10;
+  D.postsLoaded = false;
+  await loadPosts();
+  await loadFeedComments((D.posts || []).map(p => p.id));
+  D.postsLoaded = true;
+  render();
+}
+function lightbox(url) {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;background:#000;z-index:200;display:flex;align-items:center;justify-content:center;padding:0';
+  box.onclick = () => box.remove();
+  box.innerHTML = '<img src="' + esc(url) + '" style="max-width:100%;max-height:100%;object-fit:contain">'
+    + '<button style="position:absolute;top:16px;inset-inline-end:16px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer">✕</button>';
+  document.body.appendChild(box);
+}
+function sharePost(p) {
+  const url = location.origin;
+  const text = (D.lang === 'ar' ? 'شوف البوست ده على سلّف مهارة: ' : 'Look at this post on Sallef Mahara: ') + (p.body || '').slice(0, 80);
+  if (navigator.share) navigator.share({ title: 'سلّف مهارة', text: text, url: url }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(() => toast(t('c_copied')));
+}
+function likePost(id) {
+  const p = (D.posts || []).find(x => x.id === id) || (D.post && D.post.id === id ? D.post : null);
+  if (!p) return;
+  const likes = p.post_likes || (p.post_likes = []);
+  const i = likes.findIndex(l => l.user_id === D.user.id);
+  const liked = i > -1;
+  if (liked) likes.splice(i, 1); else likes.push({ user_id: D.user.id });
+  render();
+  const btn = document.getElementById('lb_' + id);
+  if (btn) { btn.classList.add('pop'); setTimeout(() => btn.classList.remove('pop'), 320); }
+  if (liked) sb.from('post_likes').delete().eq('post_id', id).eq('user_id', D.user.id).then(() => {});
+  else sb.from('post_likes').insert({ post_id: id, user_id: D.user.id }).then(r => { if (r.error) { toast(errMsg(r.error), true); } });
+}
+async function quickComment(pid) {
+  const el = document.getElementById('qc_' + pid);
+  const v = ((el && el.value) || '').trim();
+  if (!v) return;
+  const tmp = { id: 'tmp-' + Date.now(), post_id: pid, user_id: D.user.id, body: v, created_at: new Date().toISOString(), profiles: { name: (D.profile || {}).name, avatar_url: (D.profile || {}).avatar_url, verified: (D.profile || {}).verified } };
+  D.feedComments = D.feedComments || {};
+  D.feedComments[pid] = [tmp].concat(D.feedComments[pid] || []);
+  el.value = '';
+  render();
+  const { error } = await sb.from('post_comments').insert({ post_id: pid, user_id: D.user.id, body: v });
+  if (error) { toast(errMsg(error), true); }
+  await loadFeedComments((D.posts || []).map(p => p.id));
+  render();
+}
+function postCard(p) {
+  const pr = p.profiles || {};
+  const likes = (p.post_likes || []).length;
+  const liked = (p.post_likes || []).some(l => l.user_id === D.user.id);
+  const all = (D.feedComments || {})[p.id] || [];
+  const shown = all.slice(0, 3).reverse();
+  const mine = p.user_id === D.user.id;
+  const cm = shown.map(c => {
+    const cp = c.profiles || {};
+    return `<div class="row" style="gap:8px;align-items:flex-start;margin-top:8px">
+      ${avatarHTML(cp, 'width:30px;height:30px;border-radius:50%')}
+      <div style="flex:1;min-width:0"><div style="background:var(--soft);border-radius:14px;padding:8px 12px">
+        <div style="font-weight:800;font-size:13px">${esc(cp.name || '')}${badgeHTML(cp)}</div>
+        <div class="ub" style="font-size:14px;white-space:pre-wrap;line-height:1.5">${esc(c.body)}</div></div>
+        <div class="row" style="gap:10px;margin:2px 6px 0"><span class="muted" style="font-size:11px">${ago(c.created_at)}</span>
+        ${(c.user_id === D.user.id) ? `<button class="linkbtn" style="font-size:11px;padding:0" onclick="delComment('${c.id}','${p.id}')">${t('c_delete_short')}</button>` : `<button class="linkbtn" style="font-size:11px;padding:0" onclick="reportBox('comment','${c.id}','${sq((c.body || '').slice(0, 40))}')">${t('report')}</button>`}
+        </div></div></div>`;
+  }).join('');
+  const more = all.length ? `<button class="linkbtn" style="margin-top:8px;font-size:12.5px" onclick="openPost('${p.id}')">${all.length > 3 ? (D.lang === 'ar' ? 'عرض كل التعليقات (' + all.length + ')' : 'View all ' + all.length + ' comments') : (D.lang === 'ar' ? 'افتح التعليقات والردود' : 'Open comments & replies')}</button>` : '';
+  return `<div class="card" style="padding:0;overflow:hidden;margin:10px 12px">
+    <div style="padding:14px 14px 0"><div class="row" style="gap:10px;align-items:flex-start">
+      ${avatarHTML(pr, 'border-radius:50%')}
+      <div style="flex:1;min-width:0;cursor:pointer" onclick="viewUser('${p.user_id}')">
+        <div style="font-weight:800">${esc(pr.name || '')}${badgeHTML(pr)}${p.hidden ? ` <span class="chip" style="background:var(--warn);color:#fff">${t('c_hidden')}</span>` : ''}</div>
+        <div class="muted" style="font-size:12px">${ago(p.created_at)}${pr.is_demo ? ' · ' + t('demo') : ''}</div>
+      </div>
+      <button class="linkbtn" style="font-size:18px;padding:0 4px" aria-label="${t('c_more')}" onclick="postMenu('${p.id}')">⋯</button>
+    </div>
+    ${p.body ? `<div class="ub" style="margin-top:10px;white-space:pre-wrap;line-height:1.65;font-size:15px">${esc(p.body)}</div>` : ''}</div>
+    ${p.image_url ? `<div style="margin-top:12px;cursor:pointer" onclick="lightbox('${esc(p.image_url)}')"><img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async" style="width:100%;display:block;max-height:520px;object-fit:cover"></div>` : ''}
+    <div style="padding:6px 14px 0"><div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">${likes ? '❤️ ' + likes : ''}</span><span class="muted" style="font-size:12px;cursor:pointer" onclick="openPost('${p.id}')">${all.length ? all.length + ' ' + t('c_comments_short') : ''}</span></div></div>
+    <div class="row" style="gap:4px;padding:8px 8px;border-top:1px solid var(--line);margin-top:6px">
+      <button id="lb_${p.id}" class="feedbtn ${liked ? 'on' : ''}" onclick="likePost('${p.id}')">${liked ? '❤️' : '🤍'} <span>${t('c_like')}</span></button>
+      <button class="feedbtn" onclick="openPost('${p.id}')">💬 <span>${t('c_comment')}</span></button>
+      <button class="feedbtn" onclick="sharePost(D.posts.find(x=>x.id==='${p.id}')||{})">↗ <span>${t('c_share')}</span></button>
+    </div>
+    <div style="padding:0 14px 14px">
+      ${cm}${more}
+      <div class="row" style="gap:8px;margin-top:10px;align-items:center">
+        ${avatarHTML(D.profile, 'width:32px;height:32px;border-radius:50%')}
+        <input class="inp" id="qc_${p.id}" placeholder="${t('c_cph')}" style="margin:0;border-radius:20px;padding:9px 14px;font-size:14px" onkeydown="if(event.key==='Enter')quickComment('${p.id}')">
+        <button class="btn sm" style="border-radius:20px" onclick="quickComment('${p.id}')">${t('send')}</button>
+      </div>
+    </div></div>`;
+}
+function focusComment(pid) {
+  const el = document.getElementById('qc_' + pid);
+  if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+function postMenu(pid) {
+  const p = (D.posts || []).find(x => x.id === pid); if (!p) return;
+  const mine = p.user_id === D.user.id;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;display:flex;align-items:flex-end;justify-content:center;padding:16px';
+  box.onclick = (e) => { if (e.target === box) box.remove(); };
+  const items = [];
+  if (mine) items.push(['🗑', t('c_del_post'), `delPost('${pid}');document.body.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()})`]);
+  items.push(['⚠️', t('report'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});reportBox('post','${pid}','${sq((p.body || '').slice(0, 50))}')`]);
+  if (!mine) items.push([isFollowing(p.user_id) ? '✓' : '+', isFollowing(p.user_id) ? t('unfollow') : t('follow'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});toggleFollow('${p.user_id}')`]);
+  if (!mine) items.push(['🚫', t('c_block'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});blockUser('${p.user_id}')`]);
+  if (D.isAdmin) {
+    items.push(['👁', t('c_hide'), `adminHide('post','${pid}')`]);
+    items.push(['⛔', t('c_ban'), `adminBan('${p.user_id}','${sq((p.profiles || {}).name || '')}')`]);
+  }
+  box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:8px;width:100%;max-width:420px">'
+    + items.map(it => '<button class="btn ghost" style="justify-content:flex-start;margin-bottom:6px" onclick="' + it[2] + '">' + it[0] + ' ' + it[1] + '</button>').join('')
+    + '<button class="btn" onclick="this.parentNode.parentNode.remove()">' + t('cancel') + '</button></div>';
+  document.body.appendChild(box);
+}
+function viewCommunity() {
+  const list = D.posts || [];
+  const openRep = (D.reports || []).filter(r => r.status === 'open').length;
+  const shown = (D.feedFilter === 'following') ? list.filter(p => isFollowing(p.user_id)) : list;
+  const rows = shown.map(p => postCard(p)).join('');
+  const more = list.length >= (D.feedLimit || 10) ? `<div id="feedmore" style="padding:0 16px 20px"><button class="btn ghost" onclick="loadMorePosts()">${t('c_more_posts')}</button></div>` : '';
+  return `<div class="hdr"><h1>${t('community')}</h1>
+    <div class="row" style="gap:6px"><button class="btn sm ghost" aria-label="${t('refresh')}" onclick="refreshFeed()">↻</button>${D.isAdmin ? `<button class="btn sm red" onclick="D.screen='reports';Promise.all([loadReports(),loadBanned()]).then(render)">${t('c_reports')}${openRep ? ' ' + openRep : ''}</button>` : ''}</div></div>
+  <div style="padding:0 12px 6px;display:flex;gap:6px;flex-wrap:wrap">
+    <button class="chip" style="border:0;cursor:pointer;font-family:inherit;${(D.feedFilter || 'all') === 'all' ? 'background:var(--g);color:#fff' : 'background:var(--soft);color:var(--g)'}" onclick="D.feedFilter='all';render()">${t('c_all')}</button>
+    <button class="chip" style="border:0;cursor:pointer;font-family:inherit;${D.feedFilter === 'following' ? 'background:var(--g);color:#fff' : 'background:var(--soft);color:var(--g)'}" onclick="D.feedFilter='following';render()">${t('c_following')}</button>
+  </div>
+  <div style="padding:0 12px 6px"><div class="card" style="padding:12px;background:var(--soft);border:0;margin:0">
+    <div class="muted" style="font-size:12.5px;line-height:1.5">⚠️ ${t('c_safety')}</div></div></div>
+  <div class="card" style="padding:12px;margin:10px 12px">
+    <div class="row" style="gap:10px;align-items:center">${avatarHTML(D.profile, 'border-radius:50%')}
+      <input class="inp" id="c_body" placeholder="${t('c_ph')}" style="margin:0;border-radius:22px;padding:11px 16px" onkeydown="if(event.key==='Enter')createPost()">
+    </div>
+    ${D.postImg ? `<div style="margin-top:10px;position:relative"><img src="${esc(D.postImg)}" style="width:100%;border-radius:14px"><button class="btn sm ghost" style="position:absolute;top:8px;inset-inline-end:8px" onclick="D.postImg=null;render()">✕</button></div>` : ''}
+    <div class="row" style="gap:8px;margin-top:10px">
+      <label class="btn sm ghost" style="cursor:pointer;margin:0;flex:1">📷 ${t('c_photo')}<input type="file" accept="image/*" style="display:none" onchange="pickPostImage(event)"></label>
+      <button class="btn sm" id="c_send" style="flex:1" onclick="createPost()">${t('c_publish')}</button></div>
+  </div>
+  <div style="padding-bottom:90px">${!D.postsLoaded ? skelCards(3) : (shown.length ? rows + more : `<div class="empty">${D.feedFilter === 'following' ? t('c_no_following_posts') : t('c_empty_feed')}</div>`)}</div>`;
+}
+async function refreshFeed() {
+  D.postsLoaded = false; render();
+  await loadPosts();
+  await loadFeedComments((D.posts || []).map(p => p.id));
+  D.postsLoaded = true; render();
+}
+
+function viewPost() {
+  const p = D.post;
+  if (!p) return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='community';render()">${t('back')}</button><h1>${t('c_post')}</h1><span style="width:60px"></span></div><div class="empty">…</div>`;
+  const allC = D.comments || [];
+  const topC = allC.filter(c => !c.parent_id);
+  const kids = {};
+  allC.filter(c => c.parent_id).forEach(c => { (kids[c.parent_id] = kids[c.parent_id] || []).push(c); });
+  const one = (c, depth) => {
+    const cp = c.profiles || {};
+    const mine = c.user_id === D.user.id;
+    return `<div class="card" style="padding:12px;${depth ? 'margin-inline-start:34px;background:var(--soft);border:0' : ''}"><div class="row" style="gap:8px">${avatarHTML(cp, 'width:34px;height:34px')}<div style="flex:1">
+      <div style="font-weight:700;font-size:14px">${esc(cp.name || '')}${badgeHTML(cp)}${c.hidden ? ` <span class="chip" style="background:var(--warn);color:#fff">${t('c_hidden')}</span>` : ''}</div>
+      <div class="muted" style="font-size:11px">${ago(c.created_at)}</div></div>
+      <div class="row" style="gap:4px">${mine ? `<button class="btn sm ghost" onclick="delComment('${c.id}','${p.id}')">🗑</button>` : `<button class="btn sm ghost" onclick="reportBox('comment','${c.id}','${sq((c.body || '').slice(0, 50))}')">⚠️</button>`}${D.isAdmin ? `<button class="btn sm ghost" style="color:var(--warn)" onclick="adminHide('comment','${c.id}')">${t('c_hide')}</button>` : ''}</div></div>
+      <div style="margin-top:8px;white-space:pre-wrap">${esc(c.body)}</div>
+      ${!depth ? `<button class="linkbtn" style="font-size:12px;margin-top:6px;padding:0" onclick="setReply('${c.id}','${sq(cp.name || '')}')">${D.lang === 'ar' ? 'رد' : 'Reply'}</button>` : ''}</div>`;
+  };
+  const cs = topC.map(c => one(c, 0) + (kids[c.id] || []).map(k => one(k, 1)).join('')).join('');
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='community';render()">${t('back')}</button><h1>${t('c_post')}</h1><span style="width:60px"></span></div>
+    <div style="padding:0 16px 150px">${postCard(p, true)}
+      <div style="font-weight:800;margin:14px 4px 8px">${t('c_comments')} ${(D.comments || []).length}</div>
+      ${cs || `<div class="empty">${t('c_no_comments')}</div>`}</div>
+    <div class="chatbox" style="flex-direction:column;align-items:stretch;gap:6px">
+      ${D.replyTo ? `<div class="row" style="justify-content:space-between;background:var(--soft);border-radius:12px;padding:6px 10px"><span class="muted" style="font-size:12px">${D.lang === 'ar' ? 'بترد على' : 'Replying to'} ${esc(D.replyTo.name || '')}</span><button class="linkbtn" style="font-size:12px;padding:0" onclick="clearReply()">✕</button></div>` : ''}
+      <div class="row" style="gap:8px"><input class="inp" id="cm_body" placeholder="${t('c_cph')}" style="margin:0" onkeydown="if(event.key==='Enter')addComment('${p.id}')"><button class="btn sm" onclick="addComment('${p.id}')">${t('send')}</button></div></div>`;
+}
+function viewReports() {
+  const rs = D.reports || [];
+  const open = rs.filter(r => r.status === 'open');
+  const done = rs.filter(r => r.status !== 'open');
+  const row = (r, isOpen) => {
+    const reason = REPORT_REASONS.find(x => x.id === r.reason);
+    const label = (D.lang === 'ar' ? (reason && reason.ar) : (reason && reason.en)) || r.reason;
+    const tname = { post: t('c_post'), comment: t('c_comment'), offer: t('c_offer'), user: t('c_user') }[r.target_type] || r.target_type;
+    return `<div class="card" style="padding:12px">
+      <div class="between"><div style="font-weight:800">${tname} · ${esc(label)}</div><span class="chip" style="font-size:11px">${r.status === 'open' ? t('c_open') : r.status === 'resolved' ? t('c_done_s') : t('c_dismissed')}</span></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${ago(r.created_at)} · ${r.target_id.slice(0, 8)}</div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn sm ghost" onclick="reportView('${r.target_type}','${r.target_id}')">${t('c_view')}</button>
+        ${r.target_type !== 'user' ? `<button class="btn sm red" onclick="adminHide('${r.target_type}','${r.target_id}')">${t('c_delete')}</button>` : ''}
+        ${r.target_type !== 'user' ? `<button class="btn sm ghost" onclick="adminBanFor('${r.target_type}','${r.target_id}')">${t('c_ban_author')}</button>` : `<button class="btn sm red" onclick="adminBan('${r.target_id}','')">${t('c_ban')}</button>`}
+        ${isOpen ? `<button class="btn sm ghost" onclick="resolveReport('${r.id}','dismissed')">${t('c_dismiss')}</button>` : ''}
+      </div></div>`;
+  };
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='community';render()">${t('back')}</button><h1>${t('c_reports')}</h1><span style="width:60px"></span></div>
+    <div style="padding:0 16px 90px">
+      ${open.length ? open.map(r => row(r, true)).join('') : `<div class="empty">${t('c_no_reports')}</div>`}
+      ${done.length ? `<div class="muted" style="margin:16px 4px 8px">${t('c_closed')}</div>` + done.slice(0, 20).map(r => row(r, false)).join('') : ''}
+      <div class="muted" style="margin:18px 4px 8px">${t('c_banned_list')}</div>
+      ${(D.bannedList || []).length ? D.bannedList.map(b => `<div class="card" style="padding:12px"><div class="row" style="gap:10px">${avatarHTML(b)}<div style="flex:1"><div style="font-weight:800">${esc(b.name || '')}</div><div class="muted" style="font-size:12px">${esc(b.ban_reason || '')}</div></div><button class="btn sm ghost" onclick="adminUnban('${b.id}')">${t('c_unban')}</button></div></div>`).join('') : `<div class="muted" style="margin:0 4px">${t('c_none_banned')}</div>`}
+    </div>`;
+}
+async function adminBanFor(type, id) {
+  const tbl = type === 'post' ? 'posts' : 'post_comments';
+  const { data } = await sb.from(tbl).select('user_id').eq('id', id).maybeSingle();
+  if (data && data.user_id) adminBan(data.user_id, '');
+}
+async function reportView(type, id) {
+  if (type === 'post') { D.screen = 'post'; await loadPost(id); render(); return; }
+  if (type === 'comment') {
+    const { data } = await sb.from('post_comments').select('post_id').eq('id', id).maybeSingle();
+    if (data) { D.screen = 'post'; await loadPost(data.post_id); render(); return; }
+  }
+  toast(type + ': ' + id);
+}
+
+function render() {
+  applyTheme();
+  const app = $('#app');
+  if (!D.user) { app.innerHTML = viewAuth(); return; }
+  let body = '';
+  const map = { home: viewHome, new: viewNew, sessions: viewSessions, chat: viewChat, wallet: viewWallet,
+                profile: viewProfile, edit: viewEdit, settings: viewSettings, terms: viewTerms, rate: viewRate, support: viewSupport, offer: viewOffer, notifs: viewNotifs, community: viewCommunity, post: viewPost, reports: viewReports, inbox: viewInbox, user: viewUserScreen, privacy: viewPrivacy };
+  body = (map[D.screen] || viewHome)();
+  const tabs = `<div class="tabs">
+    ${tabBtn('home', t('home'), '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/>')}
+    ${tabBtn('community', t('community'), '<path d="M17 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="10" cy="7" r="3.2"/><path d="M21 20v-1.5a4 4 0 0 0-3-3.8"/>')}
+    ${tabBtn('inbox', t('chat'), '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3v-11A8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z"/>')}
+    ${tabBtn('sessions', t('sessions'), '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/>')}
+    ${tabBtn('wallet', t('wallet'), '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/>')}
+    ${tabBtn('profile', t('profile'), '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 21c1.4-4 4.2-6 7.5-6s6.1 2 7.5 6"/>')}
+  </div>`;
+  const hideTabs = ['chat','post'].includes(D.screen);
+  const fab = D.screen === 'home' ? `<div style="position:fixed;bottom:84px;left:0;right:0;max-width:520px;margin:0 auto;z-index:19;pointer-events:none;padding:0 16px;display:flex;justify-content:flex-end"><button onclick="D.screen='new';render()" aria-label="${t('new_offer')}" style="pointer-events:auto;width:54px;height:54px;border-radius:18px;border:0;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font-size:27px;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.22);cursor:pointer">+</button></div>` : '';
+  app.innerHTML = fab + (D.reminder ? `<div style="position:sticky;top:0;z-index:15;background:var(--g);color:#fff;padding:10px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px"><span>⏰ ${esc(D.reminder.text)}</span><button class="btn sm" style="background:rgba(255,255,255,.22)" onclick="D.screen='sessions';render()">${t('sessions')}</button></div>` : '') + body + (hideTabs ? '' : tabs);
+}
+function tabBtn(k, label, path) {
+  const on = D.screen === k;
+  return `<button class="tab ${on?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>${label}</button>`;
+}
+function go(k) { D.screen = k; try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } if (k === 'inbox') { loadInbox().then(render); } else if (k === 'community') { loadPosts().then(render); } else if (k === 'sessions') loadSessions().then(render); else if (k === 'wallet') loadCredits().then(render); else render(); }
+
+/* ---------- helpers for inputs ---------- */
+function togglePw(id, btn) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+  btn.textContent = el.type === 'password' ? '👁' : '🙈';
+}
+function pwHint() {
+  const v = $('#a_pass').value, c = pwChecks(v);
+  document.querySelectorAll('#pwhint .chk').forEach(d => d.classList.toggle('ok', !!c[d.dataset.c]));
+}
+function setLang(l) { D.lang = l; localStorage.setItem('sm_lang', l); if (D.user) sb.from('profiles').update({ lang: l }).eq('id', D.user.id).then(()=>{}); render(); }
+function setTheme(v) { D.theme = v; localStorage.setItem('sm_theme', v); if (D.user) sb.from('profiles').update({ theme: v }).eq('id', D.user.id).then(()=>{}); render(); }
+
+/* ---------- offline gate ---------- */
+function offline() { $('#offline').classList.add('show'); }
+function online() { $('#offline').classList.remove('show'); }
+window.addEventListener('offline', offline);
+window.addEventListener('online', () => { online(); refreshAll(); });
+if (!navigator.onLine) offline();
+$('#callclose').onclick = () => { $('#call').classList.remove('show'); $('#callframe').innerHTML = ''; };
+
+/* ---------- boot ---------- */
+async function boot() {
+  const { data } = await sb.auth.getSession();
+  D.user = data.session ? data.session.user : null;
+  if (!D.user) { D.loading = false; if (CFG.emailCode && D.verEmail) D.authMsg = 'verify'; render(); if (D.authMsg === 'verify') startVerCd(D.verCd > 0 ? D.verCd : 0); return; }
+  await loadProfile();
+  if (!D.profile) {
+    await sb.from('profiles').insert({ id: D.user.id, name: (D.user.user_metadata && D.user.user_metadata.name) || '' });
+    await loadProfile();
+  }
+  await loadBlocks();
+  await Promise.all([loadAdmin(), loadFollows(), loadPosts()]);
+  await loadMatches();
+  await refreshAll();
+  await loadInbox();
+  render();
+  setTimeout(onboarding, 700);
+  subscribe();
+  pushState().then((st)=>{ D.push=st; if(st==='on'){ ensurePushSub(); } if(D.screen==='settings') render(); });
+  const qp=new URLSearchParams(location.search);
+  const qc=qp.get('chat');
+  if(qc){ history.replaceState(null,'',location.pathname); openChat(qc); return; }
+  const oid = new URLSearchParams(location.search).get('offer');
+  if (oid) {
+    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('id', oid).maybeSingle();
+    if (data) { D.shared = data; D.screen = 'offer'; render(); return; }
+  }
+  render();
+}
+sb.auth.onAuthStateChange((evt) => { if (evt === 'SIGNED_IN') boot(); if (evt === 'SIGNED_OUT') { D.user = null; render(); } });
+document.documentElement.style.background = (localStorage.getItem('sm_theme') || 'dark') === 'dark' ? '#0B1714' : '#F6F8F7';
+/* ==========================================================================
+   v1.0 release layer — نسخة المالك، التوثيق بمراجعة، إحصائيات، لينك الجلسة
+   بيضيف فوق التطبيق الأصلي وبيلغي بس الدوال اللي الإصدار محتاجها.
+   ========================================================================== */
+
+Object.assign(T.ar, {
+  owner_title: 'نسخة المالك',
+  o_reports: 'البلاغات', o_verify: 'طلبات التوثيق', o_stats: 'الإحصائيات', o_accounts: 'الحسابات',
+  o_none_verify: 'مفيش طلبات توثيق مفتوحة.',
+  o_none_accounts: 'اكتب اسم أو جزء من الاسم وادوس بحث.',
+  o_approve: 'وثّق الحساب', o_reject: 'ارفض',
+  o_note: 'كلام المستخدم', o_search: 'بحث بالاسم', o_del_acc: 'احذف الحساب',
+  o_del_acc_q: 'حذف الحساب نهائي؟ كل محتواه هيمشي ومش هيرجع.',
+  o_ok: 'تم',
+  ver_title: 'توثيق الحساب',
+  ver_btn: 'وثّق حسابك',
+  ver_hint: 'الشارة مش بتظهر لوحدها. الطلب بيروح للمالك، والشارة بتظهر بعد موافقته.',
+  ver_ph: 'اكتب خبرتك في المهارة اللي بتعلّمها (مثال: مدرس رياضيات 3 سنين، شهادة كذا)',
+  ver_send: 'ابعت طلب التوثيق',
+  ver_pending: 'طلبك وصل وهو قيد المراجعة عند المالك.',
+  ver_approved: 'حسابك موثّق ✓',
+  ver_rejected: 'الطلب اترفض. ظبّط بروفايلك وابعت تاني.',
+  ver_sent: 'الطلب اتبعت للمالك',
+  meet_title: 'مكان الجلسة',
+  meet_ph: 'الصق لينك Google Meet أو Zoom',
+  meet_save: 'احفظ اللينك',
+  meet_open: 'افتح لينك الجلسة',
+  meet_copy: 'انسخ',
+  meet_empty: 'لسه مفيش لينك. أي طرف يحط لينك ميت أو زوم والتاني يدخل منه.',
+  meet_saved: 'اللينك اتحفظ',
+  meet_bad: 'اللينك لازم يبدأ بـ https://',
+  st_opens: 'مرات فتح التطبيق', st_devices: 'أجهزة مختلفة', st_users: 'حسابات مسجلة',
+  st_active: 'نشِط آخر 7 أيام', st_return: 'رجعوا فتحوا تاني', st_signups: 'تسجيلات آخر 7 أيام',
+  st_14: 'آخر 14 يوم', st_none: 'لسه مفيش بيانات كفاية.', st_logins: 'مرات تسجيل الدخول',
+  ver_row: 'الإصدار'
+});
+Object.assign(T.en, {
+  owner_title: 'Owner', o_reports: 'Reports', o_verify: 'Verification', o_stats: 'Analytics', o_accounts: 'Accounts',
+  o_none_verify: 'No open verification requests.', o_none_accounts: 'Type a name and search.',
+  o_approve: 'Verify', o_reject: 'Reject', o_note: 'Their note', o_search: 'Search by name', o_del_acc: 'Delete account',
+  o_del_acc_q: 'Delete this account for good? All their content goes too.', o_ok: 'Done',
+  ver_title: 'Account verification', ver_btn: 'Verify your account',
+  ver_hint: 'The badge never appears on its own. The request goes to the owner and the badge shows after approval.',
+  ver_ph: 'Tell the owner about your experience in the skill you teach',
+  ver_send: 'Send verification request', ver_pending: 'Your request is with the owner.',
+  ver_approved: 'Your account is verified ✓', ver_rejected: 'Rejected. Fix your profile and send again.',
+  ver_sent: 'Request sent',
+  meet_title: 'Session place', meet_ph: 'Paste a Google Meet or Zoom link', meet_save: 'Save link',
+  meet_open: 'Open session link', meet_copy: 'Copy',
+  meet_empty: 'No link yet. Either side can paste a Meet or Zoom link and the other joins from it.',
+  meet_saved: 'Link saved', meet_bad: 'The link must start with https://',
+  st_opens: 'App opens', st_devices: 'Distinct devices', st_users: 'Accounts', st_active: 'Active last 7 days',
+  st_return: 'Came back', st_signups: 'Signups last 7 days', st_14: 'Last 14 days', st_none: 'Not enough data yet.',
+  st_logins: 'Sign-ins', ver_row: 'Version'
+});
+
+/* ---------- المالك: مدخل مخفي بـ 9 دوسات على رقم الإصدار ---------- */
+D.ownerOn = false; D.ownerTab = 'reports'; D.verifyReqs = []; D.stats = null; D.adminUsers = [];
+let OWNER_TAPS = 0, OWNER_TAP_AT = 0;
+
+const _loadAdmin = loadAdmin;
+loadAdmin = async function () {
+  await _loadAdmin();
+  D.isAdminReal = !!D.isAdmin;
+  D.isAdmin = D.isAdminReal && D.ownerOn;   // المخفي بيفضل مخفي لحد ما المالك يفتحه
+};
+
+async function ownerTap() {
+  const now = Date.now();
+  if (now - OWNER_TAP_AT > 1600) OWNER_TAPS = 0;
+  OWNER_TAP_AT = now; OWNER_TAPS++;
+  if (OWNER_TAPS < (CFG.ownerTapCount || 9)) return;
+  OWNER_TAPS = 0;
+  const { data } = await sb.rpc('is_admin');
+  if (!data) return;                        // سكوت تام: محدش يعرف إن فيه نسخة مالك
+  D.ownerOn = true; D.isAdmin = true;
+  await Promise.all([loadReports(), loadBanned(), loadVerifyReqs()]);
+  D.ownerTab = 'reports'; D.screen = 'owner'; render();
+}
+
+async function loadVerifyReqs() {
+  if (!D.isAdmin) return;
+  const { data } = await sb.from('profiles')
+    .select('id,name,avatar_url,city,bio,verify_note,verify_status,verify_at,created_at,taught_mins')
+    .eq('verify_status', 'pending').order('verify_at', { ascending: true }).limit(50);
+  D.verifyReqs = data || [];
+}
+
+async function adminVerify(uid, ok) {
+  const { error } = await sb.from('profiles')
+    .update({ verified: !!ok, verify_status: ok ? 'approved' : 'rejected', verify_at: new Date().toISOString() })
+    .eq('id', uid);
+  if (error) return toast(error.message, true);
+  await loadVerifyReqs(); render(); toast(t('o_ok'));
+}
+
+async function loadStats() {
+  const { data, error } = await sb.rpc('analytics_overview');
+  if (error) { toast(error.message, true); return; }
+  D.stats = data || null;
+}
+
+async function searchUsers(q) {
+  const term = (q || '').trim();
+  if (!term) { D.adminUsers = []; return render(); }
+  const { data, error } = await sb.from('profiles')
+    .select('id,name,city,verified,banned,ban_reason,verify_status,created_at,taught_mins')
+    .ilike('name', '%' + term + '%').limit(30);
+  if (error) return toast(error.message, true);
+  D.adminUsers = data || []; render();
+}
+
+async function adminDeleteUser(uid, name) {
+  if (!confirm(t('o_del_acc_q') + '\n' + (name || ''))) return;
+  const { error } = await sb.rpc('admin_delete_user', { target: uid });
+  if (error) return toast(error.message, true);
+  await Promise.all([loadReports(), loadBanned(), loadVerifyReqs()]);
+  D.adminUsers = (D.adminUsers || []).filter(u => u.id !== uid);
+  render(); toast(t('o_ok'));
+}
+
+async function adminDeleteContent(type, id) {
+  const tbl = type === 'post' ? 'posts' : type === 'comment' ? 'post_comments' : type === 'offer' ? 'offers' : null;
+  if (!tbl) return;
+  const { error } = await sb.from(tbl).delete().eq('id', id);
+  if (error) {
+    if (tbl === 'offers') await sb.from('offers').update({ active: false }).eq('id', id);
+    else await sb.from(tbl).update({ hidden: true, hidden_by: D.user.id }).eq('id', id);
+  }
+  await sb.from('reports').update({ status: 'resolved', resolved_by: D.user.id, resolved_at: new Date().toISOString() })
+    .eq('target_id', id).eq('status', 'open');
+  await loadReports(); render(); toast(t('o_ok'));
+}
+
+async function adminDeleteOffer(id) {
+  const { error } = await sb.from('offers').update({ active: false }).eq('id', id);
+  if (error) return toast(error.message, true);
+  await sb.from('reports').update({ status: 'resolved', resolved_by: D.user.id, resolved_at: new Date().toISOString() }).eq('target_id', id).eq('status', 'open');
+  await loadReports(); render(); toast(t('o_ok'));
+}
+
+function ownerTabBar() {
+  const tab = (k, label) => `<button class="btn sm ${D.ownerTab === k ? '' : 'ghost'}" onclick="D.ownerTab='${k}';ownerEnter('${k}')">${label}</button>`;
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}</div>`;
+}
+
+async function ownerEnter(k) {
+  if (k === 'verify') await loadVerifyReqs();
+  if (k === 'stats') await loadStats();
+  if (k === 'reports') await loadReports();
+  if (k === 'accounts') await Promise.all([loadBanned(), loadReports()]);
+  render();
+}
+
+function ownerReportRow(r, isOpen) {
+  const reason = (typeof REPORT_REASONS !== 'undefined' ? REPORT_REASONS.find(x => x.id === r.reason) : null);
+  const label = (reason && (D.lang === 'ar' ? reason.ar : reason.en)) || r.reason;
+  const tname = { post: t('c_post'), comment: t('c_comment'), offer: t('c_offer'), user: t('c_user') }[r.target_type] || r.target_type;
+  const hideBtn = (r.target_type === 'post' || r.target_type === 'comment')
+    ? `<button class="btn sm red" onclick="adminDeleteContent('${r.target_type}','${r.target_id}')">${t('c_delete')}</button>` : '';
+  const offerBtn = r.target_type === 'offer' ? `<button class="btn sm red" onclick="adminDeleteOffer('${r.target_id}')">${t('c_delete')}</button>` : '';
+  const banBtn = r.target_type === 'user'
+    ? `<button class="btn sm red" onclick="adminBan('${r.target_id}','')">${t('c_ban')}</button><button class="btn sm ghost" style="color:var(--warn)" onclick="adminDeleteUser('${r.target_id}','')">${t('o_del_acc')}</button>`
+    : `<button class="btn sm ghost" onclick="adminBanFor('${r.target_type}','${r.target_id}')">${t('c_ban_author')}</button>`;
+  return `<div class="card" style="padding:12px">
+    <div class="between"><div style="font-weight:800">${tname} · ${esc(label)}</div><span class="chip" style="font-size:11px">${r.status === 'open' ? t('c_open') : r.status === 'resolved' ? t('c_done_s') : t('c_dismissed')}</span></div>
+    <div class="muted" style="font-size:12px;margin-top:4px">${ago(r.created_at)} · ${String(r.target_id).slice(0, 8)}</div>
+    ${r.details ? `<div class="muted" style="font-size:12px;margin-top:6px">${esc(r.details)}</div>` : ''}
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn sm ghost" onclick="reportView('${r.target_type}','${r.target_id}')">${t('c_view')}</button>
+      ${hideBtn}${offerBtn}${banBtn}
+      ${isOpen ? `<button class="btn sm ghost" onclick="resolveReport('${r.id}','dismissed')">${t('c_dismiss')}</button>` : ''}
+    </div></div>`;
+}
+
+function viewOwner() {
+  const tab = D.ownerTab;
+  let body = '';
+  if (tab === 'reports') {
+    const rs = D.reports || [];
+    const open = rs.filter(r => r.status === 'open'), done = rs.filter(r => r.status !== 'open');
+    body = (open.length ? open.map(r => ownerReportRow(r, true)).join('') : `<div class="empty">${t('c_no_reports')}</div>`)
+      + (done.length ? `<div class="muted" style="margin:14px 4px 8px">${t('c_closed')}</div>` + done.slice(0, 20).map(r => ownerReportRow(r, false)).join('') : '');
+  } else if (tab === 'verify') {
+    const q = D.verifyReqs || [];
+    body = q.length ? q.map(u => `<div class="card" style="padding:12px">
+        <div class="row" style="gap:10px">${avatarHTML(u)}
+          <div style="flex:1"><div style="font-weight:800">${esc(u.name || '')}</div>
+          <div class="muted" style="font-size:12px">${esc(u.city || '')} · ${((u.taught_mins || 0) / 60).toFixed(1)} ${t('hours')}</div></div></div>
+        ${u.bio ? `<div class="muted" style="font-size:13px;margin-top:8px">${esc(u.bio)}</div>` : ''}
+        ${u.verify_note ? `<div style="margin-top:8px;font-size:13px;background:var(--soft);border-radius:12px;padding:9px 12px"><b>${t('o_note')}:</b> ${esc(u.verify_note)}</div>` : ''}
+        <div class="row" style="gap:8px;margin-top:10px">
+          <button class="btn sm" onclick="adminVerify('${u.id}',true)">${t('o_approve')}</button>
+          <button class="btn sm ghost" onclick="adminVerify('${u.id}',false)">${t('o_reject')}</button>
+          <button class="btn sm ghost" onclick="D.screen='user';viewUser('${u.id}')">${t('c_view')}</button>
+        </div></div>`).join('') : `<div class="empty">${t('o_none_verify')}</div>`;
+  } else if (tab === 'stats') {
+    const s = D.stats;
+    if (!s) { body = `<div class="empty">${t('st_none')}</div>`; }
+    else {
+      const box = (n, l) => `<div class="card" style="padding:14px;text-align:center;flex:1;min-width:120px"><div style="font-size:24px;font-weight:900">${n}</div><div class="muted" style="font-size:12px">${l}</div></div>`;
+      const daily = (s.daily || []);
+      const max = Math.max(1, ...daily.map(d => d.o || 0));
+      const bars = daily.map(d => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px">
+          <div style="width:100%;height:${Math.round(((d.o || 0) / max) * 70)}px;background:linear-gradient(180deg,var(--g2),var(--g));border-radius:5px 5px 0 0"></div>
+          <div class="muted" style="font-size:9px">${String(d.d || '').slice(5)}</div></div>`).join('');
+      body = `<div class="row" style="gap:8px;flex-wrap:wrap">${box(s.opens, t('st_opens'))}${box(s.devices, t('st_devices'))}${box(s.users, t('st_users'))}</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">${box(s.active7, t('st_active'))}${box(s.returning, t('st_return'))}${box(s.signups7, t('st_signups'))}${box(s.logins, t('st_logins'))}</div>
+        <div class="card"><h2>${t('st_14')}</h2><div class="row" style="gap:3px;align-items:flex-end;height:100px">${bars || `<div class="muted">${t('st_none')}</div>`}</div></div>`;
+    }
+  } else {
+    const list = D.adminUsers || [];
+    body = `<div class="card"><input class="inp" id="u_q" placeholder="${t('o_search')}" onkeydown="if(event.key==='Enter')searchUsers(this.value)">
+        <button class="btn sm" onclick="searchUsers(document.getElementById('u_q').value)">${t('o_search')}</button></div>`
+      + (list.length ? list.map(u => `<div class="card" style="padding:12px"><div class="row" style="gap:10px">${avatarHTML(u)}
+          <div style="flex:1"><div style="font-weight:800">${esc(u.name || '')}${badgeHTML(u)}</div>
+          <div class="muted" style="font-size:12px">${esc(u.city || '')}${u.banned ? ' · ' + (D.lang === 'ar' ? 'موقوف' : 'banned') : ''}${u.verify_status === 'pending' ? ' · ' + t('ver_pending') : ''}</div></div></div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+            ${u.banned ? `<button class="btn sm" onclick="adminUnban('${u.id}')">${t('c_unban')}</button>` : `<button class="btn sm red" onclick="adminBan('${u.id}','')">${t('c_ban')}</button>`}
+            ${u.verified ? '' : `<button class="btn sm ghost" onclick="adminVerify('${u.id}',true)">${t('o_approve')}</button>`}
+            <button class="btn sm ghost" onclick="D.screen='user';viewUser('${u.id}')">${t('c_view')}</button>
+            <button class="btn sm ghost" style="color:var(--warn)" onclick="adminDeleteUser('${u.id}')">${t('o_del_acc')}</button>
+          </div></div>`).join('') : `<div class="empty">${t('o_none_accounts')}</div>`);
+    if ((D.bannedList || []).length) {
+      body += `<div class="muted" style="margin:16px 4px 8px">${t('c_banned_list')}</div>` + D.bannedList.map(b => `<div class="card" style="padding:12px"><div class="row" style="gap:10px">${avatarHTML(b)}
+        <div style="flex:1"><div style="font-weight:800">${esc(b.name || '')}</div><div class="muted" style="font-size:12px">${esc(b.ban_reason || '')}</div></div>
+        <button class="btn sm ghost" onclick="adminUnban('${b.id}')">${t('c_unban')}</button>
+        <button class="btn sm ghost" style="color:var(--warn)" onclick="adminDeleteUser('${b.id}')">${t('o_del_acc')}</button></div></div>`).join('');
+    }
+  }
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='settings';render()">${t('back')}</button><h1>${t('owner_title')}</h1><span style="width:60px"></span></div>
+    <div style="padding:0 16px 90px"><div class="muted" style="font-size:11.5px;line-height:1.7;background:var(--soft);border-radius:12px;padding:8px 11px;margin-bottom:10px">${t('o_notif_note')}</div>${ownerTabBar()}${body}</div>`;
+}
+
+/* ---------- التوثيق من ناحية المستخدم ---------- */
+async function requestVerify() {
+  const el = document.getElementById('ver_note');
+  const note = ((el && el.value) || '').trim().slice(0, 600);
+  const { error } = await sb.from('profiles')
+    .update({ verify_status: 'pending', verify_note: note, verify_at: new Date().toISOString() })
+    .eq('id', D.user.id);
+  if (error) return toast(error.message, true);
+  await loadProfile(); render(); toast(t('ver_sent'));
+}
+
+/* ---------- مكان الجلسة: لينك ميت/زوم ---------- */
+async function setMeet(id, url) {
+  const v = (url || '').trim();
+  if (v && !/^https:\/\//i.test(v)) return toast(t('meet_bad'), true);
+  const { error } = await sb.from('sessions').update({ meeting_url: v || null }).eq('id', id);
+  if (error) return toast(error.message, true);
+  await loadSessions(); render();
+  if (v) {
+    const looks = /meet\.google\.com|zoom\.us|zoom\.com/i.test(v);
+    toast(looks ? t('meet_saved') : t('link_warn'));
+  }
+}
+
+/* ---------- إحصائيات أول-طرف ---------- */
+function anonId() {
+  let a = localStorage.getItem('sm_aid');
+  if (!a) { a = 'a' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-5); localStorage.setItem('sm_aid', a); }
+  return a;
+}
+async function logEvent(kind) {
+  try {
+    await sb.from('analytics_events').insert({ kind: kind, anon_id: anonId(), user_id: (D.user && D.user.id) || null, path: location.pathname });
+  } catch (e) {}
+}
+const _bootReal = boot;
+boot = async function () { await _bootReal(); logEvent('open'); };
+const _signupReal = doSignup;
+doSignup = async function () { const had = !!D.user; await _signupReal(); if (!had && D.user) logEvent('signup'); };
+const _loginReal = doLogin;
+doLogin = async function () { const had = !!D.user; await _loginReal(); if (!had && D.user) logEvent('login'); };
+openCall = function () { toast(t('meet_empty')); };
+
+/* ---------- إعادة تركيب الشاشات اللي اتغيرت ---------- */
+viewSettings = function () {
+  const sup = CFG.supportEmail || '';
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='profile';render()">${t('back')}</button><h1>${t('settings')}</h1><span style="width:60px"></span></div>
+  <div class="card">
+    <div class="between"><div style="font-weight:700">${t('language')}</div>
+      <div class="row"><button class="btn sm ${D.lang === 'ar' ? '' : 'ghost'}" onclick="setLang('ar')">عربي</button>
+      <button class="btn sm ${D.lang === 'en' ? '' : 'ghost'}" onclick="setLang('en')">English</button></div></div>
+    <div class="between" style="margin-top:14px"><div style="font-weight:700">${t('theme')}</div>
+      <div class="row"><button class="btn sm ${D.theme === 'light' ? '' : 'ghost'}" onclick="setTheme('light')">${t('light')}</button>
+      <button class="btn sm ${D.theme === 'dark' ? '' : 'ghost'}" onclick="setTheme('dark')">${t('dark')}</button></div></div>
+  </div>
+  <div class="card"><div class="between"><div style="font-weight:700">${t('notif')}</div>
+      <div class="row">${D.push === 'on' ? `<span class="chip" style="background:var(--g);color:#fff;border:0">${t('notif_on')}</span><button class="btn sm ghost" onclick="disablePush()">${t('cancel')}</button>` : (D.push === 'denied' || D.push === 'unsupported') ? `<span class="chip">${D.push === 'denied' ? t('notif_denied') : t('notif_unsup')}</span>` : `<button class="btn sm" onclick="enablePush()">${t('notif_enable')}</button>`}</div></div>
+    <div class="muted" style="font-size:12px;line-height:1.8;margin-top:8px">${D.pushMsg || t('notif_hint')}</div></div>
+  <div class="card"><h2>${t('support')}</h2>
+    <div class="muted" style="margin-bottom:10px">${t('sup_intro')}</div>
+    <button class="btn" onclick="D.screen='support';render()">${t('support_chat')}</button>
+    ${sup ? `<button class="btn ghost" style="margin-top:8px" onclick="location.href='mailto:${esc(sup)}'">${t('contact')}</button>` : ''}</div>
+  <div class="card"><button class="btn ghost" onclick="D.screen='terms';render()">${t('terms')}</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="D.screen='privacy';render()">${t('privacy')}</button></div>
+  <div class="card"><button class="btn red" onclick="doLogout()">${t('logout')}</button>
+    <button class="btn ghost" style="margin-top:10px;color:#c0392b;border-color:#f0c8c2" onclick="askDeleteAccount()">${t('del_acc')}</button></div>
+  <div style="text-align:center;padding:10px 0 20px;-webkit-user-select:none;user-select:none" onclick="ownerTap()">
+    <div class="muted" style="font-size:11px">${t('ver_row')}</div>
+    <div style="font-size:12px;font-weight:700;color:var(--mut)">${esc(CFG.buildLabel || 'v1.0.0')}</div>
+  </div>`;
+};
+
+viewProfile = function () {
+  const p = D.profile || {};
+  const teach = (p.teach || []).map(s => `<span class="tag">${esc(s)}</span>`).join('') || `<span class="muted">—</span>`;
+  const learn = (p.learn || []).map(s => `<span class="tag">${esc(s)}</span>`).join('') || `<span class="muted">—</span>`;
+  const certs = D.certs.length ? D.certs.map(c => `<div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700">${esc(c.title)}</div><div class="muted">${esc(c.issuer || '')} ${c.year || ''}</div></div><span class="chip">✓</span></div>`).join('') : `<div class="muted">—</div>`;
+  const vs = p.verify_status || 'none';
+  let verBox;
+  if (p.verified) {
+    verBox = `<div class="row" style="gap:8px;align-items:center"><span class="chip" style="background:var(--g);color:#fff;border:0">✓ ${t('verified')}</span><span class="muted" style="font-size:12px">${t('ver_approved')}</span></div>`;
+  } else if (vs === 'pending') {
+    verBox = `<div class="chip">⏳ ${t('ver_pending')}</div>`;
+  } else {
+    verBox = `${vs === 'rejected' ? `<div class="muted" style="font-size:13px;color:var(--warn);margin-bottom:8px">${t('ver_rejected')}</div>` : ''}
+      <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${t('ver_hint')}</div>
+      <input class="inp" id="ver_note" placeholder="${t('ver_ph')}" value="${esc(p.verify_note || '')}">
+      <button class="btn" onclick="requestVerify()">${t('ver_btn')}</button>`;
+  }
+  return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
+    <div class="card" style="text-align:center">
+      ${avatarHTML(p, 'width:66px;height:66px;border-radius:22px;font-size:26px;margin:0 auto 8px')}
+      <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
+      <div class="muted">${esc(p.city || '')}</div>
+      <div class="stars" style="margin-top:6px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) + ' (' + (p.ratings_count || 0) + ')' : ''}</div>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip">${t('my_hours')} ${balance()} ${t('hours')}</span><span class="chip">${(D.sessions || []).filter(x => x.status === 'done').length} ${D.lang === 'ar' ? 'جلسة' : 'sessions'}</span><span class="chip">${(p.ratings_count || 0)} ${D.lang === 'ar' ? 'تقييم' : 'reviews'}</span></div>
+    </div>
+    <div class="card"><h2>${t('ver_title')}</h2>${verBox}</div>
+    <div class="card">
+      <div class="between"><h2 style="margin:0">${t('hours_progress')}</h2><span class="muted">${((p.taught_mins || 0) / 60).toFixed(1)} / 25 ${t('hours')}</span></div>
+      <div style="height:10px;background:var(--soft);border-radius:8px;margin:10px 0 6px;overflow:hidden"><div style="height:100%;width:${Math.min(100, ((p.taught_mins || 0) / 1500) * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--g),var(--g2))"></div></div>
+      <div class="muted" style="font-size:12px">${D.lang === 'ar' ? 'الساعات دي بتتحسب من الجلسات اللي خلصت، وبتبان للمالك في طلبات التوثيق.' : 'These hours come from completed sessions and show up for the owner in verification requests.'}</div>
+    </div>
+    <div class="card"><h2>${t('teach')}</h2>${teach}<h2 style="margin-top:12px">${t('learn')}</h2>${learn}
+      <div style="margin-top:12px" class="muted">${esc(p.bio || '')}</div>
+      <button class="btn ghost sm" style="margin-top:12px" onclick="D.screen='edit';render()">${t('edit_profile')}</button></div>
+    <div class="card"><h2>${t('certs')}</h2>${certs}
+      <div style="margin-top:10px"><input class="inp" id="c_title" placeholder="${t('cert_title')}"><input class="inp" id="c_issuer" placeholder="${t('cert_issuer')}"><input class="inp" id="c_year" placeholder="${t('cert_year')}" inputmode="numeric">
+      <button class="btn sm" onclick="addCert()">${t('add_cert')}</button></div></div>`;
+};
+
+sessionCard = function (s) {
+  const other = otherOf(s) || {};
+  const iAmTeacher = s.teacher_id === D.user.id;
+  const mine = iAmTeacher ? s.teacher_ok : s.learner_ok;
+  const st = t(s.status);
+  const meet = s.meeting_url
+    ? `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">
+         <a class="btn sm" href="${esc(s.meeting_url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">${t('meet_open')}</a>
+         <button class="btn sm ghost" data-u="${esc(s.meeting_url)}" onclick="copyCall(this.dataset.u)">${t('meet_copy')}</button></div>
+       <div class="muted" style="direction:ltr;font-size:11px;word-break:break-all">${esc(s.meeting_url)}</div>`
+    : `<div class="muted" style="font-size:12px;margin-top:6px">${t('meet_empty')}</div>`;
+  return `<div class="card">
+    <div class="between"><div style="font-weight:800">${esc(s.skill)}</div><span class="chip ${s.status === 'pending' ? 'gray' : ''}">${st}</span></div>
+    <div class="muted" style="margin:6px 0">${t('session_with')} ${esc(other.name || '')} · ${t('minutes')} ${s.mins} · ${s.created_at ? fmt(s.created_at) : ''}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      ${s.status === 'pending' && iAmTeacher ? `<button class="btn sm" onclick="setStatus('${s.id}',{status:'accepted'})">${t('accept')}</button>` : ''}
+      ${s.status !== 'done' ? `<button class="btn sm ghost" ${mine ? 'disabled' : ''} onclick='confirmDone(${JSON.stringify({ id: s.id, teacher_id: s.teacher_id, teacher_ok: s.teacher_ok, learner_ok: s.learner_ok })})'>${mine ? t('confirmed') : t('confirm_done')}</button>` : ''}
+      ${s.status === 'accepted' ? (s.scheduled_at ? `<span class="chip">📅 ${fmt(s.scheduled_at)}</span><button class="btn sm ghost" onclick="addToCalendar(${JSON.stringify({ id: s.id, skill: s.skill, mins: s.mins, room: s.room, scheduled_at: s.scheduled_at })})">${t('add_calendar')}</button>` : `<input class="inp" type="datetime-local" style="margin:0;max-width:200px" onchange="setSchedule('${s.id}', this.value)">`) : ''}
+      <button class="btn sm ghost" onclick="openChat('${s.id}')">${t('chat')}</button>
+      ${s.status === 'done' ? `<button class="btn sm ghost" onclick="D.sessionId='${s.id}';D.screen='rate';render()">${t('rate')}</button>` : ''}
+    </div>
+    ${(s.status === 'accepted' || s.status === 'done') ? `<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <div style="font-weight:700;font-size:14px">${t('meet_title')}</div>${meet}
+        <input class="inp" id="meet_${s.id}" placeholder="${t('meet_ph')}" value="${esc(s.meeting_url || '')}">
+        <button class="btn sm ghost" onclick="setMeet('${s.id}',document.getElementById('meet_${s.id}').value)">${t('meet_save')}</button></div>` : ''}
+  </div>`;
+};
+
+const _renderReal = render;
+render = function () {
+  if (D.screen === 'reset') {
+    applyTheme();
+    const app0 = $('#app');
+    app0.innerHTML = D.user ? viewReset() : viewAuth();
+    return;
+  }
+  if (D.screen === 'owner') {
+    applyTheme();
+    const app = $('#app');
+    if (!D.user) { app.innerHTML = viewAuth(); return; }
+    app.innerHTML = viewOwner();
+    return;
+  }
+  _renderReal();
+};
+
+/* ---------- استرجاع كلمة السر ---------- */
+Object.assign(T.ar, {
+  forgot: 'نسيت كلمة السر',
+  forgot_sent: 'بعتنالك لينك على إيميلك. افتحه وحدّد كلمة سر جديدة.',
+  forgot_hint: 'اكتب إيميلك فوق وبعدين دوس "نسيت كلمة السر".',
+  reset_title: 'كلمة سر جديدة',
+  reset_new: 'كلمة السر الجديدة',
+  reset_again: 'كرّرها',
+  reset_save: 'احفظ كلمة السر',
+  reset_done: 'كلمة السر اتغيرت، تقدر تدخل بيها دلوقتي.',
+  reset_mismatch: 'كلمتين السر مش زي بعض.',
+  o_notif_note: 'الإشعارات مش شغالة لسه في النسخة دي — الطلبات والبلاغات بتظهر هنا لما تفتح الشاشة.',
+  link_warn: 'اللينك ده مش شكله لينك ميت أو زوم. اتسجّل زي ما هو.'
+});
+Object.assign(T.en, {
+  forgot: 'Forgot password',
+  forgot_sent: 'We sent a link to your email. Open it and set a new password.',
+  forgot_hint: 'Type your email above, then tap "Forgot password".',
+  reset_title: 'New password',
+  reset_new: 'New password',
+  reset_again: 'Repeat it',
+  reset_save: 'Save password',
+  reset_done: 'Password changed. You can sign in with it now.',
+  reset_mismatch: 'The passwords do not match.',
+  o_notif_note: 'Notifications are not live in this build yet — requests and reports show up here when you open this screen.',
+  link_warn: 'That link does not look like Meet or Zoom. It was saved anyway.'
+});
+
+function resetRedirect() {
+  const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  return native ? 'com.sallef.mahara://reset' : (location.origin + location.pathname);
+}
+
+async function doForgot() {
+  const el = document.getElementById('a_email');
+  const email = ((el && el.value) || '').trim();
+  fieldErr('a_email', '');
+  if (!email || !/.+@.+\..+/.test(email)) return fieldErr('a_email', D.lang === 'ar' ? 'اكتب إيميلك فوق الأول.' : 'Type your email above first.');
+  D.authMsg = t('sending'); render();
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: resetRedirect() });
+  D.authMsg = '';
+  if (error) { render(); return toast(errMsg(error), true); }
+  D.resetSent = email; render();
+}
+
+const _viewAuthReal = viewAuth;
+viewAuth = function () {
+  if (D.resetSent) {
+    return `<div style="padding:40px 22px;text-align:center">
+      <div style="font-size:22px;font-weight:900">${t('reset_title')}</div>
+      <div class="muted" style="margin-top:10px;line-height:1.8">${t('forgot_sent')}</div>
+      <div style="font-weight:800;direction:ltr;word-break:break-all;margin-top:10px">${esc(D.resetSent)}</div>
+      <button class="btn ghost" style="margin-top:18px" onclick="D.resetSent=null;render()">${t('back')}</button></div>`;
+  }
+  let h = _viewAuthReal();
+  const anchor = '<label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">';
+  if (h.indexOf(anchor) > -1) {
+    h = h.replace(anchor, `<button class="linkbtn" style="margin:2px 0 8px;font-size:13px" onclick="doForgot()">${t('forgot')}</button>` + anchor);
+  }
+  return h;
+};
+
+function viewReset() {
+  return `<div class="hdr"><h1>${t('reset_title')}</h1><span style="width:60px"></span></div>
+    <div class="card">
+      <div class="fld"><label>${t('reset_new')}</label>
+        <div class="pw-wrap"><input class="inp" id="r_pass" type="password" placeholder="••••••••">
+          <button class="eye" type="button" onclick="togglePw('r_pass',this)">👁</button></div>
+        <div class="err" id="r_pass_err"></div></div>
+      <div class="fld"><label>${t('reset_again')}</label>
+        <input class="inp" id="r_pass2" type="password" placeholder="••••••••">
+        <div class="err" id="r_pass2_err"></div></div>
+      <button class="btn" onclick="saveNewPassword()">${t('reset_save')}</button>
+    </div>`;
+}
+
+async function saveNewPassword() {
+  const p1 = ($('#r_pass') || {}).value || '', p2 = ($('#r_pass2') || {}).value || '';
+  fieldErr('r_pass', ''); fieldErr('r_pass2', '');
+  const c = pwChecks(p1);
+  if (!(c.len && c.up && c.low && c.num && c.sym)) return fieldErr('r_pass', t('err_pw'));
+  if (p1 !== p2) return fieldErr('r_pass2', t('reset_mismatch'));
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if (error) return fieldErr('r_pass', errMsg(error));
+  D.recover = false; D.screen = 'home'; toast(t('reset_done'));
+  render();
+}
+
+/* دخول شاشة الاسترجاع: من لينك الإيميل (type=recovery) أو من حدث Supabase */
+if (/type=recovery/.test(location.hash || '') || /type=recovery/.test(location.search || '')) { D.recover = true; D.screen = 'reset'; }
+try {
+  sb.auth.onAuthStateChange((evt) => {
+    if (evt === 'PASSWORD_RECOVERY') { D.recover = true; D.screen = 'reset'; render(); }
+  });
+} catch (e) {}
+
+/* --- deep link: password recovery inside the installed app --- */
+(function(){
+  try {
+    var Cap = window.Capacitor;
+    if (!Cap || !Cap.Plugins || !Cap.Plugins.App) return;
+    Cap.Plugins.App.addListener('appUrlOpen', async function(e){
+      var u = (e && e.url) || '';
+      if (!u) return;
+      var q = u.indexOf('#') >= 0 ? u.slice(u.indexOf('#') + 1) : (u.indexOf('?') >= 0 ? u.slice(u.indexOf('?') + 1) : '');
+      var p = new URLSearchParams(q);
+      var at = p.get('access_token'), rt = p.get('refresh_token'), ty = p.get('type'), err = p.get('error_description');
+      if (err) { try { toast(err); } catch(_){} return; }
+      if (at && (ty === 'recovery' || u.indexOf('reset') >= 0)) {
+        try { await sb.auth.setSession({ access_token: at, refresh_token: rt }); } catch(_){}
+        D.recover = true; D.screen = 'reset'; render();
+      }
+    });
+  } catch(_){}
+})();
+
+applyTheme();
+render();
+boot();
+setInterval(() => { if (D.user) { loadNotifMsgs().then(() => { D.ncount = notifItems().length; renderFeed && null; const b = document.getElementById('nbadge'); if (b) { b.textContent = D.ncount || ''; b.style.display = D.ncount ? 'inline' : 'none'; } }); checkReminders(); } }, 60000);
+let _swReloaded = false;
+navigator.serviceWorker && navigator.serviceWorker.addEventListener('controllerchange', () => { if (_swReloaded) return; _swReloaded = true; location.reload(); });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then((r) => { try { r.update(); } catch (e) {} })
+    .catch(() => {});
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',(e)=>{ const u=e.data&&e.data.go; if(!u) return; try{ const q=new URL(u).searchParams.get('chat'); if(q) openChat(q); }catch(_){} });
+</script>
+</body>
+</html>
