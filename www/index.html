@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E7C66">
+<meta name="theme-color" content="#1466D6">
 <title>سلّف مهارة</title>
 <meta name="description" content="سلّف مهارة: علّم اللي بتعرفه، واتعلّم اللي نفسك فيه. اختار حد، اتفقوا على ميعاد، وخدوا لينك ميتنج أو زووم.">
 <meta property="og:type" content="website">
@@ -20,17 +20,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--g:#0E7C66;--g2:#49C0A2;--bg:#F4F7F5;--card:#fff;--ink:#12201B;--mut:#6C7C75;--line:#E3EAE6;--warn:#C4452F;--soft:#E9F5F1}
-body.dark{--bg:#0B1714;--card:#12211C;--ink:#EAF3EF;--mut:#9FB4AC;--line:#20332C;--soft:#14312A}
+:root{--g:#1466D6;--g2:#4C9AFF;--bg:#F4F7FC;--card:#fff;--ink:#0F1B2D;--mut:#63748F;--line:#E3EAF5;--warn:#D93A3A;--soft:#EAF2FF}
+body.dark{--g:#2E7BE8;--g2:#5AA0FF;--bg:#0A1220;--card:#131E33;--ink:#E9F0FB;--mut:#93A6C4;--line:#22314C;--soft:#16243C}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Cairo',-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl}
 body[dir=ltr]{direction:ltr}
 body{min-height:100dvh;display:flex;justify-content:center}
 #app{width:100%;max-width:520px;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:80px}
+.auth-hero{position:relative;margin:0 0 -20px;height:252px;overflow:hidden;border-radius:0 0 28px 28px}
+.auth-hero-img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
+.auth-hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,24,54,.12) 0%,rgba(9,24,54,.42) 52%,rgba(9,24,54,.80) 100%)}
+.auth-hero-txt{position:absolute;inset-inline:0;bottom:26px;text-align:center;color:#fff;padding:0 16px}
+.auth-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--g),var(--g2));margin:0 auto 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.auth-title{font-size:24px;font-weight:900;letter-spacing:-.2px}
+.auth-sub{font-size:12.5px;opacity:.93;margin-top:4px}
+.auth-card{border-radius:22px;position:relative;z-index:2;box-shadow:0 12px 30px rgba(16,38,84,.12)}
+@media(max-width:380px){.auth-hero{height:216px}.auth-title{font-size:22px}}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 8px}
 .hdr h1{font-size:19px;margin:0}
 .muted{color:var(--mut);font-size:12.5px}
-.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 16px;box-shadow:0 6px 18px rgba(18,32,27,.07)}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 16px;box-shadow:0 6px 18px rgba(16,38,84,.07)}
 .row{display:flex;align-items:center;gap:10px}
 .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%}
@@ -95,18 +104,18 @@ input[type=email],input[type=password]{direction:ltr;text-align:left}
 /* ---------- app feel: sticky header, touch targets, softer motion ---------- */
 .hdr{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease,background .2s ease}
 body.scrolled .hdr{border-bottom-color:var(--line)}
-.btn{min-height:46px;box-shadow:0 2px 10px rgba(14,124,102,.16)}
+.btn{min-height:46px;box-shadow:0 2px 10px rgba(20,102,214,.18)}
 .btn.ghost,.btn.red{box-shadow:none}
 .btn.sm{min-height:38px;border-radius:12px}
 .tab{min-width:56px;min-height:44px;padding:4px 6px;border-radius:14px;transition:color .15s ease,background .15s ease,transform .12s ease}
 .tab.on{background:color-mix(in srgb,var(--g) 10%,transparent)}
 .tab:active{transform:scale(.94)}
-.tabs{box-shadow:0 -6px 24px rgba(18,32,27,.06)}
+.tabs{box-shadow:0 -6px 24px rgba(16,38,84,.06)}
 .card{transition:box-shadow .2s ease,transform .2s ease}
 #toasts{bottom:calc(86px + env(safe-area-inset-bottom))}
 .tst{backdrop-filter:blur(6px)}
 .chip,.tag,.pill{transition:background .15s ease,color .15s ease}
-.av{box-shadow:0 2px 8px rgba(14,124,102,.18)}
+.av{box-shadow:0 2px 8px rgba(20,102,214,.20)}
 .inp{transition:border-color .15s ease,box-shadow .15s ease}
 .inp:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--g2) 30%,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -140,7 +149,7 @@ const D = {
   user: null, profile: null, offers: [], sessions: [], msgs: [], credits: [], certs: [], support: [], q: '', cat: 'all', shared: null, notifMsgs: [], reminder: null, ncount: 0, push: 'off', pushMsg: '', newMins: 60, replyTo: null, posts: [], post: null, comments: [], reports: [], bannedList: [], blocked: [], isAdmin: false, postImg: null, inbox: [], unreadTotal: 0, sessFilter: 'all', sessionsLoaded: false, creditsLoaded: false, feedComments: {}, feedLimit: 10, postsLoaded: false, following: [], userView: null, feedFilter: 'all', otherRead: null, peerTyping: false, typingCh: null,
   matches: [], screen: 'home', sessionId: null, loading: true, authMsg: '', verEmail: localStorage.getItem('sm_ver_email') || '', verCd: 0,
   lang: localStorage.getItem('sm_lang') || 'ar',
-  theme: localStorage.getItem('sm_theme') || 'dark',
+  theme: localStorage.getItem('sm_theme') || 'light',
 };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -639,15 +648,19 @@ function viewAuth() {
       ${D.verEmail ? `<div style="font-weight:800;direction:ltr;word-break:break-all;margin-top:10px">${esc(D.verEmail)}</div>` : ''}
       <div class="muted" style="margin-top:14px;font-size:12px;line-height:1.7">${t('check_spam')}</div>
       <button class="btn ghost" style="margin-top:18px" onclick="D.authMsg='';render()">${t('login')}</button></div>`;
-  return `<div style="padding:26px 20px 0;text-align:center">
-    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--g),var(--g2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
-      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M20 7a8.5 8.5 0 0 0-14.9-1"/><path d="M4 3v4h4"/><path d="M4 17a8.5 8.5 0 0 0 14.9 1"/><path d="M20 21v-4h-4"/></svg>
+  return `<div class="auth-hero">
+    <img class="auth-hero-img" src="assets/hero.jpg" alt="${D.lang==='ar'?'شباب بيتعلموا مع بعض':'Young people learning together'}" fetchpriority="high">
+    <div class="auth-hero-veil"></div>
+    <div class="auth-hero-txt">
+      <div class="auth-mark">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M20 7a8.5 8.5 0 0 0-14.9-1"/><path d="M4 3v4h4"/><path d="M4 17a8.5 8.5 0 0 0 14.9 1"/><path d="M20 21v-4h-4"/></svg>
+      </div>
+      <div class="auth-title">سلّف مهارة</div>
+      <div class="auth-sub">${D.lang==='ar'?'علّم اللي بتعرفه · اتعلّم اللي نفسك فيه':'Teach what you know · learn what you want'}</div>
     </div>
-    <div style="font-size:25px;font-weight:900">سلّف مهارة</div>
-    <div class="muted" style="margin:6px 0 18px">${D.lang==='ar'?'علّم اللي بتعرفه · اتعلّم اللي نفسك فيه':'Teach what you know · learn what you want'}</div>
-    <span class="pill">${esc(CFG.buildLabel || '')}</span>
   </div>
-  <div class="card">
+  <div class="card auth-card">
+    <div style="text-align:center;margin-bottom:10px"><span class="pill">${esc(CFG.buildLabel || '')}</span></div>
 ${googleEnabled() ? `<button class="btn" style="background:#fff;color:#1f1f1f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px" onclick="doGoogle()">
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.8 6.1C12.3 13.9 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24c0-1.6-.1-2.8-.4-4.1H24v8.1h12.7c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9C44.2 37.1 46.5 31.2 46.5 24z"/><path fill="#FBBC05" d="M10.4 28.2c-.5-1.5-.8-3-.8-4.2s.3-2.7.8-4.2l-7.8-6.1C1 16.9 0 20.4 0 24s1 7.1 2.6 10.3l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.7 2.4-6.4 0-11.7-4.4-13.6-10.2l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
       ${t('google_btn')}</button>
@@ -2128,7 +2141,7 @@ async function boot() {
   render();
 }
 sb.auth.onAuthStateChange((evt) => { if (evt === 'SIGNED_IN') boot(); if (evt === 'SIGNED_OUT') { D.user = null; render(); } });
-document.documentElement.style.background = (localStorage.getItem('sm_theme') || 'dark') === 'dark' ? '#0B1714' : '#F6F8F7';
+document.documentElement.style.background = (localStorage.getItem('sm_theme') || 'light') === 'dark' ? '#0A1220' : '#F4F7FC';
 /* ==========================================================================
    v1.0 release layer — نسخة المالك، التوثيق بمراجعة، إحصائيات، لينك الجلسة
    بيضيف فوق التطبيق الأصلي وبيلغي بس الدوال اللي الإصدار محتاجها.
