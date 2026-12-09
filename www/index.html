@@ -2610,7 +2610,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   window.welcomeStart = function(kind){
     close();
     if (kind === 'post') { D.screen = 'new'; render(); }
-    else { D.screen = 'community'; render(); }
+    else { D.screen = 'home'; render(); }
   };
 
   var cards = function(){
