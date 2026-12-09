@@ -78,6 +78,7 @@ h2{font-size:16px;margin:0 0 8px}
 .tag{display:inline-block;background:var(--soft);color:var(--g);border-radius:9px;padding:4px 9px;font-size:12px;font-weight:700;margin:0 0 6px 6px}
 .stars{color:#E0A32A;font-size:13px;letter-spacing:1px}
 .linkbtn{background:none;border:0;color:var(--g);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:4px}
+a.linkbtn{text-decoration:underline;text-underline-offset:2px;display:inline}
 
 /* ---------- polish ---------- */
 .ub{unicode-bidi:plaintext;text-align:start}
@@ -680,7 +681,7 @@ ${isLogin ? '' : `<div class="fld"><label>${t('name')}</label><input class="inp"
     </div>
     ${(CFG.emailCode || isLogin) ? '' : `<div class="muted" style="font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:10px">${t('no_code')}</div>`}
     ${isLogin ? '' : `<label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
-      <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
+      <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} <a class="linkbtn" href="terms.html" rel="noopener">${t('terms')}</a> · <a class="linkbtn" href="privacy.html" rel="noopener">${t('privacy')}</a></span>
     </label>
     <div class="err" id="a_agree_err"></div>`}
     ${CFG.testMode ? `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px">${t('test_mode_note')}</div>` : ''}
