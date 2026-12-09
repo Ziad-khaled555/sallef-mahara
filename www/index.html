@@ -2366,7 +2366,12 @@ viewProfile = function () {
   const vs = p.verify_status || 'none';
   let verBox;
   if (p.verified) {
-    verBox = `<div class="row" style="gap:8px;align-items:center"><span class="chip" style="background:var(--g);color:#fff;border:0">✓ ${t('verified')}</span><span class="muted" style="font-size:12px">${t('ver_approved')}</span></div>`;
+    const vd = p.verify_at ? new Date(p.verify_at).toLocaleDateString(D.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    verBox = `<div style="padding:12px;border-radius:14px;background:rgba(80,200,140,.10);border:1px solid rgba(80,200,140,.35)">
+      <span class="chip" style="background:var(--g);color:#fff;border:0">✓ ${t('verified')}</span>
+      <div class="muted" style="font-size:13px;margin-top:8px;line-height:1.8">${D.lang === 'ar' ? 'حد من فريق سلّف راجع حسابك بنفسه' + (vd ? ' في ' + vd : '') + '.' : 'Someone on the Sallef team checked this account by hand' + (vd ? ' on ' + vd : '') + '.'}</div>
+      ${p.verify_note ? `<div style="font-size:13px;margin-top:6px">«${esc(p.verify_note)}»</div>` : ''}
+    </div>`;
   } else if (vs === 'pending') {
     verBox = `<div class="chip">⏳ ${t('ver_pending')}</div>`;
   } else {
