@@ -673,7 +673,7 @@ function offerCard(o) {
 function renderFeed() {
   const box = $('#feed'); if (!box) return;
   const list = filteredOffers();
-  box.innerHTML = list.length ? list.map(offerCard).join('') : `<div class="empty">${t('no_results')}</div>`;
+  box.innerHTML = list.length ? list.map(offerCard).join('') : `<div class="empty">${(D.q || D.cat) ? t('no_results') : t('empty_feed')}<div style="margin-top:12px"><button class="btn sm" onclick="D.screen='new';render()">${D.lang === 'ar' ? 'انشر مهارتك' : 'Post your skill'}</button></div></div>`;
   const c = $('#feedcount'); if (c) c.textContent = list.length;
 }
 function setCat(id) { D.cat = id; render(); }
@@ -1495,7 +1495,7 @@ function viewInbox() {
       </div></div>`;
   }).join('');
   return `<div class="hdr"><h1>${t('chat')}</h1>${D.unreadTotal ? `<span class="chip" style="background:var(--warn);color:#fff">${D.unreadTotal} ${t('c_new')}</span>` : ''}</div>
-    <div style="padding:0 16px 90px">${!D.inboxLoaded ? skelCards(3) : (list.length ? rows : `<div class="empty">${t('inbox_empty')}</div>`)}</div>`;
+    <div style="padding:0 16px 90px">${!D.inboxLoaded ? skelCards(3) : (list.length ? rows : `<div class="empty">${t('inbox_empty')}<div style="margin-top:12px"><button class="btn sm" onclick="go('sessions')">${D.lang === 'ar' ? 'شوف جلساتك' : 'Your sessions'}</button></div></div>`)}</div>`;
 }
 
 /* ---------- community + moderation + owner admin ---------- */
@@ -1899,7 +1899,7 @@ function viewCommunity() {
       <label class="btn sm ghost" style="cursor:pointer;margin:0;flex:1">📷 ${t('c_photo')}<input type="file" accept="image/*" style="display:none" onchange="pickPostImage(event)"></label>
       <button class="btn sm" id="c_send" style="flex:1" onclick="createPost()">${t('c_publish')}</button></div>
   </div>
-  <div style="padding-bottom:90px">${!D.postsLoaded ? skelCards(3) : (shown.length ? rows + more : `<div class="empty">${D.feedFilter === 'following' ? t('c_no_following_posts') : t('c_empty_feed')}</div>`)}</div>`;
+  <div style="padding-bottom:90px">${!D.postsLoaded ? skelCards(3) : (shown.length ? rows + more : `<div class="empty">${D.feedFilter === 'following' ? t('c_no_following_posts') : t('c_empty_feed')}${D.feedFilter === 'following' ? `<div style="margin-top:12px"><button class="btn sm ghost" onclick="D.feedFilter='all';render()">${D.lang === 'ar' ? 'شوف الكل' : 'Show all'}</button></div>` : `<div style="margin-top:12px"><button class="btn sm" onclick="D.screen='community';render();setTimeout(function(){var e=document.getElementById('c_body');if(e)e.focus()},150)">${D.lang === 'ar' ? 'اكتب أول بوست' : 'Write the first post'}</button></div>`}</div>`)}</div>`;
 }
 async function refreshFeed() {
   D.postsLoaded = false; render();
