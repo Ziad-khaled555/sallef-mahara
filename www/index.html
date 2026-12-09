@@ -2759,5 +2759,35 @@ window.openBadgePay = function(){
   };
 })();
 </script>
+<script>
+/* --- رسائل مستنياك: سطر واحد على الرئيسية، من غير إشعارات كدابة --- */
+(function(){
+  var tried = false;
+  function ar(){ return !D || D.lang !== 'en'; }
+  function inject(){
+    var old = document.getElementById('sallef_visit'); if (old) old.remove();
+    if (!D || !D.user || D.screen !== 'home') return;
+    var n = D.unreadTotal || 0;
+    if (!n && !tried && !D.inboxLoaded && typeof loadInbox === 'function') {
+      tried = true;
+      try { loadInbox().then(function(){ if (D.screen === 'home') setTimeout(inject, 60); }); } catch (e) {}
+      return;
+    }
+    if (!n) return;
+    var host = document.getElementById('app'); if (!host) return;
+    var d = document.createElement('div');
+    d.id = 'sallef_visit';
+    d.className = 'card';
+    d.style.cssText = 'display:flex;align-items:center;gap:10px;border:1px solid rgba(255,200,80,.4);background:rgba(255,200,80,.08)';
+    d.innerHTML = '<div style="font-size:18px">💬</div>'
+      + '<div style="flex:1;font-size:14px;font-weight:700">' + (ar() ? ('عندك ' + n + (n === 1 ? ' رسالة مستنياك' : ' رسايل مستنياك')) : ('You have ' + n + ' unread messages')) + '</div>'
+      + '<button class="btn sm" onclick="go(\'inbox\')">' + (ar() ? 'افتح' : 'Open') + '</button>';
+    var first = host.querySelector('.card');
+    if (first && first.parentNode === host) host.insertBefore(d, first); else host.appendChild(d);
+  }
+  var prev = window.render;
+  window.render = function(){ var out = prev.apply(this, arguments); setTimeout(inject, 90); return out; };
+})();
+</script>
 </body>
 </html>
