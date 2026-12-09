@@ -267,7 +267,7 @@ const T = {
     support:'الدعم', contact:'تواصل مع الدعم', terms:'شروط الاستخدام', no_support:'عنوان الدعم هيتحدد قريب',
     signup:'إنشاء حساب', login:'تسجيل الدخول', name:'الاسم', email:'الإيميل', password:'كلمة السر',
     have:'عندك حساب؟', no_acc:'مفيش حساب؟', check_mail:'اتأكد من إيميلك', check_mail_s:'افتح الرابط اللي وصلك على الإيميل عشان تأكد حسابك، وبعدها ارجع سجّل الدخول بنفس الإيميل وكلمة السر.', check_spam:'لو مش لاقي الرسالة، بص في الـ Spam أو استنى شوية قبل ما تطلب واحدة تانية.',
-    agree:'أوافق على شروط الاستخدام', agree_err:'لازم توافق على الشروط الأول', pw_short:'8 حروف على الأقل',
+    agree:'أوافق على', agree_err:'لازم توافق على الشروط الأول', pw_short:'8 حروف على الأقل',
     pw_up:'حرف كبير', pw_low:'حرف صغير', pw_num:'رقم', pw_sym:'رمز (!@#$)', err_pw:'كلمة السر لازم تحقق كل الشروط',
     ver_title:'أكد إيميلك', ver_sub:'بعتنالك كود من ٦ أرقام على الإيميل ده. اكتبه تحت عشان نتأكد إن الإيميل بتاعك فعلاً.',
     verify_btn:'تأكيد', resend:'ابعت الكود تاني', resend_in:'ابعت تاني بعد {s} ثانية', no_code:'الكود مش وصل؟',
@@ -291,7 +291,7 @@ const T = {
     support:'Support', contact:'Contact support', terms:'Terms of use', no_support:'Support address coming soon',
     signup:'Create account', login:'Log in', name:'Name', email:'Email', password:'Password',
     have:'Have an account?', no_acc:'No account?', check_mail:'Check your email', check_mail_s:'Open the link we sent to your email to confirm your account, then come back and log in with the same email and password.', check_spam:"Can't find it? Check your spam folder, or wait a little before asking for another one.",
-    agree:'I agree to the terms of use', agree_err:'Please accept the terms first', pw_short:'At least 8 characters',
+    agree:'I agree to', agree_err:'Please accept the terms first', pw_short:'At least 8 characters',
     pw_up:'Uppercase letter', pw_low:'Lowercase letter', pw_num:'Number', pw_sym:'Symbol (!@#$)', err_pw:'Password must meet all rules',
     ver_title:'Verify your email', ver_sub:'We sent a 6-digit code to this address. Enter it below to confirm the email is yours.',
     verify_btn:'Verify', resend:'Resend code', resend_in:'Resend in {s}s', no_code:"Didn't get the code?",
@@ -659,7 +659,7 @@ ${googleEnabled() ? `<button class="btn" style="background:#fff;color:#1f1f1f;bo
     </div>
     ${CFG.emailCode ? '' : `<div class="muted" style="font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:10px">${t('no_code')}</div>`}
     <label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
-      <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} — <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
+      <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
     </label>
     <div class="err" id="a_agree_err"></div>
     ${CFG.testMode ? `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px">${t('test_mode_note')}</div>` : ''}
@@ -756,6 +756,10 @@ function viewOffer() {
       <div style="margin-top:12px">${mine ? `<div class="pill">${t('your_offer')}</div>` : `<button class="btn" onclick="requestSession('${o.id}')">${t('request')}</button>`}</div>
       <div style="margin-top:8px">${followBtn(o.user_id, true)}</div>
       <button class="btn ghost" style="margin-top:8px" onclick="shareOffer('${o.id}')">${t('share')}</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h2 style="margin:0 0 10px">${t('offer_how')}</h2>
+      ${[['1', t('offer_s1')], ['2', t('offer_s2')], ['3', t('offer_s3')], ['4', t('offer_s4')]].map(function(x){return '<div style="display:flex;gap:10px;align-items:flex-start;margin-top:9px"><span style="flex:0 0 24px;height:24px;border-radius:12px;background:var(--soft);color:var(--g);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">'+x[0]+'</span><span class="muted" style="font-size:13px;line-height:1.7">'+x[1]+'</span></div>'}).join('')}
     </div>`;
 }
 function viewHome() {
@@ -1072,7 +1076,7 @@ function viewSessions() {
     <div style="padding:0 16px 6px;display:flex;gap:6px;flex-wrap:wrap">
       ${chip('all', D.lang === 'ar' ? 'الكل' : 'All')}${chip('live', D.lang === 'ar' ? 'جارية' : 'Active')}${chip('done', D.lang === 'ar' ? 'خلصت' : 'Done')}
     </div>
-    ${!D.sessionsLoaded ? skelCards(2) : (list.length ? list.map(sessionCard).join('') : `<div class="empty">${t('no_sessions')}<div style="margin-top:12px"><button class="btn ghost sm" onclick="go('home')">${D.lang === 'ar' ? 'شوف المعلّمين' : 'Browse teachers'}</button></div></div>`)}`;
+    ${!D.sessionsLoaded ? skelCards(2) : (list.length ? list.map(sessionCard).join('') : `<div class="empty">${t('no_sessions')}<div class="muted" style="margin:8px auto 0;max-width:270px;font-size:12.5px;line-height:1.8">${t('sessions_hint')}</div><div style="margin-top:12px"><button class="btn ghost sm" onclick="go('home')">${D.lang === 'ar' ? 'شوف المعلّمين' : 'Browse teachers'}</button></div></div>`)}`;
 }
 
 /* ---------- chat (messenger style) ---------- */
@@ -2038,6 +2042,8 @@ async function reportView(type, id) {
   toast(type + ': ' + id);
 }
 
+Object.assign(T.ar,{offer_how:'إزاي الجلسة بتمشي',offer_s1:'تبعت طلب للمعلّم على مهارة العرض.',offer_s2:'لما يقبل، تتفقوا على الميعاد في الشات جوه التطبيق.',offer_s3:'الجلسة أونلاين على لينك Meet أو Zoom.',offer_s4:'بعد الجلسة قيّم المعلّم وسيب رأيك.',sessions_hint:'اختار معلّم من الرئيسية وابعت طلب، وأول ما يقبل هتلاقي الجلسة هنا.'});
+Object.assign(T.en,{offer_how:'How a session works',offer_s1:'Send a request to the teacher for the skill on this offer.',offer_s2:'When they accept, you agree on a time in the app chat.',offer_s3:'The session is online on a Meet or Zoom link.',offer_s4:'After the session, rate the teacher and leave a review.',sessions_hint:'Pick a teacher on Home and send a request. Once they accept, the session shows up here.'});
 function render() {
   applyTheme();
   const app = $('#app');
