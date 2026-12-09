@@ -934,8 +934,18 @@ function viewProfile() {
   const certs = D.certs.length ? D.certs.map(c => `<div class="between" style="padding:6px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700">${esc(c.title)}</div><div class="muted">${esc(c.issuer || '')} ${c.year || ''}</div></div><span class="chip">✓</span></div>`).join('') : `<div class="muted">—</div>`;
   return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
     <div class="card" style="text-align:center">
-      ${avatarHTML(p, 'width:66px;height:66px;border-radius:22px;font-size:26px;margin:0 auto 8px')}
+      <input type="file" id="av_up" accept="image/*" style="display:none" onchange="pickAvatar(event)">
+      <div onclick="document.getElementById('av_up').click()" style="cursor:pointer;position:relative;width:fit-content;margin:0 auto 8px">
+        ${avatarHTML(p, 'width:76px;height:76px;border-radius:24px;font-size:28px')}
+        <span style="position:absolute;inset-inline-end:-6px;bottom:-6px;background:var(--g);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--card)">📷</span>
+      </div>
+      <div class="row" style="justify-content:center;gap:8px;margin:0 0 10px">
+        <button class="btn sm" onclick="document.getElementById('av_up').click()">${D.lang === 'ar' ? 'غيّر الصورة' : 'Change photo'}</button>
+        <button class="btn sm ghost" onclick="D.avPick=!D.avPick;render()">${D.lang === 'ar' ? 'اختار أفاتار' : 'Pick an avatar'}</button>
+      </div>
+      ${D.avPick ? `<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n => `<img src="avatars/a${n}.png" onclick="setAvatar('avatars/a${n}.png');D.avPick=false" style="width:44px;height:44px;border-radius:13px;cursor:pointer;border:2px solid ${(p.avatar_url||'').indexOf('a'+n+'.png')>-1?'var(--g)':'transparent'}">`).join('')}</div>` : ''}
       <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
+      <div class="muted" style="font-size:11.5px">${nameLockText(p)}</div>
       <div class="muted">${esc(p.city || '')}</div>
       <div class="stars" style="margin-top:6px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) + ' (' + (p.ratings_count || 0) + ')' : ''}</div>
       <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip">${t('my_hours')} ${balance()} ${t('hours')}</span><span class="chip">${(D.sessions || []).filter(x => x.status === 'done').length} ${D.lang === 'ar' ? 'جلسة' : 'sessions'}</span><span class="chip">${(p.ratings_count || 0)} ${D.lang === 'ar' ? 'تقييم' : 'reviews'}</span></div>
