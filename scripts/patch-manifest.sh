@@ -12,6 +12,12 @@ filt='''            <intent-filter>
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="com.sallef.mahara" android:host="reset" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.sallef.mahara" android:host="auth" />
+            </intent-filter>
 '''
 s=s.replace('</activity>', filt+'        </activity>',1)
 open(m,'w').write(s); print('patched')

@@ -16,6 +16,7 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "@capacitor/app": "^6.0.3"
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/browser": "^6.0.6"
   }
 }

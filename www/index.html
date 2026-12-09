@@ -191,8 +191,14 @@ body.scrolled .hdr{border-bottom-color:var(--line)}
 <script>
 /* ================= سلّف مهارة — real build ================= */
 const CFG = window.CONFIG;
+const _NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: !_NATIVE,
+    flowType: 'pkce',
+  }
 });
 
 const D = {
@@ -470,12 +476,13 @@ async function doSignup() {
   }
   await boot();
 }
+function nativeBrowser() {
+  return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) || null;
+}
 function googleEnabled() {
-  // Google OAuth cannot hand a session back inside an embedded WebView, so the installed app
-  // uses email + password only until the system-browser flow is wired and proven on a device.
-  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  if (native) return false;
-  return !!(window.CONFIG && window.CONFIG.oauth && window.CONFIG.oauth.google);
+  if (!(window.CONFIG && window.CONFIG.oauth && window.CONFIG.oauth.google)) return false;
+  if (_NATIVE) return !!nativeBrowser();
+  return true;
 }
 function googleRedirect() {
   const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -483,11 +490,45 @@ function googleRedirect() {
 }
 async function doGoogle() {
   D.authMsg = t('sending'); render();
-  const { error } = await sb.auth.signInWithOAuth({
+  const native = _NATIVE && nativeBrowser();
+  const { data, error } = await sb.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: googleRedirect(), queryParams: { prompt: 'select_account' } }
+    options: {
+      redirectTo: native ? 'com.sallef.mahara://auth' : googleRedirect(),
+      skipBrowserRedirect: !!native,
+      queryParams: { prompt: 'select_account' }
+    }
   });
-  if (error) { D.authMsg = ''; render(); toast(errMsg(error), true); }
+  if (error) { D.authMsg = ''; render(); return toast(errMsg(error), true); }
+  if (native) {
+    try {
+      await window.Capacitor.Plugins.Browser.open({ url: data.url, presentationStyle: 'popover' });
+    } catch (e) {
+      D.authMsg = ''; render();
+      return toast((D.lang === 'ar' ? 'مقدرناش نفتح المتصفح. جرّب تاني أو ادخل بالإيميل.' : 'Could not open the browser. Try again or use email.'), true);
+    }
+  }
+  D.authMsg = ''; render();
+}
+async function googleBack(u) {
+  var q = u.indexOf('#') >= 0 ? u.slice(u.indexOf('#') + 1) : (u.indexOf('?') >= 0 ? u.slice(u.indexOf('?') + 1) : '');
+  var p = new URLSearchParams(q);
+  var code = p.get('code'), err = p.get('error_description') || p.get('error');
+  var B = nativeBrowser();
+  function closeB(){ if (B) { try { window.Capacitor.Plugins.Browser.close(); } catch(_){} } }
+  if (err) { closeB(); D.authMsg = ''; render(); return toast((D.lang === 'ar' ? 'جوجل رجّع خطأ: ' : 'Google returned an error: ') + err, true); }
+  if (code) {
+    try {
+      var r = await sb.auth.exchangeCodeForSession(code);
+      if (r && r.error) throw r.error;
+    } catch (e) {
+      closeB(); D.authMsg = ''; render();
+      return toast((D.lang === 'ar' ? 'الدخول بجوجل مكمّلش. جرّب تاني أو ادخل بالإيميل.' : 'Google sign-in did not complete. Try again or use email.'), true);
+    }
+    closeB(); await boot(); return;
+  }
+  closeB(); D.authMsg = ''; render();
+  toast((D.lang === 'ar' ? 'الرجوع من جوجل من غير رمز دخول. جرّب تاني.' : 'Came back from Google without a sign-in code. Try again.'), true);
 }
 async function doLogin() {
   const email = $('#a_email').value.trim(), pw = $('#a_pass').value;
@@ -2714,6 +2755,10 @@ try {
     Cap.Plugins.App.addListener('appUrlOpen', async function(e){
       var u = (e && e.url) || '';
       if (!u) return;
+      if (u.indexOf('auth') >= 0 && (u.indexOf('code=') >= 0 || u.indexOf('error') >= 0)) {
+        try { await googleBack(u); } catch(_){}
+        return;
+      }
       var q = u.indexOf('#') >= 0 ? u.slice(u.indexOf('#') + 1) : (u.indexOf('?') >= 0 ? u.slice(u.indexOf('?') + 1) : '');
       var p = new URLSearchParams(q);
       var at = p.get('access_token'), rt = p.get('refresh_token'), ty = p.get('type'), err = p.get('error_description');
