@@ -122,7 +122,7 @@ body.scrolled .hdr{border-bottom-color:var(--line)}
 <div id="app"></div>
 <div id="call"><button class="btn ghost close sm" id="callclose">✕</button><div id="callframe"></div></div>
 <div id="offline">
-  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#49C0A2" stroke-width="1.7" stroke-linecap="round"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5.5 12.4a11 11 0 0 1 13 0"/><path d="M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.1" fill="#49C0A2"/><path d="M3 3l18 18" stroke="#C4452F"/></svg>
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round"><path d="M2 8.8a16 16 0 0 1 20 0"/><path d="M5.5 12.4a11 11 0 0 1 13 0"/><path d="M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.1" fill="var(--g2)"/><path d="M3 3l18 18" stroke="var(--warn)"/></svg>
   <div style="font-size:20px;font-weight:800" data-t="offline_t">مفيش إنترنت</div>
   <div style="font-size:13.5px;opacity:.75;max-width:280px;line-height:1.7" data-t="offline_s">التطبيق شغال أونلاين بس. ارجع للنت وكمّل.</div>
   <button class="btn" style="max-width:200px" onclick="location.reload()" data-t="retry">حاول تاني</button>
@@ -310,7 +310,7 @@ function applyTheme() {
   const isDark = D.theme === 'dark';
   document.body.classList.toggle('dark', isDark);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0B1714' : '#0E7C66');
+  if (meta) meta.setAttribute('content', isDark ? (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0B1714') : (getComputedStyle(document.documentElement).getPropertyValue('--g').trim() || '#0E7C66'));
   document.body.setAttribute('dir', D.lang === 'ar' ? 'rtl' : 'ltr');
   document.documentElement.lang = D.lang;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
@@ -509,7 +509,7 @@ function backToSignup() {
 function viewVerify() {
   const boxes = [0,1,2,3,4,5].map(i => `<input class="inp otp" id="otp${i}" inputmode="numeric" autocomplete="${i===0?'one-time-code':'off'}" maxlength="1" aria-label="${i+1}" style="width:46px;height:54px;text-align:center;font-size:22px;font-weight:800;padding:0" oninput="otpInput(${i},this)" onkeydown="otpKey(${i},event)" onpaste="otpPaste(event)">`).join('');
   return `<div style="padding:26px 20px 0;text-align:center">
-    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,#0E7C66,#49C0A2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
+    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--g),var(--g2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
     </div>
     <div style="font-size:22px;font-weight:900">${t('ver_title')}</div>
@@ -623,7 +623,15 @@ function openCall(room) {
 }
 
 /* ---------- views ---------- */
+function setAuthMode(m) {
+  D.authMode = (m === 'login') ? 'login' : 'signup';
+  D.authMsg = '';
+  render();
+  const e = $('#a_email'); if (e) e.focus();
+}
 function viewAuth() {
+  const mode = (D.authMode === 'login') ? 'login' : 'signup';
+  const isLogin = mode === 'login';
   if (D.authMsg === 'verify') return viewVerify();
   if (D.authMsg === 'check') return `<div style="padding:40px 22px;text-align:center">
       <div style="font-size:22px;font-weight:900">${t('check_mail')}</div>
@@ -632,7 +640,7 @@ function viewAuth() {
       <div class="muted" style="margin-top:14px;font-size:12px;line-height:1.7">${t('check_spam')}</div>
       <button class="btn ghost" style="margin-top:18px" onclick="D.authMsg='';render()">${t('login')}</button></div>`;
   return `<div style="padding:26px 20px 0;text-align:center">
-    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,#0E7C66,#49C0A2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
+    <div style="width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--g),var(--g2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center">
       <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M20 7a8.5 8.5 0 0 0-14.9-1"/><path d="M4 3v4h4"/><path d="M4 17a8.5 8.5 0 0 0 14.9 1"/><path d="M20 21v-4h-4"/></svg>
     </div>
     <div style="font-size:25px;font-weight:900">سلّف مهارة</div>
@@ -645,26 +653,26 @@ ${googleEnabled() ? `<button class="btn" style="background:#fff;color:#1f1f1f;bo
       ${t('google_btn')}</button>
     <div class="muted" style="font-size:11.5px;line-height:1.7;text-align:center;margin-top:6px">${t('google_terms')}</div>
     <div class="row" style="align-items:center;gap:10px;margin:14px 0"><div style="flex:1;height:1px;background:var(--line)"></div><span class="muted" style="font-size:12px">${t('google_or')}</span><div style="flex:1;height:1px;background:var(--line)"></div></div>` : ''}
-<div class="fld"><label>${t('name')}</label><input class="inp" id="a_name" placeholder="${D.lang==='ar'?'اسمك':'Your name'}"><div class="err" id="a_name_err"></div></div>
+${isLogin ? '' : `<div class="fld"><label>${t('name')}</label><input class="inp" id="a_name" placeholder="${D.lang==='ar'?'اسمك':'Your name'}"><div class="err" id="a_name_err"></div></div>`}
     <div class="fld"><label>${t('email')}</label><input class="inp" id="a_email" type="email" inputmode="email" placeholder="you@mail.com"><div class="err" id="a_email_err"></div></div>
     <div class="fld"><label>${t('password')}</label>
       <div class="pw-wrap"><input class="inp" id="a_pass" type="password" placeholder="••••••••" oninput="pwHint()">
         <button class="eye" type="button" aria-label="${t('password')}" onclick="togglePw('a_pass',this)">👁</button></div>
       <div class="err" id="a_pass_err"></div>
-      <div id="pwhint">
+      ${isLogin ? '' : `<div id="pwhint">
         <div class="chk" data-c="len">• ${t('pw_short')}</div><div class="chk" data-c="up">• ${t('pw_up')}</div>
         <div class="chk" data-c="low">• ${t('pw_low')}</div><div class="chk" data-c="num">• ${t('pw_num')}</div>
         <div class="chk" data-c="sym">• ${t('pw_sym')}</div>
-      </div>
+      </div>`}
     </div>
-    ${CFG.emailCode ? '' : `<div class="muted" style="font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:10px">${t('no_code')}</div>`}
-    <label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
+    ${(CFG.emailCode || isLogin) ? '' : `<div class="muted" style="font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:10px">${t('no_code')}</div>`}
+    ${isLogin ? '' : `<label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
       <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
     </label>
-    <div class="err" id="a_agree_err"></div>
+    <div class="err" id="a_agree_err"></div>`}
     ${CFG.testMode ? `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px">${t('test_mode_note')}</div>` : ''}
-    <button class="btn" style="margin-top:12px" onclick="doSignup()">${t('signup')}</button>
-    <div class="between" style="margin-top:12px"><span class="muted">${t('have')}</span><button class="btn ghost sm" onclick="doLogin()">${t('login')}</button></div>
+    <button class="btn" style="margin-top:12px" onclick="${isLogin ? 'doLogin()' : 'doSignup()'}">${isLogin ? t('login') : t('signup')}</button>
+    <div class="between" style="margin-top:12px"><span class="muted">${isLogin ? t('no_acc') : t('have')}</span><button class="btn ghost sm" onclick="setAuthMode('${isLogin ? 'signup' : 'login'}')">${isLogin ? t('signup') : t('login')}</button></div>
     ${D.authMsg && D.authMsg !== 'check' ? `<div class="muted" style="text-align:center;margin-top:8px">${esc(D.authMsg)}</div>` : ''}
   </div>
   <div class="muted" style="text-align:center;padding:12px">By ZK Techy</div>`;
