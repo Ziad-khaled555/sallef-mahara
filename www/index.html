@@ -2660,14 +2660,25 @@ viewProfile = function () {
       <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${D.lang === 'ar' ? 'لو دفعت خلاص، الاسترداد بيتم بإيد حد من الفريق، مش أوتوماتيك من بوابة الدفع. بنرد عليك وبنرجّع المبلغ بنفسنا.' : 'If you already paid, the refund is done by a person on the team, not automatically by the payment gateway. We reply and send the money back ourselves.'}</div>` : ''}
       <div class="muted" style="font-size:12px;line-height:1.8;margin-bottom:8px">${t('ver_hint')}</div>
       <input class="inp" id="ver_note" placeholder="${t('ver_ph')}" value="${esc(p.verify_note || '')}">
-      <button class="btn" onclick="openBadgePay()">${D.lang === 'ar' ? 'الشارة بـ ' + badgeTotal() + ' جنيه' : 'Get the badge for ' + badgeTotal() + ' EGP'}</button>
-      <div class="muted" style="font-size:11px;margin-top:6px">${D.lang === 'ar' ? 'بتشوف السعر كامل قبل ما تدفع، مفيش حاجة مخفية.' : 'You see the full price before paying. Nothing hidden.'}</div>
+      ${payCfg().enabled
+        ? `<button class="btn" onclick="openBadgePay()">${D.lang === 'ar' ? 'الشارة بـ ' + badgeTotal() + ' جنيه' : 'Get the badge for ' + badgeTotal() + ' EGP'}</button>`
+        : `<div class="chip" style="display:inline-block;margin:2px 0 4px">${D.lang === 'ar' ? 'التوثيق هيتفتح قريبًا' : 'Verification is coming soon'}</div>`}
       <div class="muted" style="font-size:12px;line-height:1.9;margin-top:10px">${D.lang === 'ar' ? 'الشارة بتظهر جنب اسمك في كل مكان في التطبيق، وبتقول للناس إن حد من الفريق راجع حسابك بنفسه. مفيش حد بياخدها أوتوماتيك.' : 'The badge shows next to your name everywhere in the app, and tells people a real person on the team checked your account. Nobody gets it automatically.'}</div>`;
   }
   return `<div class="hdr"><h1>${t('profile')}</h1><button class="btn sm ghost" onclick="D.screen='settings';render()">⚙ ${t('settings')}</button></div>
     <div class="card" style="text-align:center">
-      ${avatarHTML(p, 'width:66px;height:66px;border-radius:22px;font-size:26px;margin:0 auto 8px')}
+      <input type="file" id="av_up" accept="image/*" style="display:none" onchange="pickAvatar(event)">
+      <div onclick="document.getElementById('av_up').click()" style="cursor:pointer;position:relative;width:fit-content;margin:0 auto 8px">
+        ${avatarHTML(p, 'width:76px;height:76px;border-radius:24px;font-size:28px')}
+        <span style="position:absolute;inset-inline-end:-6px;bottom:-6px;background:var(--g);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid var(--card)">📷</span>
+      </div>
+      <div class="row" style="justify-content:center;gap:8px;margin:0 0 10px">
+        <button class="btn sm" onclick="document.getElementById('av_up').click()">${D.lang === 'ar' ? 'غيّر الصورة' : 'Change photo'}</button>
+        <button class="btn sm ghost" onclick="D.avPick=!D.avPick;render()">${D.lang === 'ar' ? 'اختار أفاتار' : 'Pick an avatar'}</button>
+      </div>
+      ${D.avPick ? `<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n => `<img src="avatars/a${n}.png" onclick="setAvatar('avatars/a${n}.png');D.avPick=false" style="width:44px;height:44px;border-radius:13px;cursor:pointer;border:2px solid ${(p.avatar_url||'').indexOf('a'+n+'.png')>-1?'var(--g)':'transparent'}">`).join('')}</div>` : ''}
       <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
+      <div class="muted" style="font-size:11.5px">${nameLockText(p)}</div>
       <div class="muted">${esc(p.city || '')}</div>
       <div class="stars" style="margin-top:6px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) + ' (' + (p.ratings_count || 0) + ')' : ''}</div>
       <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip">${t('my_hours')} ${balance()} ${t('hours')}</span><span class="chip">${(D.sessions || []).filter(x => x.status === 'done').length} ${D.lang === 'ar' ? 'جلسة' : 'sessions'}</span><span class="chip">${(p.ratings_count || 0)} ${D.lang === 'ar' ? 'تقييم' : 'reviews'}</span></div>
