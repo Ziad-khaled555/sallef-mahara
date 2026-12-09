@@ -2742,5 +2742,22 @@ window.openBadgePay = function(){
   };
 })();
 </script>
+<script>
+/* --- أي رسالة خطأ بتوصل للشخص لازم تبقى بالمصري، مش نص من السيرفر --- */
+(function(){
+  var prev = window.toast;
+  if (!prev) return;
+  window.toast = function(msg, bad){
+    var m = String(msg == null ? '' : msg);
+    if (bad && m && /[A-Za-z]/.test(m) && !/[\u0600-\u06FF]/.test(m)) {
+      try { m = errMsg({ message: m }); } catch (e) {}
+      if (!/[\u0600-\u06FF]/.test(m) && /[A-Za-z]{3,}/.test(m) && D && D.lang !== 'en') {
+        m = 'حصلت مشكلة. جرّب تاني، ولو فضلت ابعتلنا من الدعم.';
+      }
+    }
+    return prev.call(this, m, bad);
+  };
+})();
+</script>
 </body>
 </html>
