@@ -15,6 +15,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://xsmtszexmzerghromxjr.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
 <link rel="manifest" href="manifest.json">
 <style>
 :root{--g:#0E7C66;--g2:#49C0A2;--bg:#F4F7F5;--card:#fff;--ink:#12201B;--mut:#6C7C75;--line:#E3EAE6;--warn:#C4452F;--soft:#E9F5F1}
@@ -89,6 +92,23 @@ input[type=email],input[type=password]{direction:ltr;text-align:left}
 .err.show{display:block}
 .tst{animation:tin .25s ease both}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* ---------- app feel: sticky header, touch targets, softer motion ---------- */
+.hdr{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease,background .2s ease}
+body.scrolled .hdr{border-bottom-color:var(--line)}
+.btn{min-height:46px;box-shadow:0 2px 10px rgba(14,124,102,.16)}
+.btn.ghost,.btn.red{box-shadow:none}
+.btn.sm{min-height:38px;border-radius:12px}
+.tab{min-width:56px;min-height:44px;padding:4px 6px;border-radius:14px;transition:color .15s ease,background .15s ease,transform .12s ease}
+.tab.on{background:color-mix(in srgb,var(--g) 10%,transparent)}
+.tab:active{transform:scale(.94)}
+.tabs{box-shadow:0 -6px 24px rgba(18,32,27,.06)}
+.card{transition:box-shadow .2s ease,transform .2s ease}
+#toasts{bottom:calc(86px + env(safe-area-inset-bottom))}
+.tst{backdrop-filter:blur(6px)}
+.chip,.tag,.pill{transition:background .15s ease,color .15s ease}
+.av{box-shadow:0 2px 8px rgba(14,124,102,.18)}
+.inp{transition:border-color .15s ease,box-shadow .15s ease}
+.inp:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--g2) 30%,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.tab{font-size:10px;gap:2px}.tab svg{width:20px;height:20px}.hdr h1{font-size:17px}.card{margin:10px 12px}.btn.sm{padding:8px 10px}}
 @media (min-width:900px){
@@ -2880,6 +2900,9 @@ window.openBadgePay = function(){
   wrap('postOffer', ['n_teach', 'n_learn', 'n_desc']);
   wrap('createPost', ['c_body']);
 })();
+
+/* header hairline appears once the page is scrolled */
+(function(){var t=false;window.addEventListener('scroll',function(){var y=window.scrollY||document.documentElement.scrollTop||0;if((y>4)!==t){t=y>4;document.body.classList.toggle('scrolled',t);}},{passive:true});})();
 </script>
 </body>
 </html>
