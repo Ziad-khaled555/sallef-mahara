@@ -391,6 +391,21 @@ async function doSignup() {
   }
   await boot();
 }
+function googleEnabled() {
+  return !!(window.CONFIG && window.CONFIG.oauth && window.CONFIG.oauth.google);
+}
+function googleRedirect() {
+  const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  return native ? 'com.sallef.mahara://auth' : (location.origin + location.pathname);
+}
+async function doGoogle() {
+  D.authMsg = t('sending'); render();
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: googleRedirect(), queryParams: { prompt: 'select_account' } }
+  });
+  if (error) { D.authMsg = ''; render(); toast(errMsg(error), true); }
+}
 async function doLogin() {
   const email = $('#a_email').value.trim(), pw = $('#a_pass').value;
   fieldErr('a_email', ''); fieldErr('a_pass', '');
@@ -605,6 +620,11 @@ function viewAuth() {
     <span class="pill">${esc(CFG.buildLabel || '')}</span>
   </div>
   <div class="card">
+${googleEnabled() ? `<button class="btn" style="background:#fff;color:#1f1f1f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px" onclick="doGoogle()">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.8 6.1C12.3 13.9 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24c0-1.6-.1-2.8-.4-4.1H24v8.1h12.7c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9C44.2 37.1 46.5 31.2 46.5 24z"/><path fill="#FBBC05" d="M10.4 28.2c-.5-1.5-.8-3-.8-4.2s.3-2.7.8-4.2l-7.8-6.1C1 16.9 0 20.4 0 24s1 7.1 2.6 10.3l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.7 2.4-6.4 0-11.7-4.4-13.6-10.2l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
+      ${t('google_btn')}</button>
+    <div class="muted" style="font-size:11.5px;line-height:1.7;text-align:center;margin-top:6px">${t('google_terms')}</div>
+    <div class="row" style="align-items:center;gap:10px;margin:14px 0"><div style="flex:1;height:1px;background:var(--line)"></div><span class="muted" style="font-size:12px">${t('google_or')}</span><div style="flex:1;height:1px;background:var(--line)"></div></div>` : ''}
 <div class="fld"><label>${t('name')}</label><input class="inp" id="a_name" placeholder="${D.lang==='ar'?'اسمك':'Your name'}"><div class="err" id="a_name_err"></div></div>
     <div class="fld"><label>${t('email')}</label><input class="inp" id="a_email" type="email" inputmode="email" placeholder="you@mail.com"><div class="err" id="a_email_err"></div></div>
     <div class="fld"><label>${t('password')}</label>
@@ -617,6 +637,7 @@ function viewAuth() {
         <div class="chk" data-c="sym">• ${t('pw_sym')}</div>
       </div>
     </div>
+    ${CFG.emailCode ? '' : `<div class="muted" style="font-size:12px;line-height:1.7;background:var(--soft);border-radius:12px;padding:9px 12px;margin-bottom:10px">${t('no_code')}</div>`}
     <label class="chk" style="font-size:12.5px;color:var(--ink);align-items:flex-start">
       <input type="checkbox" id="a_agree" style="margin-top:3px"> <span>${t('agree')} — <button class="linkbtn" onclick="D.screen='terms';render()">${t('terms')}</button> · <button class="linkbtn" onclick="D.screen='privacy';render()">${t('privacy')}</button></span>
     </label>
@@ -2489,7 +2510,11 @@ Object.assign(T.ar, {
   reset_mismatch: 'كلمتين السر مش زي بعض.',
   o_notif_note: 'الإشعارات مش شغالة لسه في النسخة دي — الطلبات والبلاغات بتظهر هنا لما تفتح الشاشة.',
   link_warn: 'اللينك ده مش شكله لينك ميت أو زوم. اتسجّل زي ما هو.',
-  meet_flow: 'اتفقوا على ميعاد الأول، وبعدين حد فيكم يعمل ميتنج أو زووم ويحط اللينك هنا. التاني هيلاقيه في نفس المكان ده.'
+  meet_flow: 'اتفقوا على ميعاد الأول، وبعدين حد فيكم يعمل ميتنج أو زووم ويحط اللينك هنا. التاني هيلاقيه في نفس المكان ده.',
+  google_btn: 'كمّل بحساب جوجل',
+  google_or: 'أو بالإيميل',
+  google_terms: 'بالمتابعة بحساب جوجل، أنت موافق على شروط الاستخدام وسياسة الخصوصية.',
+  no_code: 'مفيش كود على الإيميل: اكتب اسمك وإيميلك وكلمة سر، والحساب بيتعمل على طول وتدخل بيه.'
 });
 Object.assign(T.en, {
   forgot: 'Forgot password',
@@ -2503,7 +2528,11 @@ Object.assign(T.en, {
   reset_mismatch: 'The passwords do not match.',
   o_notif_note: 'Notifications are not live in this build yet — requests and reports show up here when you open this screen.',
   link_warn: 'That link does not look like Meet or Zoom. It was saved anyway.',
-  meet_flow: 'Agree on a time first, then one of you makes a Meet or Zoom call and pastes the link here. The other person finds it in the same place.'
+  meet_flow: 'Agree on a time first, then one of you makes a Meet or Zoom call and pastes the link here. The other person finds it in the same place.',
+  google_btn: 'Continue with Google',
+  google_or: 'or with email',
+  google_terms: 'By continuing with Google you agree to the terms of use and the privacy policy.',
+  no_code: 'No email code: type your name, your email and a password, and the account is created right away.'
 });
 
 function resetRedirect() {
@@ -2589,6 +2618,11 @@ try {
       if (at && (ty === 'recovery' || u.indexOf('reset') >= 0)) {
         try { await sb.auth.setSession({ access_token: at, refresh_token: rt }); } catch(_){}
         D.recover = true; D.screen = 'reset'; render();
+        return;
+      }
+      if (at) {
+        try { await sb.auth.setSession({ access_token: at, refresh_token: rt }); } catch(_){}
+        await boot();
       }
     });
   } catch(_){}
