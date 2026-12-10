@@ -2465,7 +2465,7 @@ async function adminDeleteOffer(id) {
 
 function ownerTabBar() {
   const tab = (k, label) => `<button class="btn sm ${D.ownerTab === k ? '' : 'ghost'}" onclick="D.ownerTab='${k}';ownerEnter('${k}')">${label}</button>`;
-  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}${tab('deleted', (D.lang === 'ar' ? 'المحذوفين' : 'Deleted') + ((D.deletedUsers || []).length ? ' (' + D.deletedUsers.length + ')' : ''))}${tab('posts', (D.lang === 'ar' ? 'البوستات' : 'Posts'))}${tab('support', (D.lang === 'ar' ? 'الدعم' : 'Support') + ((D.supOpen || 0) ? ' (' + D.supOpen + ')' : ''))}</div>`;
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', (D.lang === 'ar' ? 'المستخدمين' : 'Users'))}${tab('deleted', (D.lang === 'ar' ? 'المحذوفين' : 'Deleted') + ((D.deletedUsers || []).length ? ' (' + D.deletedUsers.length + ')' : ''))}${tab('posts', (D.lang === 'ar' ? 'البوستات' : 'Posts'))}${tab('support', (D.lang === 'ar' ? 'الدعم' : 'Support') + ((D.supOpen || 0) ? ' (' + D.supOpen + ')' : ''))}</div>`;
 }
 
 async function ownerEnter(k) {
@@ -2494,6 +2494,16 @@ async function loadOwnerPosts() {
     .select('id,user_id,body,created_at,pinned,pinned_at,profiles!posts_user_id_fkey(name)')
     .order('created_at', { ascending: false }).limit(50);
   D.ownerPosts = error ? [] : (data || []);
+}
+
+async function ownerDelPost(id) {
+  if (!D.isAdmin) return;
+  if (!await askYes(t('c_del_q'))) return;
+  const { data, error } = await sb.from('posts').delete().eq('id', id).select('id');
+  if (error) return toast(errMsg(error), true);
+  if (!data || !data.length) return toast(D.lang === 'ar' ? 'مقدرناش نحذف البوست. جرّب تاني.' : 'Could not delete the post. Try again.', true);
+  await Promise.all([loadOwnerPosts(), loadPosts()]);
+  render(); toast(D.lang === 'ar' ? 'البوست اتحذف' : 'Post deleted');
 }
 
 async function adminPin(id, on) {
@@ -2617,6 +2627,7 @@ function viewOwner() {
         <div class="row" style="gap:8px;margin-top:10px">
           <button class="btn sm ${p.pinned ? 'ghost' : ''}" onclick="adminPin('${p.id}',${p.pinned ? 'false' : 'true'})">${p.pinned ? (D.lang === 'ar' ? 'شيل التثبيت' : 'Unpin') : (D.lang === 'ar' ? 'ثبّت' : 'Pin')}</button>
           <button class="btn sm ghost" onclick="D.screen='post';openPost('${p.id}')">${t('c_view')}</button>
+          <button class="btn sm ghost" style="color:var(--warn)" onclick="ownerDelPost('${p.id}')">${t('c_del_post')}</button>
         </div></div>`).join('') : `<div class="empty">${D.lang === 'ar' ? 'مفيش بوستات.' : 'No posts.'}</div>`;
   } else if (tab === 'support') {
     const rows = D.adminSupport || [];
