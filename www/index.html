@@ -1892,10 +1892,13 @@ function setReply(cid, name) {
 function clearReply() { D.replyTo = null; render(); }
 async function delPost(id) {
   if (!await askYes(t('c_del_q'))) return;
-  const { error } = await sb.from('posts').delete().eq('id', id);
-  if (error) return toast(error.message, true);
+  const { data, error } = await sb.from('posts').delete().eq('id', id).select('id');
+  if (error) return toast(errMsg(error), true);
+  if (!data || !data.length) return toast(D.lang === 'ar' ? 'مقدرناش نحذف البوست. جرّب تاني.' : 'Could not delete the post. Try again.', true);
+  D.posts = (D.posts || []).filter(p => p.id !== id);
   if (D.screen === 'post') D.screen = 'community';
   await loadPosts(); render();
+  toast(D.lang === 'ar' ? 'البوست اتحذف' : 'Post deleted');
 }
 async function delComment(id, postId) {
   if (!await askYes(t('c_del_q'))) return;
@@ -2070,7 +2073,6 @@ async function quickComment(pid) {
 function postCard(p) {
   const pr = p.profiles || {};
   const pinChip = p.pinned ? `<span class="chip" style="background:var(--g);color:#fff;font-size:11px">${D.lang === 'ar' ? '📌 مثبّت' : '📌 Pinned'}</span>` : '';
-  const pinBtn = D.isAdmin ? `<button class="btn sm ghost" onclick="adminPin('${p.id}',${p.pinned ? 'false' : 'true'})">${p.pinned ? (D.lang === 'ar' ? 'شيل التثبيت' : 'Unpin') : (D.lang === 'ar' ? 'ثبّت' : 'Pin')}</button>` : '';
   const likes = (p.post_likes || []).length;
   const liked = (p.post_likes || []).some(l => l.user_id === D.user.id);
   const all = (D.feedComments || {})[p.id] || [];
@@ -2092,7 +2094,7 @@ function postCard(p) {
     <div style="padding:14px 14px 0"><div class="row" style="gap:10px;align-items:flex-start">
       ${avatarHTML(pr, 'border-radius:50%')}
       <div style="flex:1;min-width:0;cursor:pointer" onclick="viewUser('${p.user_id}')">
-        <div style="font-weight:800">${esc(pr.name || '')}${badgeHTML(pr)}${p.hidden ? ` <span class="chip" style="background:var(--warn);color:#fff">${t('c_hidden')}</span>` : ''}</div>
+        <div style="font-weight:800">${esc(pr.name || '')}${badgeHTML(pr)}${p.pinned ? ' ' + pinChip : ''}${p.hidden ? ` <span class="chip" style="background:var(--warn);color:#fff">${t('c_hidden')}</span>` : ''}</div>
         <div class="muted" style="font-size:12px">${ago(p.created_at)}${pr.is_demo ? ' · ' + t('demo') : ''}</div>
       </div>
       <button class="linkbtn" style="font-size:18px;padding:0 4px" aria-label="${t('c_more')}" onclick="postMenu('${p.id}')">⋯</button>
@@ -2118,20 +2120,23 @@ function focusComment(pid) {
   const el = document.getElementById('qc_' + pid);
   if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 }
+function closePostMenu() { const el = document.getElementById('pm_menu'); if (el) el.remove(); }
 function postMenu(pid) {
   const p = (D.posts || []).find(x => x.id === pid); if (!p) return;
   const mine = p.user_id === D.user.id;
   const box = document.createElement('div');
+  box.id = 'pm_menu';
   box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;display:flex;align-items:flex-end;justify-content:center;padding:16px';
   box.onclick = (e) => { if (e.target === box) box.remove(); };
   const items = [];
-  if (mine) items.push(['🗑', t('c_del_post'), `delPost('${pid}');document.body.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()})`]);
-  items.push(['⚠️', t('report'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});reportBox('post','${pid}','${sq((p.body || '').slice(0, 50))}')`]);
-  if (!mine) items.push([isFollowing(p.user_id) ? '✓' : '+', isFollowing(p.user_id) ? t('unfollow') : t('follow'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});toggleFollow('${p.user_id}')`]);
-  if (!mine) items.push(['🚫', t('c_block'), `document.querySelectorAll('div').forEach(d=>{if(d.style.zIndex==='150')d.remove()});blockUser('${p.user_id}')`]);
+  if (mine) items.push(['🗑', t('c_del_post'), `closePostMenu();delPost('${pid}')`]);
+  items.push(['⚠️', t('report'), `closePostMenu();reportBox('post','${pid}','${sq((p.body || '').slice(0, 50))}')`]);
+  if (!mine) items.push([isFollowing(p.user_id) ? '✓' : '+', isFollowing(p.user_id) ? t('unfollow') : t('follow'), `closePostMenu();toggleFollow('${p.user_id}')`]);
+  if (!mine) items.push(['🚫', t('c_block'), `closePostMenu();blockUser('${p.user_id}')`]);
   if (D.isAdmin) {
-    items.push(['👁', t('c_hide'), `adminHide('post','${pid}')`]);
-    items.push(['⛔', t('c_ban'), `adminBan('${p.user_id}','${sq((p.profiles || {}).name || '')}')`]);
+    items.push(['📌', p.pinned ? (D.lang === 'ar' ? 'شيل التثبيت' : 'Unpin post') : (D.lang === 'ar' ? 'ثبّت البوست' : 'Pin post'), `closePostMenu();adminPin('${pid}',${p.pinned ? 'false' : 'true'})`]);
+    items.push(['👁', t('c_hide'), `closePostMenu();adminHide('post','${pid}')`]);
+    items.push(['⛔', t('c_ban'), `closePostMenu();adminBan('${p.user_id}','${sq((p.profiles || {}).name || '')}')`]);
   }
   box.innerHTML = '<div style="background:var(--card);border-radius:20px;padding:8px;width:100%;max-width:420px">'
     + items.map(it => '<button class="btn ghost" style="justify-content:flex-start;margin-bottom:6px" onclick="' + it[2] + '">' + it[0] + ' ' + it[1] + '</button>').join('')
