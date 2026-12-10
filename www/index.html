@@ -1211,6 +1211,24 @@ async function loadNotifMsgs() {
   const since = localStorage.getItem('sm_seen') || new Date(Date.now() - 7 * 864e5).toISOString();
   const { data } = await sb.from('messages').select('id,session_id,body,created_at,sender_id').gt('created_at', since).order('created_at', { ascending: false }).limit(30);
   D.notifMsgs = (data || []).filter(m => m.sender_id !== D.user.id);
+  await loadUserMsgs();
+}
+
+/* رسائل الفريق: بتتخزن في user_messages، صاحبها بس اللي يقراها، ومفيش حد غير المالك يبعت */
+async function loadUserMsgs() {
+  if (!D.user) { D.umsgs = []; return; }
+  const { data } = await sb.from('user_messages').select('id,title,body,created_at,read_at').order('created_at', { ascending: false }).limit(50);
+  D.umsgs = data || [];
+}
+async function openUserMsg(id) {
+  const m = (D.umsgs || []).find(x => x.id === id);
+  D.openedMsg = (D.openedMsg === id) ? null : id;
+  if (m && !m.read_at) {
+    const { error } = await sb.rpc('mark_user_message_read', { mid: id });
+    if (!error) m.read_at = new Date().toISOString();
+  }
+  D.ncount = notifItems().length;
+  render();
 }
 
 function viewNew() {
@@ -1386,6 +1404,9 @@ function notifItems() {
     const other = otherOf(x.s) || {};
     out.push({ icon: '💬', t: (D.lang === 'ar' ? 'رسالة من ' : 'Message from ') + (other.name || ''), d: (x.last.body || '').slice(0, 60), at: x.last.created_at, sid: x.s.id });
   });
+  (D.umsgs || []).filter(m => !m.read_at).forEach(m => {
+    out.push({ icon: '📣', t: m.title || (D.lang === 'ar' ? 'رسالة من فريق سلّف' : 'Message from the Sallef team'), d: (m.body || '').slice(0, 90), at: m.created_at, mid: m.id });
+  });
   return out.sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
 }
 async function openNotifs() {
@@ -1394,9 +1415,22 @@ async function openNotifs() {
   localStorage.setItem('sm_seen', new Date().toISOString());
 }
 function viewNotifs() {
-  const items = notifItems();
+  const msgs = D.umsgs || [];
+  const unread = msgs.filter(m => !m.read_at).length;
+  const items = notifItems().filter(i => !i.mid);
+  const msgCards = msgs.map(m => {
+    const open = D.openedMsg === m.id;
+    return `<div class="card" style="padding:12px;${m.read_at ? '' : 'border:1px solid var(--g)'}" onclick="openUserMsg('${m.id}')">
+      <div class="row" style="gap:10px"><div style="font-size:20px">📣</div>
+        <div style="flex:1"><div style="font-weight:800">${esc(m.title || (D.lang === 'ar' ? 'رسالة من فريق سلّف' : 'Message from the Sallef team'))}${m.read_at ? '' : ` <span class="chip" style="background:var(--g);color:#fff;border:0;font-size:10px">${D.lang === 'ar' ? 'جديد' : 'new'}</span>`}</div>
+        <div class="muted" style="font-size:11px">${m.created_at ? fmt(m.created_at) : ''}</div>
+        ${open ? `<div style="margin-top:8px;font-size:14px;line-height:1.9;white-space:pre-wrap">${esc(m.body)}</div>`
+                : `<div class="muted" style="margin-top:6px;font-size:13px">${D.lang === 'ar' ? 'اضغط تقراها' : 'Tap to read'}</div>`}</div></div></div>`;
+  }).join('');
+  const head = msgs.length ? `<div class="muted" style="margin:2px 4px 8px;font-size:12px;font-weight:700">${D.lang === 'ar' ? 'رسائل الفريق' + (unread ? ' · ' + unread + ' جديدة' : '') : 'Team messages' + (unread ? ' · ' + unread + ' new' : '')}</div>` : '';
+  const rest = items.length ? items.map(i => `<div class="card" style="padding:12px"><div class="row"><div style="font-size:20px">${i.icon}</div><div style="flex:1"><div style="font-weight:700">${esc(i.t)}</div><div class="muted">${esc(i.d || '')}</div></div><div class="muted" style="font-size:11px">${i.at ? fmt(i.at) : ''}</div></div></div>`).join('') : '';
   return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('notifs')}</h1><span style="width:60px"></span></div>
-    ${items.length ? items.map(i => `<div class="card" style="padding:12px"><div class="row"><div style="font-size:20px">${i.icon}</div><div style="flex:1"><div style="font-weight:700">${esc(i.t)}</div><div class="muted">${esc(i.d || '')}</div></div><div class="muted" style="font-size:11px">${i.at ? fmt(i.at) : ''}</div></div></div>`).join('') : `<div class="empty">${t('no_notifs')}</div>`}`;
+    ${head}${msgCards}${rest}${(msgs.length || items.length) ? '' : `<div class="empty">${t('no_notifs')}</div>`}`;
 }
 async function setSchedule(id, val) {
   if (!val) return;
@@ -1710,7 +1744,7 @@ function viewUserScreen() {
       <div style="font-weight:900;font-size:18px">${esc(p.name || '')}${badgeHTML(p)}</div>
       <div class="stars" style="margin-top:4px">${stars(p.rating)} ${p.rating ? Number(p.rating).toFixed(1) : ''}</div>
       ${p.bio ? `<div class="muted" style="margin-top:8px;line-height:1.6">${esc(p.bio)}</div>` : ''}
-      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">${followBtn(p.id, true)}<button class="btn ghost sm" onclick="reportBox('user','${p.id}','${sq(p.name || '')}')">⚠ ${t('report')}</button></div>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${followBtn(p.id, true)}<button class="btn ghost sm" onclick="reportBox('user','${p.id}','${sq(p.name || '')}')">⚠ ${t('report')}</button>${D.isAdmin ? `<button class="btn sm" onclick="composeMsg('${p.id}','${sq(p.name || '')}')">📣 ${D.lang === 'ar' ? 'ابعت رسالة' : 'Message'}</button>` : ''}</div>
     </div>
     ${teach ? `<div class="card"><h2>${t('teach')}</h2>${teach}</div>` : ''}
     ${offers ? `<div style="padding:0 4px"><div class="muted" style="margin:8px 16px">${D.lang === 'ar' ? 'عروضه' : 'Their offers'}</div>${offers}</div>` : `<div class="empty">${D.lang === 'ar' ? 'مفيش عروض حالياً.' : 'No offers yet.'}</div>`}`;
@@ -2286,7 +2320,7 @@ function render() {
   }
   let body = '';
   const map = { home: viewHome, new: viewNew, sessions: viewSessions, chat: viewChat, wallet: viewWallet,
-                profile: viewProfile, edit: viewEdit, settings: viewSettings, terms: viewTerms, rate: viewRate, support: viewSupport, offer: viewOffer, notifs: viewNotifs, community: viewCommunity, post: viewPost, reports: viewReports, inbox: viewInbox, user: viewUserScreen, privacy: viewPrivacy };
+                profile: viewProfile, edit: viewEdit, settings: viewSettings, terms: viewTerms, rate: viewRate, support: viewSupport, offer: viewOffer, notifs: viewNotifs, community: viewCommunity, post: viewPost, reports: viewReports, inbox: viewInbox, user: viewUserScreen, privacy: viewPrivacy, msg: viewCompose };
   body = (map[D.screen] || viewHome)();
   const tabs = `<div class="tabs">
     ${tabBtn('home', t('home'), '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/>')}
@@ -2495,6 +2529,42 @@ async function searchUsers(q) {
   D.adminUsers = data || []; render();
 }
 
+/* ---------- رسالة من المالك لحساب معيّن: بتتحفظ وبتوصل في جرس المستخدم ---------- */
+function composeMsg(uid, name) {
+  if (!D.isAdmin) return;
+  D.msgTo = { id: uid, name: name || '' };
+  D.msgTitle = ''; D.msgBody = '';
+  D.screen = 'msg'; render();
+}
+function viewCompose() {
+  if (!D.isAdmin || !D.msgTo) return `<div class="empty">—</div>`;
+  const nm = D.msgTo.name || (D.lang === 'ar' ? 'الحساب' : 'this account');
+  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='owner';D.ownerTab='accounts';render()">${t('back')}</button><h1>${D.lang === 'ar' ? 'رسالة للحساب' : 'Message a user'}</h1><span style="width:60px"></span></div>
+  <div class="card">
+    <div class="muted" style="font-size:13px;margin-bottom:10px">${D.lang === 'ar' ? 'الرسالة بتوصل في جرس ' + esc(nm) + ' وبتبان غير مقروءة لحد ما يفتحها.' : 'It lands in ' + esc(nm) + "'s bell, unread until they open it."}</div>
+    <div class="fld"><label>${D.lang === 'ar' ? 'العنوان (اختياري)' : 'Title (optional)'}</label><input class="inp" id="m_title" maxlength="120" value="${esc(D.msgTitle || '')}" placeholder="${D.lang === 'ar' ? 'مثال: بخصوص حسابك' : 'e.g. About your account'}"></div>
+    <div class="fld"><label>${D.lang === 'ar' ? 'الرسالة' : 'Message'}</label><textarea class="inp" id="m_body" rows="5" maxlength="2000" placeholder="${D.lang === 'ar' ? 'اكتب رسالتك…' : 'Write your message…'}">${esc(D.msgBody || '')}</textarea></div>
+    <button class="btn" id="m_send" onclick="sendUserMsg()">${D.lang === 'ar' ? 'ابعت الرسالة' : 'Send message'}</button>
+  </div>`;
+}
+async function sendUserMsg() {
+  if (!D.isAdmin || !D.msgTo) return;
+  const title = ((document.getElementById('m_title') || {}).value || '').trim();
+  const body = ((document.getElementById('m_body') || {}).value || '').trim();
+  if (!body) return toast(D.lang === 'ar' ? 'اكتب الرسالة الأول.' : 'Write the message first.', true);
+  const btn = document.getElementById('m_send');
+  if (btn) { btn.disabled = true; btn.textContent = D.lang === 'ar' ? 'بيبعت…' : 'Sending…'; }
+  const { error } = await sb.rpc('admin_send_user_message', { target: D.msgTo.id, body: body, title: title || null });
+  if (error) {
+    if (btn) { btn.disabled = false; btn.textContent = D.lang === 'ar' ? 'ابعت الرسالة' : 'Send message'; }
+    return toast(errMsg(error), true);
+  }
+  const nm = D.msgTo.name || '';
+  D.msgSent = nm;
+  D.screen = 'owner'; D.ownerTab = 'accounts'; D.msgTo = null; render();
+  toast(D.lang === 'ar' ? 'الرسالة اتحفظت ووصلت في جرس ' + nm + '.' : 'Saved and delivered to ' + nm + "'s bell.");
+}
+
 async function adminDeleteUser(uid, name) {
   if (!confirm(t('o_del_acc_q') + '\n' + (name || ''))) return;
   const { error } = await sb.rpc('admin_delete_user', { target: uid });
@@ -2701,12 +2771,14 @@ function viewOwner() {
     }).join('') : `<div class="empty">${D.lang === 'ar' ? 'مفيش رسايل دعم.' : 'No support messages.'}</div>`;
   } else {
     const list = D.adminUsers || [];
-    body = `<div class="card"><input class="inp" id="u_q" placeholder="${t('o_search')}" onkeydown="if(event.key==='Enter')searchUsers(this.value)">
+    body = `<div class="card"><input class="inp" id="u_q" placeholder="${D.lang === 'ar' ? 'اسم أو إيميل' : 'Name or email'}" onkeydown="if(event.key==='Enter')searchUsers(this.value)">
         <button class="btn sm" onclick="searchUsers(document.getElementById('u_q').value)">${t('o_search')}</button></div>`
       + (list.length ? list.map(u => `<div class="card" style="padding:12px"><div class="row" style="gap:10px">${avatarHTML(u)}
           <div style="flex:1"><div style="font-weight:800">${esc(u.name || '')}${badgeHTML(u)}</div>
-          <div class="muted" style="font-size:12px">${esc(u.city || '')}${u.banned ? ' · ' + (D.lang === 'ar' ? 'موقوف' : 'banned') : ''}${u.verify_status === 'pending' ? ' · ' + t('ver_pending') : ''}</div></div></div>
+          <div class="muted" style="font-size:12px">${esc(u.city || '')}${u.banned ? ' · ' + (D.lang === 'ar' ? 'موقوف' : 'banned') : ''}${u.verify_status === 'pending' ? ' · ' + t('ver_pending') : ''}</div>
+          ${u.email ? `<div class="muted" style="font-size:11.5px;direction:ltr;text-align:start;word-break:break-all">${esc(u.email)}</div>` : ''}</div></div>
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn sm" onclick="composeMsg('${u.id}','${sq(u.name || '')}')">📣 ${D.lang === 'ar' ? 'ابعت رسالة' : 'Message'}</button>
             ${u.banned ? `<button class="btn sm" onclick="adminUnban('${u.id}')">${t('c_unban')}</button>` : `<button class="btn sm red" onclick="adminBan('${u.id}','')">${t('c_ban')}</button>`}
             ${u.verified ? `<button class="btn sm ghost" onclick="adminVerify('${u.id}',false)">${D.lang === 'ar' ? 'شيل التوثيق' : 'Remove badge'}</button>` : `<button class="btn sm ghost" onclick="adminVerify('${u.id}',true)">${t('o_approve')}</button>`}
             <button class="btn sm ghost" onclick="D.screen='user';viewUser('${u.id}')">${t('c_view')}</button>
