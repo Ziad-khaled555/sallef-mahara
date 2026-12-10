@@ -1215,11 +1215,13 @@ async function loadNotifMsgs() {
 }
 
 /* رسائل الفريق: بتتخزن في user_messages، صاحبها بس اللي يقراها، ومفيش حد غير المالك يبعت */
+const WA_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:0 0 auto"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.7-6c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.4-.3z"/></svg>';
 async function loadUserMsgs() {
   if (!D.user) { D.umsgs = []; return; }
-  const { data } = await sb.from('user_messages').select('id,title,body,created_at,read_at').order('created_at', { ascending: false }).limit(50);
+  const { data } = await sb.from('user_messages').select('id,title,body,created_at,read_at,link_url,link_label').order('created_at', { ascending: false }).limit(50);
   D.umsgs = data || [];
 }
+const WA_STYLE = `<style>.walink{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#25D366;color:#fff !important;font-weight:800;font-size:13px;padding:9px 15px;border-radius:10px;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.12)}.walink:active{filter:brightness(.94)}</style>`;
 async function openUserMsg(id) {
   const m = (D.umsgs || []).find(x => x.id === id);
   D.openedMsg = (D.openedMsg === id) ? null : id;
@@ -1425,11 +1427,12 @@ function viewNotifs() {
         <div style="flex:1"><div style="font-weight:800">${esc(m.title || (D.lang === 'ar' ? 'رسالة من فريق سلّف' : 'Message from the Sallef team'))}${m.read_at ? '' : ` <span class="chip" style="background:var(--g);color:#fff;border:0;font-size:10px">${D.lang === 'ar' ? 'جديد' : 'new'}</span>`}</div>
         <div class="muted" style="font-size:11px">${m.created_at ? fmt(m.created_at) : ''}</div>
         ${open ? `<div style="margin-top:8px;font-size:14px;line-height:1.9;white-space:pre-wrap">${esc(m.body)}</div>`
-                : `<div style="margin-top:6px;font-size:13px;line-height:1.8;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(m.body)}</div>`}</div></div></div>`;
+                : `<div style="margin-top:6px;font-size:13px;line-height:1.8;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(m.body)}</div>`}
+        ${m.link_url ? `<a class="walink" href="${esc(m.link_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${WA_ICON}${esc(m.link_label || (D.lang === 'ar' ? 'اضغط هنا للانضمام للقناة' : 'Join the channel'))}</a>` : ''}</div></div></div>`;
   }).join('');
   const head = msgs.length ? `<div class="muted" style="margin:2px 4px 8px;font-size:12px;font-weight:700">${D.lang === 'ar' ? 'رسائل الفريق' + (unread ? ' · ' + unread + ' جديدة' : '') : 'Team messages' + (unread ? ' · ' + unread + ' new' : '')}</div>` : '';
   const rest = items.length ? items.map(i => `<div class="card" style="padding:12px"><div class="row"><div style="font-size:20px">${i.icon}</div><div style="flex:1"><div style="font-weight:700">${esc(i.t)}</div><div class="muted">${esc(i.d || '')}</div></div><div class="muted" style="font-size:11px">${i.at ? fmt(i.at) : ''}</div></div></div>`).join('') : '';
-  return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('notifs')}</h1><span style="width:60px"></span></div>
+  return WA_STYLE + `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('notifs')}</h1><span style="width:60px"></span></div>
     ${head}${msgCards}${rest}${(msgs.length || items.length) ? '' : `<div class="empty">${t('no_notifs')}</div>`}`;
 }
 async function setSchedule(id, val) {
@@ -2544,6 +2547,8 @@ function viewCompose() {
     <div class="muted" style="font-size:13px;margin-bottom:10px">${D.lang === 'ar' ? 'الرسالة بتوصل في جرس ' + esc(nm) + ' وبتبان غير مقروءة لحد ما يفتحها.' : 'It lands in ' + esc(nm) + "'s bell, unread until they open it."}</div>
     <div class="fld"><label>${D.lang === 'ar' ? 'العنوان (اختياري)' : 'Title (optional)'}</label><input class="inp" id="m_title" maxlength="120" value="${esc(D.msgTitle || '')}" placeholder="${D.lang === 'ar' ? 'مثال: بخصوص حسابك' : 'e.g. About your account'}"></div>
     <div class="fld"><label>${D.lang === 'ar' ? 'الرسالة' : 'Message'}</label><textarea class="inp" id="m_body" rows="5" maxlength="2000" placeholder="${D.lang === 'ar' ? 'اكتب رسالتك…' : 'Write your message…'}">${esc(D.msgBody || '')}</textarea></div>
+    <div class="fld"><label>${D.lang === 'ar' ? 'لينك الزرار (اختياري)' : 'Button link (optional)'}</label><input class="inp" id="m_link" maxlength="400" dir="ltr" placeholder="https://…"></div>
+    <div class="fld"><label>${D.lang === 'ar' ? 'نص الزرار (اختياري)' : 'Button label (optional)'}</label><input class="inp" id="m_label" maxlength="60" placeholder="${D.lang === 'ar' ? 'انضم للقناة' : 'Join the channel'}"></div>
     <button class="btn" id="m_send" onclick="sendUserMsg()">${D.lang === 'ar' ? 'ابعت الرسالة' : 'Send message'}</button>
   </div>`;
 }
@@ -2554,7 +2559,9 @@ async function sendUserMsg() {
   if (!body) return toast(D.lang === 'ar' ? 'اكتب الرسالة الأول.' : 'Write the message first.', true);
   const btn = document.getElementById('m_send');
   if (btn) { btn.disabled = true; btn.textContent = D.lang === 'ar' ? 'بيبعت…' : 'Sending…'; }
-  const { error } = await sb.rpc('admin_send_user_message', { target: D.msgTo.id, body: body, title: title || null });
+  const link = ((document.getElementById('m_link') || {}).value || '').trim();
+  const label = ((document.getElementById('m_label') || {}).value || '').trim();
+  const { error } = await sb.rpc('admin_send_user_message', { target: D.msgTo.id, body: body, title: title || null, link_url: link || null, link_label: label || null });
   if (error) {
     if (btn) { btn.disabled = false; btn.textContent = D.lang === 'ar' ? 'ابعت الرسالة' : 'Send message'; }
     return toast(errMsg(error), true);
