@@ -392,8 +392,8 @@ function applyTheme() {
 /* ---------- data ---------- */
 async function loadProfile() {
   if (!D.user) return;
-  const { data } = await sb.from('profiles').select('*').eq('id', D.user.id).maybeSingle();
-  D.profile = data;
+  const { data } = await sb.rpc('my_profile');
+  D.profile = data || null;
   if (data) {
     if (data.lang && !localStorage.getItem('sm_lang')) D.lang = data.lang;
     if (data.theme && !localStorage.getItem('sm_theme')) D.theme = data.theme;
@@ -1664,7 +1664,9 @@ async function toggleFollow(uid) {
 async function viewUser(uid) {
   D.screen = 'user'; D.userView = { id: uid, p: null, offers: [] };
   render();
-  const { data } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+  const { data } = await sb.from('profiles')
+    .select('id,name,avatar_url,city,bio,rating,ratings_count,verified,role,taught_mins,teach,learn,is_demo,created_at')
+    .eq('id', uid).maybeSingle();
   const { data: offs } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles!offers_user_id_fkey(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins,role)').eq('user_id', uid).eq('active', true).order('created_at', { ascending: false });
   D.userView = { id: uid, p: data || {}, offers: offs || [] };
   render();
@@ -1822,7 +1824,7 @@ async function loadPost(id) {
 }
 async function loadBanned() {
   if (!D.isAdmin) return;
-  const { data } = await sb.from('profiles').select('id,name,banned,ban_reason,avatar_url,role,verified').eq('banned', true).limit(50);
+  const { data } = await sb.rpc('admin_list_banned');
   D.bannedList = data || [];
 }
 async function loadReports() {
@@ -2407,9 +2409,7 @@ async function ownerTap() {
 
 async function loadVerifyReqs() {
   if (!D.isAdmin) return;
-  const { data } = await sb.from('profiles')
-    .select('id,name,avatar_url,city,bio,verify_note,verify_status,verify_at,created_at,taught_mins')
-    .eq('verify_status', 'pending').order('verify_at', { ascending: true }).limit(50);
+  const { data } = await sb.rpc('admin_verify_requests');
   D.verifyReqs = data || [];
 }
 
@@ -2430,9 +2430,7 @@ async function loadStats() {
 async function searchUsers(q) {
   const term = (q || '').trim();
   if (!term) { D.adminUsers = []; return render(); }
-  const { data, error } = await sb.from('profiles')
-    .select('id,name,city,verified,role,banned,ban_reason,verify_status,created_at,taught_mins')
-    .ilike('name', '%' + term + '%').limit(30);
+  const { data, error } = await sb.rpc('admin_search_users', { q: term });
   if (error) return toast(error.message, true);
   D.adminUsers = data || []; render();
 }
@@ -2484,9 +2482,7 @@ async function ownerEnter(k) {
 
 async function loadDeleted() {
   if (!D.isAdmin) return;
-  const { data, error } = await sb.from('profiles')
-    .select('id,name,avatar_url,deleted_at').not('deleted_at', 'is', null)
-    .order('deleted_at', { ascending: false }).limit(100);
+  const { data, error } = await sb.rpc('admin_deleted_users');
   if (error) { D.deletedUsers = []; return; }
   D.deletedUsers = data || [];
 }
