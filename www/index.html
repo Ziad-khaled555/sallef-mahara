@@ -1425,7 +1425,7 @@ function viewNotifs() {
         <div style="flex:1"><div style="font-weight:800">${esc(m.title || (D.lang === 'ar' ? 'رسالة من فريق سلّف' : 'Message from the Sallef team'))}${m.read_at ? '' : ` <span class="chip" style="background:var(--g);color:#fff;border:0;font-size:10px">${D.lang === 'ar' ? 'جديد' : 'new'}</span>`}</div>
         <div class="muted" style="font-size:11px">${m.created_at ? fmt(m.created_at) : ''}</div>
         ${open ? `<div style="margin-top:8px;font-size:14px;line-height:1.9;white-space:pre-wrap">${esc(m.body)}</div>`
-                : `<div class="muted" style="margin-top:6px;font-size:13px">${D.lang === 'ar' ? 'اضغط تقراها' : 'Tap to read'}</div>`}</div></div></div>`;
+                : `<div style="margin-top:6px;font-size:13px;line-height:1.8;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(m.body)}</div>`}</div></div></div>`;
   }).join('');
   const head = msgs.length ? `<div class="muted" style="margin:2px 4px 8px;font-size:12px;font-weight:700">${D.lang === 'ar' ? 'رسائل الفريق' + (unread ? ' · ' + unread + ' جديدة' : '') : 'Team messages' + (unread ? ' · ' + unread + ' new' : '')}</div>` : '';
   const rest = items.length ? items.map(i => `<div class="card" style="padding:12px"><div class="row"><div style="font-size:20px">${i.icon}</div><div style="flex:1"><div style="font-weight:700">${esc(i.t)}</div><div class="muted">${esc(i.d || '')}</div></div><div class="muted" style="font-size:11px">${i.at ? fmt(i.at) : ''}</div></div></div>`).join('') : '';
