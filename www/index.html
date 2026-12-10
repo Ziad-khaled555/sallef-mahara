@@ -2397,7 +2397,7 @@ async function startSession(session) {
   window.__sm.readyMs = Math.round(performance.now());
 }
 async function hydrate() {
-  await Promise.all([loadProfile(), loadBlocks(), loadFollows(), loadAdmin()]);
+  await Promise.all([loadProfile(), loadBlocks(), loadFollows(), loadAdmin(), loadUserMsgs()]);
   if (!D.profile) {
     await sb.from('profiles').insert({ id: D.user.id, name: (D.user.user_metadata && D.user.user_metadata.name) || '' });
     await loadProfile();
