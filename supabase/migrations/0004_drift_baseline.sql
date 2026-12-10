@@ -169,7 +169,10 @@ end $function$;
 -- ---------------------------------------------------------------- auth settings
 -- Set from the dashboard on 2026-12-10 (Authentication -> Rate Limits), not SQL, recorded
 -- here because it is part of the security posture:
---   rate limit for sign-ups and sign-ins: 2 per 5 minutes per IP (24/hour, was 30 per 5 min)
+--   rate limit for sign-ups and sign-ins: 10 per 5 minutes per IP (120/hour, was 30 per 5 min,
+--                                         briefly 2, then relaxed the same day). Supabase has one
+--                                         combined knob for both, so a separate 10-per-hour cap
+--                                         on sign-ups alone is not available from this screen.
 --   rate limit for token verifications:   2 per 5 minutes per IP
 --   rate limit for sending emails:        2 per hour
 --   rate limit for anonymous users:       30 per hour (unused by this app)
