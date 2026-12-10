@@ -917,7 +917,9 @@ function viewHome() {
     <div class="card" style="padding:12px"><div class="between"><h2 style="margin:0">${t('online')}</h2><span class="chip" id="feedcount">${list.length}</span></div>
       <div class="muted" style="margin-top:4px">${t('all_online')}</div></div>
     ${matchSection()}
-    <div id="feed">${!D.offersLoaded ? skelCards(3) : (list.length ? list.map(offerCard).join('') : `<div class="empty">${t('no_results')}</div>`)}</div>`;
+    <div id="feed">${!D.offersLoaded ? skelCards(3) : (list.length ? list.map(offerCard).join('') : `<div class="empty">${D.lang === 'ar' ? 'لسه مفيش معلّمين نزلوا عروضهم. انشر مهارتك وكن أول واحد 👇' : 'No teachers have posted an offer yet. Post your skill and be the first 👇'}<div style="margin-top:12px"><button class="btn sm" onclick="D.screen='publish';render()">${D.lang === 'ar' ? 'انشر مهارة' : 'Publish a skill'}</button></div></div>`)}</div>
+    <div class="card" style="padding:12px;margin-top:14px"><div class="between"><h2 style="margin:0">${D.lang === 'ar' ? 'بوستات المجتمع' : 'Community posts'}</h2><button class="btn sm ghost" onclick="go('community')">${D.lang === 'ar' ? 'شوف الكل' : 'See all'}</button></div></div>
+    <div id="home_posts">${!D.postsLoaded ? skelCards(2) : ((D.posts || []).slice(0, 3).map(postCard).join('') || `<div class="empty">${D.lang === 'ar' ? 'لسه مفيش بوستات. ابدأ انت الأول 👋' : 'No posts yet. Start the first one 👋'}<div style="margin-top:12px"><button class="btn sm" onclick="go('community')">${D.lang === 'ar' ? 'اكتب بوست' : 'Write a post'}</button></div></div>`)}</div>`;
 }
 
 function viewWallet() {
@@ -2272,7 +2274,8 @@ function tabBtn(k, label, path) {
   const on = D.screen === k;
   return `<button class="tab ${on?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>${label}</button>`;
 }
-function go(k) { D.screen = k; try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } if (k === 'inbox') { loadInbox().then(render); } else if (k === 'community') { loadPosts().then(render); } else if (k === 'sessions') loadSessions().then(render); else if (k === 'wallet') loadCredits().then(render); else render(); }
+function go(k) {
+  if ((k === 'home' || k === 'community') && !D.postsLoaded) loadPosts(); D.screen = k; try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } if (k === 'inbox') { loadInbox().then(render); } else if (k === 'community') { loadPosts().then(render); } else if (k === 'sessions') loadSessions().then(render); else if (k === 'wallet') loadCredits().then(render); else render(); }
 
 /* ---------- helpers for inputs ---------- */
 function togglePw(id, btn) {
