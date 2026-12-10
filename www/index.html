@@ -224,8 +224,11 @@ function avFallback(img) {
   if (img.parentNode) img.parentNode.replaceChild(d, img);
 }
 function badgeHTML(p) {
-  if (!p || !p.verified) return '';
-  return `<span class="chip" style="background:var(--g);color:#fff;font-size:11px;padding:3px 8px;margin-inline-start:6px">✓ ${t('verified')}</span>`;
+  if (!p) return '';
+  let out = '';
+  if (p.role === 'owner') out += `<span class="chip" style="background:linear-gradient(135deg,#d4a017,#f5d76e);color:#4a3200;font-size:11px;padding:3px 8px;margin-inline-start:6px;font-weight:800">${D.lang === 'ar' ? 'المالك' : 'Owner'}</span>`;
+  if (p.verified) out += `<span class="chip" style="background:var(--g);color:#fff;font-size:11px;padding:3px 8px;margin-inline-start:6px">✓ ${t('verified')}</span>`;
+  return out;
 }
 function shareOffer(id) {
   const o = D.offers.find(x => x.id === id); if (!o) return;
@@ -398,14 +401,14 @@ async function loadProfile() {
 }
 async function loadOffers() {
   const { data } = await sb.from('offers')
-    .select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)')
+    .select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins,role)')
     .eq('active', true).order('created_at', { ascending: false }).limit(60);
   D.offers = (data || []).filter(o => !isBlk(o.user_id)); D.offersLoaded = true;
 }
 async function loadSessions() {
   if (!D.user) return;
   const { data } = await sb.from('sessions')
-    .select('*,teacher:profiles!sessions_teacher_id_fkey(name,rating,avatar_url,verified),learner:profiles!sessions_learner_id_fkey(name,rating,avatar_url,verified)')
+    .select('*,teacher:profiles!sessions_teacher_id_fkey(name,rating,avatar_url,verified,role),learner:profiles!sessions_learner_id_fkey(name,rating,avatar_url,verified,role)')
     .or(`teacher_id.eq.${D.user.id},learner_id.eq.${D.user.id}`)
     .order('created_at', { ascending: false });
   D.sessions = data || []; D.sessionsLoaded = true;
@@ -657,7 +660,7 @@ async function postOffer() {
   await loadProfile(); await loadOffers();
   const oid = new URLSearchParams(location.search).get('offer');
   if (oid) {
-    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('id', oid).maybeSingle();
+    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins,role)').eq('id', oid).maybeSingle();
     if (data) { D.shared = data; D.screen = 'offer'; render(); return; }
   }
   D.screen = 'home'; render();
@@ -1610,7 +1613,7 @@ async function loadMatches() {
   const canTeach = (me.teach || []).filter(Boolean);
   if (!want.length && !canTeach.length) return;
   const { data } = await sb.from('profiles')
-    .select('id,name,avatar_url,rating,ratings_count,teach,learn,city,verified')
+    .select('id,name,avatar_url,rating,ratings_count,teach,learn,city,verified,role')
     .neq('id', D.user.id).limit(200);
   const rows = data || [];
   const out = [];
@@ -1663,7 +1666,7 @@ async function viewUser(uid) {
   D.screen = 'user'; D.userView = { id: uid, p: null, offers: [] };
   render();
   const { data } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
-  const { data: offs } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles!offers_user_id_fkey(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('user_id', uid).eq('active', true).order('created_at', { ascending: false });
+  const { data: offs } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles!offers_user_id_fkey(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins,role)').eq('user_id', uid).eq('active', true).order('created_at', { ascending: false });
   D.userView = { id: uid, p: data || {}, offers: offs || [] };
   render();
 }
@@ -1800,7 +1803,7 @@ async function loadPosts() {
   if (!D.user) return;
   D.feedLimit = D.feedLimit || 10;
   const { data, error } = await sb.from('posts')
-    .select('id,user_id,body,image_url,created_at,hidden,pinned,pinned_at,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id),post_comments(id)')
+    .select('id,user_id,body,image_url,created_at,hidden,pinned,pinned_at,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo,role),post_likes(user_id),post_comments(id)')
     .order('created_at', { ascending: false }).limit(D.feedLimit || 10);
   if (error) console.warn('posts:', error.message);
   D.posts = (data || []).filter(p => !isBlk(p.user_id)).filter(p => p.profiles)   // بوست صاحبه محذوف بيختفي
@@ -1810,17 +1813,17 @@ async function loadPosts() {
 }
 async function loadPost(id) {
   const { data } = await sb.from('posts')
-    .select('id,user_id,body,image_url,created_at,hidden,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id)')
+    .select('id,user_id,body,image_url,created_at,hidden,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo,role),post_likes(user_id)')
     .eq('id', id).maybeSingle();
   D.post = data || null;
   const { data: cs } = await sb.from('post_comments')
-    .select('id,user_id,body,created_at,hidden,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified,is_demo)')
+    .select('id,user_id,body,created_at,hidden,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified,is_demo,role)')
     .eq('post_id', id).order('created_at', { ascending: true }).limit(200);
   D.comments = (cs || []).filter(c => !isBlk(c.user_id));
 }
 async function loadBanned() {
   if (!D.isAdmin) return;
-  const { data } = await sb.from('profiles').select('id,name,banned,ban_reason,avatar_url').eq('banned', true).limit(50);
+  const { data } = await sb.from('profiles').select('id,name,banned,ban_reason,avatar_url,role,verified').eq('banned', true).limit(50);
   D.bannedList = data || [];
 }
 async function loadReports() {
@@ -2011,7 +2014,7 @@ function reportTargetLabel(r) {
 async function loadFeedComments(ids) {
   if (!ids || !ids.length) { D.feedComments = {}; return; }
   const { data } = await sb.from('post_comments')
-    .select('id,post_id,user_id,body,created_at,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified)')
+    .select('id,post_id,user_id,body,created_at,parent_id,profiles!post_comments_user_id_fkey(name,avatar_url,verified,role)')
     .in('post_id', ids).order('created_at', { ascending: false }).limit(400);
   const map = {};
   (data || []).forEach(c => { (map[c.post_id] = map[c.post_id] || []).push(c); });
@@ -2315,7 +2318,7 @@ async function boot() {
   if(qc){ history.replaceState(null,'',location.pathname); openChat(qc); return; }
   const oid = new URLSearchParams(location.search).get('offer');
   if (oid) {
-    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins)').eq('id', oid).maybeSingle();
+    const { data } = await sb.from('offers').select('id,teach_skill,want_skill,body,mins,created_at,user_id,category,profiles(name,rating,ratings_count,is_demo,avatar_url,verified,taught_mins,role)').eq('id', oid).maybeSingle();
     if (data) { D.shared = data; D.screen = 'offer'; render(); return; }
   }
   render();
@@ -2428,7 +2431,7 @@ async function searchUsers(q) {
   const term = (q || '').trim();
   if (!term) { D.adminUsers = []; return render(); }
   const { data, error } = await sb.from('profiles')
-    .select('id,name,city,verified,banned,ban_reason,verify_status,created_at,taught_mins')
+    .select('id,name,city,verified,role,banned,ban_reason,verify_status,created_at,taught_mins')
     .ilike('name', '%' + term + '%').limit(30);
   if (error) return toast(error.message, true);
   D.adminUsers = data || []; render();
@@ -2491,7 +2494,7 @@ async function loadDeleted() {
 async function loadOwnerPosts() {
   if (!D.isAdmin) return;
   const { data, error } = await sb.from('posts')
-    .select('id,user_id,body,created_at,pinned,pinned_at,profiles!posts_user_id_fkey(name)')
+    .select('id,user_id,body,created_at,pinned,pinned_at,profiles!posts_user_id_fkey(name,role)')
     .order('created_at', { ascending: false }).limit(50);
   D.ownerPosts = error ? [] : (data || []);
 }
@@ -2538,7 +2541,7 @@ async function adminHardDelete(uid, name) {
 }
 
 async function loadAdminSupport() {
-  const { data, error } = await sb.from('support_messages').select('id,user_id,body,admin_reply,replied_at,status,created_at,profiles(name)').order('created_at', { ascending: false }).limit(100);
+  const { data, error } = await sb.from('support_messages').select('id,user_id,body,admin_reply,replied_at,status,created_at,profiles(name,role)').order('created_at', { ascending: false }).limit(100);
   if (error) { toast(error.message, true); D.adminSupport = []; D.supOpen = 0; return; }
   D.adminSupport = data || [];
   D.supOpen = D.adminSupport.filter(r => !r.admin_reply).length;
