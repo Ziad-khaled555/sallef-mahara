@@ -203,7 +203,7 @@ const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
 
 const D = {
   user: null, profile: null, offers: [], sessions: [], msgs: [], credits: [], certs: [], support: [], q: '', cat: 'all', shared: null, notifMsgs: [], reminder: null, ncount: 0, push: 'off', pushMsg: '', newMins: 60, replyTo: null, posts: [], post: null, comments: [], reports: [], bannedList: [], blocked: [], isAdmin: false, postImg: null, inbox: [], unreadTotal: 0, sessFilter: 'all', sessionsLoaded: false, creditsLoaded: false, feedComments: {}, feedLimit: 10, postsLoaded: false, following: [], userView: null, feedFilter: 'all', otherRead: null, peerTyping: false, typingCh: null,
-  matches: [], screen: 'home', sessionId: null, loading: true, authMsg: '', verEmail: localStorage.getItem('sm_ver_email') || '', verCd: 0,
+  matches: [], screen: 'home', sessionId: null, loading: true, booted: false, authMsg: '', verEmail: localStorage.getItem('sm_ver_email') || '', verCd: 0,
   lang: localStorage.getItem('sm_lang') || 'ar',
   theme: localStorage.getItem('sm_theme') || 'light',
 };
@@ -456,6 +456,29 @@ function subscribe() {
   }).subscribe();
 }
 
+/* ---------- أول رسمة: كاش محلي + شاشة تحميل حقيقية ---------- */
+const SM_CACHE = 'sm_first_paint_v1';
+function cacheGet() { try { return JSON.parse(localStorage.getItem(SM_CACHE) || 'null'); } catch (e) { return null; } }
+function cachePut() {
+  try {
+    if (!D.user) return;
+    localStorage.setItem(SM_CACHE, JSON.stringify({ uid: D.user.id, profile: D.profile || null, offers: (D.offers || []).slice(0, 30), at: Date.now() }));
+  } catch (e) {}
+}
+function cacheClear() { try { localStorage.removeItem(SM_CACHE); } catch (e) {} }
+function viewBootLoading(msg) {
+  return `<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg,#F4F7FC)">
+    <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#1466D6,#4C9AFF);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(20,102,214,.28)">
+      <span style="color:#fff;font-size:34px;font-weight:900;line-height:1">س</span></div>
+    <div style="font-size:19px;font-weight:900;color:var(--txt,#0F1B2D)">سلّف مهارة</div>
+    <div style="display:flex;gap:6px;margin-top:2px">
+      <span style="width:8px;height:8px;border-radius:50%;background:#1466D6;animation:bsPulse 1s infinite ease-in-out"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:#4C9AFF;animation:bsPulse 1s infinite ease-in-out .18s"></span>
+      <span style="width:8px;height:8px;border-radius:50%;background:#9CC4FF;animation:bsPulse 1s infinite ease-in-out .36s"></span></div>
+    ${msg ? `<div style="margin-top:6px;font-size:13px;color:var(--mut,#63748F);font-weight:700">${esc(msg)}</div>` : ''}
+  </div>`;
+}
+
 /* ---------- auth ---------- */
 function pwChecks(pw) {
   return {
@@ -527,6 +550,7 @@ async function googleBack(u) {
   if (err) { closeB(); D.authMsg = ''; render(); return toast((D.lang === 'ar' ? 'جوجل رجّع خطأ: ' : 'Google returned an error: ') + err, true); }
   if (code) {
     var isReset = u.indexOf('reset') >= 0 || p.get('type') === 'recovery';
+    if (!isReset) { D.authMsg = 'signin'; render(); }
     try {
       var r = await sb.auth.exchangeCodeForSession(code);
       if (r && r.error) throw r.error;
@@ -538,6 +562,9 @@ async function googleBack(u) {
     }
     closeB();
     if (isReset) { D.recover = true; D.screen = 'reset'; render(); return; }
+    var gs = null;
+    try { var gd = await sb.auth.getSession(); gs = (gd && gd.data && gd.data.session) || null; } catch (_) {}
+    if (gs) { await startSession(gs); return; }
     await boot(); return;
   }
   closeB(); D.authMsg = ''; render();
@@ -553,7 +580,7 @@ async function doLogin() {
   if (error) { D.authMsg = ''; render(); return fieldErr('a_pass', errMsg(error)); }
   D.authMsg = ''; await boot();
 }
-async function doLogout() { await sb.auth.signOut(); D.user = null; D.profile = null; D.screen = 'home'; render(); }
+async function doLogout() { await sb.auth.signOut(); D.user = null; D.profile = null; D.screen = 'home'; D.booted = true; cacheClear(); render(); }
 
 /* ---------- email verification code ---------- */
 function otpCode() {
@@ -2252,7 +2279,11 @@ function render() {
   try{ const bs=document.getElementById('boot_splash'); if(bs){ bs.style.transition='opacity .25s'; bs.style.opacity='0'; setTimeout(function(){ try{ bs.remove(); }catch(e){ bs.style.display='none'; } },260); } }catch(e){}
   applyTheme();
   const app = $('#app');
-  if (!D.user) { app.innerHTML = viewAuth(); return; }
+  if (!D.user) {
+    if (!D.booted) { app.innerHTML = viewBootLoading(D.lang === 'ar' ? 'بنجهّز حسابك…' : 'Restoring your session…'); return; }
+    if (D.authMsg === 'signin') { app.innerHTML = viewBootLoading(D.lang === 'ar' ? 'بنكمّل الدخول من جوجل…' : 'Finishing Google sign-in…'); return; }
+    app.innerHTML = viewAuth(); return;
+  }
   let body = '';
   const map = { home: viewHome, new: viewNew, sessions: viewSessions, chat: viewChat, wallet: viewWallet,
                 profile: viewProfile, edit: viewEdit, settings: viewSettings, terms: viewTerms, rate: viewRate, support: viewSupport, offer: viewOffer, notifs: viewNotifs, community: viewCommunity, post: viewPost, reports: viewReports, inbox: viewInbox, user: viewUserScreen, privacy: viewPrivacy };
@@ -2298,22 +2329,51 @@ if (!navigator.onLine) offline();
 $('#callclose').onclick = () => { $('#call').classList.remove('show'); $('#callframe').innerHTML = ''; };
 
 /* ---------- boot ---------- */
+/* الدخول بيتقرا من التخزين المحلي على طول، والتطبيق بيرسم قبل أي طلب نت،
+   وبعدين البيانات بتتكمل في الخلفية. مفيش شاشة دخول بتظهر لحد مسجل. */
+window.__sm = window.__sm || {};
 async function boot() {
-  const { data } = await sb.auth.getSession();
-  D.user = data.session ? data.session.user : null;
-  if (!D.user) { D.loading = false; if (CFG.emailCode && D.verEmail) D.authMsg = 'verify'; render(); if (D.authMsg === 'verify') startVerCd(D.verCd > 0 ? D.verCd : 0); return; }
-  await loadProfile();
+  if (D._booting) return;
+  D._booting = true;
+  try {
+    let session = null;
+    try { const { data } = await sb.auth.getSession(); session = (data && data.session) || null; } catch (e) {}
+    window.__sm.sessionMs = Math.round(performance.now());
+    if (!session) {
+      D.user = null; D.profile = null; D.booted = true; D.loading = false; cacheClear();
+      if (CFG.emailCode && D.verEmail) D.authMsg = 'verify';
+      render();
+      if (D.authMsg === 'verify') startVerCd(D.verCd > 0 ? D.verCd : 0);
+      return;
+    }
+    await startSession(session);
+  } finally { D._booting = false; }
+}
+async function startSession(session) {
+  D.user = session.user; D.booted = true; D.loading = false; D.authMsg = '';
+  const c = cacheGet();
+  if (c && c.uid === D.user.id) {
+    if (c.profile) D.profile = c.profile;
+    if (c.offers && c.offers.length) { D.offers = c.offers; D.offersLoaded = true; }
+  }
+  render();
+  window.__sm.paintMs = Math.round(performance.now());
+  subscribe();
+  try { await hydrate(); } catch (e) { console.warn('hydrate:', e && e.message); }
+  window.__sm.readyMs = Math.round(performance.now());
+}
+async function hydrate() {
+  await Promise.all([loadProfile(), loadBlocks(), loadFollows(), loadAdmin()]);
   if (!D.profile) {
     await sb.from('profiles').insert({ id: D.user.id, name: (D.user.user_metadata && D.user.user_metadata.name) || '' });
     await loadProfile();
   }
-  await loadBlocks();
-  await Promise.all([loadAdmin(), loadFollows(), loadPosts()]);
-  await loadMatches();
-  await refreshAll();
+  render();
+  await Promise.all([loadPosts(), loadMatches()]);
+  await Promise.all([loadOffers(), loadSessions(), loadCredits(), loadCerts()]);
   await loadInbox();
   render();
-  subscribe();
+  cachePut();
   pushState().then((st)=>{ D.push=st; if(st==='on'){ ensurePushSub(); } if(D.screen==='settings') render(); });
   const qp=new URLSearchParams(location.search);
   const qc=qp.get('chat');
@@ -2945,7 +3005,7 @@ if (/type=recovery/.test(location.hash || '') || /type=recovery/.test(location.s
 try {
   sb.auth.onAuthStateChange((evt) => {
     if (evt === 'PASSWORD_RECOVERY') { D.recover = true; D.screen = 'reset'; render(); }
-    if (evt === 'SIGNED_IN' && !D.user) { setTimeout(function(){ try { boot(); } catch(e){} }, 60); }
+    if (evt === 'SIGNED_IN' && !D.user) { setTimeout(function(){ try { if (!D.user && !D._booting) boot(); } catch(e){} }, 60); }
   });
 } catch (e) {}
 
