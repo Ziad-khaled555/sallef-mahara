@@ -1145,24 +1145,24 @@ function viewPrivacy() {
 }
 
 function viewTerms() {
-  const ar = `<div style="font-weight:800;margin-bottom:6px">شروط الاستخدام — مسودة</div>
+  const ar = `<div style="font-weight:800;margin-bottom:6px">شروط الاستخدام</div>
     <div class="muted" style="line-height:1.9;font-size:13px">
-    <b>مسودة للمراجعة:</b> النص ده مبدئي ولازم يراجعه محامي قبل الإطلاق الرسمي.<br><br>
     ١) كل الجلسات أونلاين ١٠٠٪ على ميتنج أو زووم. ممنوع أي لقاء شخصي أو في مكان عام.<br>
     ٢) ممنوع تحويل فلوس أو الاتفاق على أي تعامل مالي بين المستخدمين. التطبيق مبني على تبادل الوقت فقط.<br>
     ٣) التطبيق لا يتحمل أي مسؤولية عن أي تعامل شخصي يحدث خارج التطبيق.<br>
     ٤) يحق لإدارة التطبيق إيقاف أو إغلاق أي حساب يخالف الشروط.<br>
     ٥) التقييمات لازم تكون صادقة، وأي تقييم مزيف يعرّض الحساب للإيقاف.<br>
-    ٦) بإنشاء حساب، أنت موافق على الشروط دي.</div>`;
-  const en = `<div style="font-weight:800;margin-bottom:6px">Terms of use — draft</div>
+    ٦) بإنشاء حساب، أنت موافق على الشروط دي.<br>
+    ٧) أي سؤال عن الشروط أو عن حسابك: <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a></div>`;
+  const en = `<div style="font-weight:800;margin-bottom:6px">Terms of use</div>
     <div class="muted" style="line-height:1.9;font-size:13px">
-    <b>Draft for review:</b> this text is a starting point and should be reviewed by a lawyer before public launch.<br><br>
     1) All sessions are 100% online, on Meet or Zoom. No in-person meetups or public-place meetings.<br>
     2) Sending money or arranging any paid deal between users is forbidden. The app runs on time exchange only.<br>
     3) The app takes no responsibility for any personal dealings that happen outside it.<br>
     4) Accounts can be suspended or closed for breaking these terms.<br>
     5) Ratings must be honest; fake ratings can get an account suspended.<br>
-    6) By creating an account you agree to these terms.</div>`;
+    6) By creating an account you agree to these terms.<br>
+    7) Any question about these terms or your account: <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a></div>`;
   return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='home';render()">${t('back')}</button><h1>${t('terms')}</h1><span style="width:60px"></span></div>
     <div class="card">${D.lang === 'ar' ? ar : en}</div>`;
 }
@@ -1497,8 +1497,8 @@ const FAQ = [
     ar:'العروض اللي مكتوب جنبها "حساب تجريبي" بيانات تجريبية عشان تشوف شكل التطبيق، مش ناس حقيقيين.',
     en:'Offers marked "demo account" are sample data so you can see how the app looks, not real people.' },
   { id:'terms', kw:['شروط','قوانين','اتفاقيه','اتفاقية','terms','rules','policy'],
-    ar:'شروط الاستخدام في الإعدادات: كل الجلسات أونلاين، ممنوع أي تعامل مالي بين المستخدمين، التطبيق مش مسؤول عن أي اتفاق خارجي، والحسابات اللي تخالف الشروط بتتوقف. الشروط مسودة محتاجة مراجعة قانونية.',
-    en:'Terms are in Settings: all sessions online, no money deals between users, the app is not responsible for outside agreements, and accounts that break the rules can be suspended. The terms are a draft pending legal review.' },
+    ar:'شروط الاستخدام في الإعدادات: كل الجلسات أونلاين، ممنوع أي تعامل مالي بين المستخدمين، التطبيق مش مسؤول عن أي اتفاق خارجي، والحسابات اللي تخالف الشروط بتتوقف.',
+    en:'Terms are in Settings: all sessions online, no money deals between users, the app is not responsible for outside agreements, and accounts that break the rules can be suspended.' },
   { id:'account', kw:['حذف حسابي','حذف الحساب','امسح حسابي','الغاء الحساب','إلغاء الحساب','حذف','delete my account','delete account','delete','remove account'],
     ar:'لو عايز تحذف حسابك، ابعت رسالة للدعم من هنا وهنمسحه.',
     en:'To delete your account, send a message to support here and we will remove it.' }
