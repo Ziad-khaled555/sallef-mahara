@@ -1116,32 +1116,30 @@ async function doDeleteAccount() {
   toast(t('del_acc_done'));
 }
 function viewPrivacy() {
-  const ar = `<div style="font-weight:800;margin-bottom:6px">سياسة الخصوصية — مسودة</div>
+  const ar = `<div style="font-weight:800;margin-bottom:6px">سياسة الخصوصية</div>
     <div class="muted" style="line-height:1.9;font-size:13px">
-    <b>مسودة محتاجة مراجعة محامي.</b> النص ده مكتوب كبداية وبيوضح اللي التطبيق بيعمله فعلاً، ومش بديل عن مراجعة قانونية قبل الإطلاق الرسمي.<br><br>
     <b>1) إيه اللي بنجمعه:</b> الاسم، الإيميل، كلمة السر (متشفرة عندنا ومش بنشوفها)، الصورة اللي تختارها، المدينة اللي تكتبها، المهارات اللي بتعلمها واللي عايز تتعلمها، ورسايل الشات والبوستات والتعليقات اللي بتكتبها.<br><br>
     <b>2) ليه بنجمعه:</b> عشان تعمل حساب، وتلاقي ناس تناسبك، وتحجز جلسات، وتتكلم مع اللي بتتعلم أو بتعلم معاهم. مفيش استخدام تاني.<br><br>
     <b>3) مين بيشوف إيه:</b> بياناتك الأساسية (الاسم، الصورة، المهارات، التقييم) ظاهرة لباقي المستخدمين. الإيميل بتاعك مش ظاهر لحد. الشات بينك وبين الطرف التاني بس، وفريق الإدارة بيقدر يشوف الشات لو فيه بلاغ أو شكوى أمان.<br><br>
     <b>4) مفيش بيع بيانات:</b> إحنا مش بنبيع بياناتك ومش بنشاركها مع معلنين.<br><br>
     <b>5) الجلسات أونلاين بس:</b> كل الجلسات بتحصل أونلاين على ميتنج أو زووم، ومفيش أي لقاءات على الأرض.<br><br>
     <b>6) مدة الاحتفاظ:</b> بياناتك بتفضل لحد ما تمسح حسابك. لما تمسح الحساب، بنمسح البروفايل والعروض والبوستات والتعليقات والشات والملفات المرفوعة بتاعتك نهائياً.<br><br>
-    <b>7) حقوقك:</b> تقدر تعدّل بياناتك في أي وقت، وتقدر تمسح حسابك من الإعدادات. لو عندك سؤال عن بياناتك، كلّم الدعم من جوه التطبيق.<br><br>
+    <b>7) حقوقك:</b> تقدر تعدّل بياناتك في أي وقت، وتقدر تمسح حسابك من جوه التطبيق (الإعدادات ← حذف الحساب) أو بالتواصل معانا على <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a>. لو عندك سؤال عن بياناتك، كلّمنا على نفس الإيميل.<br><br>
     <b>8) الأمان:</b> بنستخدم تشفير في النقل، وصلاحيات على مستوى الداتابيز تمنع أي حد يشوف أو يعدّل حاجة مش بتاعته.<br><br>
     <b>9) التغييرات:</b> لو غيّرنا السياسة هنقولك جوه التطبيق.<br><br>
-    <b>10) التواصل:</b> الدعم من جوه التطبيق (شاشة الدعم) — مفيش إيميل شخصي منشور.</div>`;
-  const en = `<div style="font-weight:800;margin-bottom:6px">Privacy Policy — draft</div>
+    <b>10) التواصل:</b> الدعم من جوه التطبيق (شاشة الدعم)، أو على <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a>.</div>`;
+  const en = `<div style="font-weight:800;margin-bottom:6px">Privacy Policy</div>
     <div class="muted" style="line-height:1.9;font-size:13px">
-    <b>Draft, needs a lawyer's review.</b> This text is a starting point that describes what the app actually does. It is not a substitute for legal review before launch.<br><br>
     <b>1) What we collect:</b> your name, email, password (stored hashed, we never see it), the picture you choose, the city you type, the skills you teach and want to learn, and the chat messages, posts and comments you write.<br><br>
     <b>2) Why:</b> to create your account, suggest people who match you, book sessions, and let you talk to the people you learn from or teach. Nothing else.<br><br>
     <b>3) Who sees what:</b> your basic profile (name, picture, skills, rating) is visible to other users. Your email is not shown to anyone. Chats are only between the two people in them; admins can see a chat if there is a report or a safety complaint.<br><br>
     <b>4) No selling:</b> we do not sell your data and we do not share it with advertisers.<br><br>
     <b>5) Online only:</b> all sessions happen online on Meet or Zoom. There are no in-person meetings.<br><br>
     <b>6) Retention:</b> your data stays until you delete your account. Deleting removes your profile, offers, posts, comments, chats and uploaded files.<br><br>
-    <b>7) Your rights:</b> edit your data any time, and delete your account from Settings. For any data question, use the in-app support.<br><br>
+    <b>7) Your rights:</b> edit your data any time, and delete your account from inside the app (Settings → Delete account) or by contacting us at <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a>. For any data question, write to the same email.<br><br>
     <b>8) Security:</b> encrypted in transit, and database-level permissions stop anyone from reading or changing data that is not theirs.<br><br>
     <b>9) Changes:</b> if the policy changes we will tell you in the app.<br><br>
-    <b>10) Contact:</b> in-app support only, no personal email is published.</div>`;
+    <b>10) Contact:</b> in-app support, or <a href="mailto:ziadfreaska@gmail.com">ziadfreaska@gmail.com</a>.</div>`;
   return `<div class="hdr"><button class="btn sm ghost" onclick="D.screen='settings';render()">${t('back')}</button><h1>${t('privacy')}</h1><span style="width:60px"></span></div>
     <div class="card">${D.lang === 'ar' ? ar : en}</div>`;
 }
