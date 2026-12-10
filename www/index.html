@@ -852,7 +852,6 @@ const catLabel = (id) => { const c = CATS.find(x => x.id === id) || CATS[CATS.le
 function filteredOffers() {
   const q = (D.q || '').trim().toLowerCase();
   return D.offers.filter(o => {
-    if (D.user && o.user_id === D.user.id) return false;
     if (D.cat && D.cat !== 'all' && (o.category || 'other') !== D.cat) return false;
     if (!q) return true;
     const p = o.profiles || {};
@@ -866,7 +865,7 @@ function offerCard(o) {
       <div class="row">${avatarHTML(p)}
         <div style="flex:1"><div style="font-weight:800">${esc(o.teach_skill)}</div>
           <div class="muted">${esc(p.name || '')}${badgeHTML(p)} ${p.rating ? '· ' + Number(p.rating).toFixed(1) + ' ★' : ''} · ${t('minutes')} ${o.mins}${p.is_demo ? ' · ' + t('demo') : ''}</div></div>
-        <button class="btn sm" style="padding:7px 12px" onclick="event.stopPropagation();requestSession('${o.id}')">${t('request')}</button>
+        ${(D.user && o.user_id === D.user.id) ? `<span class="pill">${t('your_offer')}</span>` : `<button class="btn sm" style="padding:7px 12px" onclick="event.stopPropagation();requestSession('${o.id}')">${t('request')}</button>`}
         <button class="btn sm ghost" onclick="event.stopPropagation();shareOffer('${o.id}')" style="padding:7px 9px">↗</button></div>
       <div style="margin-top:8px"><span class="tag">${catLabel(o.category || 'other')}</span>${o.want_skill ? `<span class="tag">${t('learn')}: ${esc(o.want_skill)}</span>` : ''}</div>
       ${o.body ? `<div class="muted" style="margin-top:4px">${esc(o.body)}</div>` : ''}
