@@ -1800,10 +1800,11 @@ async function loadPosts() {
   if (!D.user) return;
   D.feedLimit = D.feedLimit || 10;
   const { data, error } = await sb.from('posts')
-    .select('id,user_id,body,image_url,created_at,hidden,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id),post_comments(id)')
+    .select('id,user_id,body,image_url,created_at,hidden,pinned,pinned_at,profiles!posts_user_id_fkey(name,avatar_url,verified,is_demo),post_likes(user_id),post_comments(id)')
     .order('created_at', { ascending: false }).limit(D.feedLimit || 10);
   if (error) console.warn('posts:', error.message);
-  D.posts = (data || []).filter(p => !isBlk(p.user_id));
+  D.posts = (data || []).filter(p => !isBlk(p.user_id)).filter(p => p.profiles)   // بوست صاحبه محذوف بيختفي
+    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || new Date(b.created_at) - new Date(a.created_at));
   await loadFeedComments(D.posts.map(p => p.id));
   D.postsLoaded = true;
 }
@@ -2068,6 +2069,8 @@ async function quickComment(pid) {
 }
 function postCard(p) {
   const pr = p.profiles || {};
+  const pinChip = p.pinned ? `<span class="chip" style="background:var(--g);color:#fff;font-size:11px">${D.lang === 'ar' ? '📌 مثبّت' : '📌 Pinned'}</span>` : '';
+  const pinBtn = D.isAdmin ? `<button class="btn sm ghost" onclick="adminPin('${p.id}',${p.pinned ? 'false' : 'true'})">${p.pinned ? (D.lang === 'ar' ? 'شيل التثبيت' : 'Unpin') : (D.lang === 'ar' ? 'ثبّت' : 'Pin')}</button>` : '';
   const likes = (p.post_likes || []).length;
   const liked = (p.post_likes || []).some(l => l.user_id === D.user.id);
   const all = (D.feedComments || {})[p.id] || [];
@@ -2457,16 +2460,66 @@ async function adminDeleteOffer(id) {
 
 function ownerTabBar() {
   const tab = (k, label) => `<button class="btn sm ${D.ownerTab === k ? '' : 'ghost'}" onclick="D.ownerTab='${k}';ownerEnter('${k}')">${label}</button>`;
-  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}${tab('support', (D.lang === 'ar' ? 'الدعم' : 'Support') + ((D.supOpen || 0) ? ' (' + D.supOpen + ')' : ''))}</div>`;
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 12px">${tab('reports', t('o_reports') + ((D.reports || []).filter(r => r.status === 'open').length ? ' (' + (D.reports || []).filter(r => r.status === 'open').length + ')' : ''))}${tab('verify', t('o_verify') + ((D.verifyReqs || []).length ? ' (' + D.verifyReqs.length + ')' : ''))}${tab('stats', t('o_stats'))}${tab('accounts', t('o_accounts'))}${tab('deleted', (D.lang === 'ar' ? 'المحذوفين' : 'Deleted') + ((D.deletedUsers || []).length ? ' (' + D.deletedUsers.length + ')' : ''))}${tab('posts', (D.lang === 'ar' ? 'البوستات' : 'Posts'))}${tab('support', (D.lang === 'ar' ? 'الدعم' : 'Support') + ((D.supOpen || 0) ? ' (' + D.supOpen + ')' : ''))}</div>`;
 }
 
 async function ownerEnter(k) {
   if (k === 'verify') await loadVerifyReqs();
   if (k === 'stats') await loadStats();
   if (k === 'reports') await loadReports();
-  if (k === 'accounts') await Promise.all([loadBanned(), loadReports()]);
+  if (k === 'accounts') await Promise.all([loadBanned(), loadReports(), loadDeleted()]);
+  if (k === 'deleted') await loadDeleted();
+  if (k === 'posts') await loadOwnerPosts();
   if (k === 'support') await loadAdminSupport();
   render();
+}
+
+async function loadDeleted() {
+  if (!D.isAdmin) return;
+  const { data, error } = await sb.from('profiles')
+    .select('id,name,avatar_url,deleted_at').not('deleted_at', 'is', null)
+    .order('deleted_at', { ascending: false }).limit(100);
+  if (error) { D.deletedUsers = []; return; }
+  D.deletedUsers = data || [];
+}
+
+async function loadOwnerPosts() {
+  if (!D.isAdmin) return;
+  const { data, error } = await sb.from('posts')
+    .select('id,user_id,body,created_at,pinned,pinned_at,profiles!posts_user_id_fkey(name)')
+    .order('created_at', { ascending: false }).limit(50);
+  D.ownerPosts = error ? [] : (data || []);
+}
+
+async function adminPin(id, on) {
+  const { error } = await sb.from('posts').update({ pinned: !!on, pinned_at: on ? new Date().toISOString() : null }).eq('id', id);
+  if (error) return toast(error.message, true);
+  await Promise.all([loadOwnerPosts(), loadPosts()]);
+  render(); toast(D.lang === 'ar' ? (on ? 'البوست اتثبّت' : 'التثبيت اتشال') : (on ? 'Pinned' : 'Unpinned'));
+}
+
+async function adminSoftDelete(uid, name) {
+  if (!confirm((D.lang === 'ar' ? 'تحذف الحساب؟ هيتشال من التطبيق فورًا وتقدر ترجّعه من تاب «المحذوفين».' : 'Delete this account? It disappears from the app and you can restore it from Deleted.') + '\n' + (name || ''))) return;
+  const { error } = await sb.rpc('admin_soft_delete_user', { target: uid });
+  if (error) return toast(error.message, true);
+  await Promise.all([loadReports(), loadBanned(), loadDeleted()]);
+  D.adminUsers = (D.adminUsers || []).filter(u => u.id !== uid);
+  render(); toast(D.lang === 'ar' ? 'الحساب اتشال. تقدر ترجّعه من «المحذوفين».' : 'Account removed. Restore it from Deleted.');
+}
+
+async function adminRestore(uid) {
+  const { error } = await sb.rpc('admin_restore_user', { target: uid });
+  if (error) return toast(error.message, true);
+  await Promise.all([loadDeleted(), loadBanned(), loadReports(), loadPosts()]);
+  render(); toast(D.lang === 'ar' ? 'الحساب رجع زي ما كان.' : 'Account restored.');
+}
+
+async function adminHardDelete(uid, name) {
+  if (!confirm((D.lang === 'ar' ? 'حذف نهائي — مش هينفع يترجع. متأكد؟' : 'Permanent delete — cannot be undone. Sure?') + '\n' + (name || ''))) return;
+  const { error } = await sb.rpc('admin_delete_user', { target: uid });
+  if (error) return toast(error.message, true);
+  await Promise.all([loadDeleted(), loadBanned()]);
+  render(); toast(D.lang === 'ar' ? 'اتحذف نهائيًا.' : 'Deleted for good.');
 }
 
 async function loadAdminSupport() {
@@ -2540,6 +2593,26 @@ function viewOwner() {
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">${box(s.active7, t('st_active'))}${box(s.returning, t('st_return'))}${box(s.signups7, t('st_signups'))}${box(s.logins, t('st_logins'))}</div>
         <div class="card"><h2>${t('st_14')}</h2><div class="row" style="gap:3px;align-items:flex-end;height:100px">${bars || `<div class="muted">${t('st_none')}</div>`}</div></div>`;
     }
+  } else if (tab === 'deleted') {
+    const dl = D.deletedUsers || [];
+    body = dl.length ? dl.map(u => `<div class="card" style="padding:12px">
+        <div class="row" style="gap:10px">${avatarHTML(u)}
+          <div style="flex:1"><div style="font-weight:800">${esc(u.name || '')}</div>
+          <div class="muted" style="font-size:12px">${D.lang === 'ar' ? 'اتحذف:' : 'Deleted:'} ${u.deleted_at ? fmt(u.deleted_at) : ''}</div></div></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn sm" onclick="adminRestore('${u.id}')">${D.lang === 'ar' ? 'استرجاع' : 'Restore'}</button>
+          <button class="btn sm ghost" style="color:var(--warn)" onclick="adminHardDelete('${u.id}','${esc(u.name || '')}')">${D.lang === 'ar' ? 'حذف نهائي' : 'Delete forever'}</button>
+        </div></div>`).join('') : `<div class="empty">${D.lang === 'ar' ? 'مفيش حسابات محذوفة.' : 'No deleted accounts.'}</div>`;
+  } else if (tab === 'posts') {
+    const ps = D.ownerPosts || [];
+    body = ps.length ? ps.map(p => `<div class="card" style="padding:12px">
+        <div class="between"><div style="font-weight:800">${esc((p.profiles && p.profiles.name) || '')}</div>${p.pinned ? `<span class="chip" style="background:var(--g);color:#fff;font-size:11px">${D.lang === 'ar' ? '📌 مثبّت' : '📌 Pinned'}</span>` : ''}</div>
+        <div class="muted" style="font-size:11px">${p.created_at ? fmt(p.created_at) : ''}</div>
+        <div style="font-size:14px;line-height:1.8;margin-top:6px;white-space:pre-wrap">${esc((p.body || '').slice(0, 220))}</div>
+        <div class="row" style="gap:8px;margin-top:10px">
+          <button class="btn sm ${p.pinned ? 'ghost' : ''}" onclick="adminPin('${p.id}',${p.pinned ? 'false' : 'true'})">${p.pinned ? (D.lang === 'ar' ? 'شيل التثبيت' : 'Unpin') : (D.lang === 'ar' ? 'ثبّت' : 'Pin')}</button>
+          <button class="btn sm ghost" onclick="D.screen='post';openPost('${p.id}')">${t('c_view')}</button>
+        </div></div>`).join('') : `<div class="empty">${D.lang === 'ar' ? 'مفيش بوستات.' : 'No posts.'}</div>`;
   } else if (tab === 'support') {
     const rows = D.adminSupport || [];
     body = rows.length ? rows.map(r => {
@@ -2560,9 +2633,9 @@ function viewOwner() {
           <div class="muted" style="font-size:12px">${esc(u.city || '')}${u.banned ? ' · ' + (D.lang === 'ar' ? 'موقوف' : 'banned') : ''}${u.verify_status === 'pending' ? ' · ' + t('ver_pending') : ''}</div></div></div>
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
             ${u.banned ? `<button class="btn sm" onclick="adminUnban('${u.id}')">${t('c_unban')}</button>` : `<button class="btn sm red" onclick="adminBan('${u.id}','')">${t('c_ban')}</button>`}
-            ${u.verified ? '' : `<button class="btn sm ghost" onclick="adminVerify('${u.id}',true)">${t('o_approve')}</button>`}
+            ${u.verified ? `<button class="btn sm ghost" onclick="adminVerify('${u.id}',false)">${D.lang === 'ar' ? 'شيل التوثيق' : 'Remove badge'}</button>` : `<button class="btn sm ghost" onclick="adminVerify('${u.id}',true)">${t('o_approve')}</button>`}
             <button class="btn sm ghost" onclick="D.screen='user';viewUser('${u.id}')">${t('c_view')}</button>
-            <button class="btn sm ghost" style="color:var(--warn)" onclick="adminDeleteUser('${u.id}')">${t('o_del_acc')}</button>
+            <button class="btn sm ghost" style="color:var(--warn)" onclick="adminSoftDelete('${u.id}','${esc(u.name || '')}')">${t('o_del_acc')}</button>
           </div></div>`).join('') : `<div class="empty">${t('o_none_accounts')}</div>`);
     if ((D.bannedList || []).length) {
       body += `<div class="muted" style="margin:16px 4px 8px">${t('c_banned_list')}</div>` + D.bannedList.map(b => `<div class="card" style="padding:12px"><div class="row" style="gap:10px">${avatarHTML(b)}
