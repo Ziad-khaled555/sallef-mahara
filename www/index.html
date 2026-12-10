@@ -1687,12 +1687,20 @@ function viewUserScreen() {
 
 /* ---------- chat inbox ---------- */
 async function loadInbox() {
-  if (!D.user) return;
+  if (!D.user) { D.inboxLoaded = true; return; }
   const ids = (D.sessions || []).map(s => s.id);
-  if (!ids.length) { D.inbox = []; D.unreadTotal = 0; return; }
-  const { data: msgs } = await sb.from('messages').select('id,session_id,sender_id,body,created_at')
-    .in('session_id', ids).order('created_at', { ascending: false }).limit(500);
-  const { data: reads } = await sb.from('chat_reads').select('session_id,last_read_at').eq('user_id', D.user.id);
+  if (!ids.length) { D.inbox = []; D.unreadTotal = 0; D.inboxLoaded = true; D.ncount = notifItems().length; return; }
+  let msgs = null, reads = null;
+  try {
+    const r1 = await sb.from('messages').select('id,session_id,sender_id,body,created_at')
+      .in('session_id', ids).order('created_at', { ascending: false }).limit(500);
+    const r2 = await sb.from('chat_reads').select('session_id,last_read_at').eq('user_id', D.user.id);
+    msgs = r1.data; reads = r2.data;
+    if (r1.error || r2.error) D.inboxError = (r1.error || r2.error).message;
+    else D.inboxError = null;
+  } catch (e) {
+    msgs = []; reads = []; D.inboxError = (e && e.message) || 'network';
+  }
   const readMap = {}; (reads || []).forEach(r => { readMap[r.session_id] = r.last_read_at; });
   D.inbox = (D.sessions || []).filter(s => s.status !== 'declined' && !isBlk(otherIdOf(s))).map(s => {
     const list = (msgs || []).filter(m => m.session_id === s.id);
@@ -1741,7 +1749,7 @@ function viewInbox() {
       </div></div>`;
   }).join('');
   return `<div class="hdr"><h1>${t('chat')}</h1>${D.unreadTotal ? `<span class="chip" style="background:var(--warn);color:#fff">${D.unreadTotal} ${t('c_new')}</span>` : ''}</div>
-    <div style="padding:0 16px 90px">${!D.inboxLoaded ? skelCards(3) : (list.length ? rows : `<div class="empty">${t('inbox_empty')}<div style="margin-top:12px"><button class="btn sm" onclick="go('sessions')">${D.lang === 'ar' ? 'شوف جلساتك' : 'Your sessions'}</button></div></div>`)}</div>`;
+    <div style="padding:0 16px 90px">${!D.inboxLoaded ? skelCards(3) : (list.length ? rows : `<div class="empty">${D.inboxError ? (D.lang === 'ar' ? 'مش قادرين نجيب المحادثات دلوقتي.' : 'Could not load your chats right now.') : t('inbox_empty')}<div style="margin-top:12px">${D.inboxError ? `<button class="btn sm" onclick="loadInbox().then(render)">${D.lang === 'ar' ? 'حاول تاني' : 'Try again'}</button>` : `<button class="btn sm" onclick="go('sessions')">${D.lang === 'ar' ? 'شوف جلساتك' : 'Your sessions'}</button>`}</div></div>`)}</div>`;
 }
 
 /* ---------- community + moderation + owner admin ---------- */
@@ -1848,7 +1856,7 @@ async function createPost() {
   const { error } = await sb.from('posts').insert({ user_id: D.user.id, body: body, image_url: D.postImg || null });
   if (btn) btn.disabled = false;
   if (error) return toast(error.message, true);
-  if (el) el.value = '';
+  if (el) { el.value = ''; try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
   D.postImg = null;
   D.feedLimit = 10;
   await loadPosts();
@@ -3129,7 +3137,11 @@ window.openBadgePay = function(){
     var fn = window[name]; if (typeof fn !== 'function') return;
     window[name] = async function(){
       var r = await fn.apply(this, arguments);
-      setTimeout(function(){ if (!document.getElementById(ids[0])) clear(ids); }, 400);
+      setTimeout(function(){
+        // الخانة لو فضلت موجودة وفاضية يبقى النشر نجح: امسح المسودة، متعمرهاش تاني
+        var el = document.getElementById(ids[0]);
+        if (!el || !((el.value || '').trim())) clear(ids);
+      }, 400);
       return r;
     };
   }
