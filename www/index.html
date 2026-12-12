@@ -34,6 +34,10 @@ body{min-height:100dvh;display:flex;justify-content:center}
 .auth-sub{font-size:12.5px;opacity:.93;margin-top:4px}
 .auth-card{border-radius:22px;position:relative;z-index:2;box-shadow:0 12px 30px rgba(16,38,84,.12)}
 @media(max-width:380px){.auth-hero{height:216px}.auth-title{font-size:22px}}
+.apk-dl{display:flex;align-items:center;justify-content:center;gap:9px;margin:26px 16px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 10px 24px rgba(20,102,214,.26);position:relative;z-index:2}
+.apk-dl:active{transform:translateY(1px)}
+.apk-dl .apk-ver{font-weight:700;font-size:11.5px;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 9px;direction:ltr;letter-spacing:.2px}
+body.dark .apk-dl{box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 8px}
 .hdr h1{font-size:19px;margin:0}
 .muted{color:var(--mut);font-size:12.5px}
@@ -808,6 +812,11 @@ function viewAuth() {
       <div class="auth-sub">${D.lang==='ar'?'علّم اللي بتعرفه · اتعلّم اللي نفسك فيه':'Teach what you know · learn what you want'}</div>
     </div>
   </div>
+  <a class="apk-dl" href="download/sallef-mahara.apk" download="sallef-mahara.apk" aria-label="${D.lang==='ar'?'حمّل التطبيق للأندرويد':'Download the Android app'}">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+    <span>${D.lang==='ar'?'حمّل التطبيق':'Download the app'}</span>
+    <span class="apk-ver">${esc(CFG.buildLabel || '')}</span>
+  </a>
   <div class="card auth-card">
     <div style="text-align:center;margin-bottom:10px"><span class="pill">${esc(CFG.buildLabel || '')}</span></div>
 ${googleEnabled() ? `<button class="btn" style="background:#fff;color:#1f1f1f;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px" onclick="doGoogle()">
